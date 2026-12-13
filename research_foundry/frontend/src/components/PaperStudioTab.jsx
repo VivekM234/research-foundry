@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FilePdf, DownloadSimple, Sparkle, CheckCircle, Clock } from '@phosphor-icons/react';
 import { fileUrl, hasPendingCells } from '../lib/api';
 
@@ -21,6 +21,10 @@ export function PaperStudioTab({ detail, config, busy, offline, cloud, onDraftAn
   const venues = config?.venues?.length ? config.venues : FALLBACK_VENUES;
   const [venue, setVenue] = useState(paper.venue || venues[0]?.value || 'neurips');
   const [sourceTab, setSourceTab] = useState('tex');
+
+  useEffect(() => {
+    setVenue(paper.venue || venues[0]?.value || 'neurips');
+  }, [detail?.slug, paper.venue]);
 
   if (!detail) return null;
 

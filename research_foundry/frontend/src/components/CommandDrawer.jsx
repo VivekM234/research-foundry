@@ -79,7 +79,7 @@ export function CommandDrawer({ status, onStop, onOpenPlan }) {
               }}
               className="hyer-pill-light"
             >
-              <span>Open Project Plan</span>
+              <span>Open Gap &amp; Plan</span>
               <ArrowRight size={14} weight="bold" />
             </button>
           )}

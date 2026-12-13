@@ -74,17 +74,36 @@ function SplitAudit({ audit }) {
   );
 }
 
-export function DatasetsTab({ detail }) {
+export function DatasetsTab({ detail, standaloneDatasets, onClearStandalone }) {
   const [tier, setTier] = useState('all');
-  if (!detail) return null;
+  const activeSearch = standaloneDatasets && (standaloneDatasets.big_open || standaloneDatasets.niche_open || standaloneDatasets.request_access || standaloneDatasets.all);
+  if (!detail && !activeSearch) return null;
 
-  const datasets = detail.datasets || {};
+  const datasets = activeSearch ? standaloneDatasets : detail?.datasets || {};
   const shown = TIERS.filter((t) => tier === 'all' || tier === t.id);
 
   return (
     <div className="flex flex-col gap-8">
+      {activeSearch && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] bg-[var(--rf-cobalt-soft)] p-5">
+          <div>
+            <p className="rf-eyebrow text-[var(--rf-cobalt)]">Standalone dataset search</p>
+            <p className="mt-1 text-base font-bold text-[var(--rf-ink)]">
+              Showing results for “{standaloneDatasets.query || 'custom query'}”
+            </p>
+          </div>
+          {detail && onClearStandalone && (
+            <button type="button" onClick={onClearStandalone} className="hyer-pill-outline">
+              Back to project datasets
+            </button>
+          )}
+        </div>
+      )}
+
       <div>
-        <h2 className="font-display text-3xl font-bold text-[var(--rf-ink)]">Datasets for this project</h2>
+        <h2 className="font-display text-3xl font-bold text-[var(--rf-ink)]">
+          {activeSearch ? 'Matched datasets' : 'Datasets for this project'}
+        </h2>
         <div role="group" aria-label="Filter by tier" className="mt-4 flex flex-wrap gap-2">
           {[{ id: 'all', label: 'All tiers' }, ...TIERS].map((t) => (
             <button
