@@ -16,3 +16,5 @@ research_foundry/web/dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+.vercel
