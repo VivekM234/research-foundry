@@ -1,0 +1,36 @@
+[
+  {
+    "id": "seed-20261212_232012",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-niche",
+    "ok": true,
+    "headline": "Cross-Cohort & Distribution-Shift Robustness in Microbiology Under Realistic Resource Budgets",
+    "summary": {
+      "selected_gap_id": "GAP-02",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "novelty_score": 0.89,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.899,
+      "baselines_to_beat": [
+        "Classical statistical / domain heuristic baseline",
+        "Pooled SOTA backbone (standard split & ERM)",
+        "IRM / GroupDRO invariance baseline",
+        "Test-time adaptation without structural anchor"
+      ],
+      "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+      "estimated_compute_days": "7-14 days",
+      "novelty_audit": {
+        "project_slug": "20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 4,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

@@ -19,6 +19,14 @@ from typing import Any
 from research_foundry.config_loader import PROJECTS_DIR as _CFG_PROJECTS_DIR
 from research_foundry.config_loader import load_json_config
 from research_foundry.paper.compiler import find_tectonic
+from research_foundry.run_store import (
+    ensure_project_plan_md,
+    list_project_artifacts,
+    load_plan_state,
+    load_run_history,
+    record_run,
+    save_plan_state,
+)
 from research_foundry.scientific.llm_adapter import detect_available_backends
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -168,6 +176,7 @@ def get_project_detail(slug: str) -> dict[str, Any]:
     metrics_json = _read_json_safe(proj_dir / "results" / "metrics.json", None)
     datasets = ds_json.get("datasets") or []
     paper_dir = proj_dir / "paper"
+    ensure_project_plan_md(proj_dir)
     return {
         "slug": slug,
         "project_dir": str(proj_dir),
@@ -193,6 +202,10 @@ def get_project_detail(slug: str) -> dict[str, Any]:
         },
         "methodology_md": _read_text_safe(proj_dir / "methodology" / "METHODOLOGY.md"),
         "agent_runbook_md": _read_text_safe(proj_dir / "methodology" / "AGENT_RUNBOOK.md"),
+        "project_plan_md": _read_text_safe(proj_dir / "PROJECT_PLAN.md"),
+        "plan_state": load_plan_state(proj_dir),
+        "run_history": load_run_history(proj_dir),
+        "artifacts": list_project_artifacts(proj_dir),
         "phases": _phase_statuses(proj_dir),
         "results": {
             "statistical_summary": stats_json,
@@ -320,6 +333,8 @@ def build_argv(payload: dict[str, Any]) -> list[str]:
         cmd.extend(["--latest"] if slug == "--latest" else ["--project-dir", slug])
         if payload.get("venue"):
             cmd.extend(["--venue", str(payload["venue"])])
+        if payload.get("skip_completed", True):
+            cmd.append("--skip-completed")
         if payload.get("compile", True):
             cmd.append("--compile")
         return cmd
@@ -332,6 +347,52 @@ def build_argv(payload: dict[str, Any]) -> list[str]:
         return cmd
 
     raise ValueError(f"Unknown action: {action}")
+
+
+def _persist_job_log(argv: list[str], action: str, rc: int | None, logs: str, elapsed: float) -> None:
+    """Save UI-triggered terminal logs to projects/<slug>/results/logs/ and attach to run_history."""
+    slug = ""
+    if "--project-dir" in argv:
+        idx = argv.index("--project-dir")
+        if idx + 1 < len(argv):
+            slug = argv[idx + 1]
+    if not slug:
+        # Check if CLI output emitted project_slug (e.g. hunt-niche / hunt-paper / --latest)
+        for line in reversed(logs.splitlines()):
+            if '"project_slug"' in line:
+                parts = line.split('"project_slug"')[-1].split('"')
+                if len(parts) >= 2 and parts[1].strip():
+                    slug = parts[1].strip()
+                    break
+    if not slug:
+        return
+    proj_dir = (PROJECTS_DIR / slug).resolve()
+    if not proj_dir.exists() or not proj_dir.is_relative_to(PROJECTS_DIR.resolve()):
+        return
+
+    res_dir = proj_dir / "results"
+    logs_dir = res_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    log_name = f"{time.strftime('%Y%m%d_%H%M%S')}_{action}.log"
+    (logs_dir / log_name).write_text(logs, encoding="utf-8", errors="replace")
+    log_rel = f"results/logs/{log_name}"
+
+    history = load_run_history(proj_dir)
+    if rc == 0 and history and history[0].get("action") == action and not history[0].get("log_file"):
+        history[0]["log_file"] = log_rel
+        history[0]["command"] = " ".join(argv)
+        history[0]["elapsed"] = round(elapsed, 1)
+        (res_dir / "run_history.json").write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
+    elif rc != 0:
+        record_run(
+            proj_dir,
+            action,
+            command=" ".join(argv),
+            ok=False,
+            returncode=rc,
+            elapsed=elapsed,
+            raw_log=logs,
+        )
 
 
 def run_command_async(argv: list[str], action: str) -> bool:
@@ -382,6 +443,13 @@ def run_command_async(argv: list[str], action: str) -> bool:
                 ACTIVE_PROC = None
                 JOB_STATE["running"] = False
                 JOB_STATE["finished_at"] = time.time()
+                final_rc = JOB_STATE["returncode"]
+                final_logs = JOB_STATE["logs"]
+                elapsed = (JOB_STATE["finished_at"] - JOB_STATE["started_at"]) if JOB_STATE.get("started_at") else 0.0
+            try:
+                _persist_job_log(argv, action, final_rc, final_logs, elapsed)
+            except Exception:
+                pass
 
     threading.Thread(target=worker, daemon=True).start()
     return True
@@ -405,7 +473,8 @@ def stop_active_job() -> bool:
 
 
 class ReusableThreadingHTTPServer(ThreadingHTTPServer):
-    allow_reuse_address = True
+    # On Windows, SO_REUSEADDR lets a second server bind an occupied port and get shadowed by the old PID.
+    allow_reuse_address = os.name != "nt"
 
 
 class FoundryHandler(BaseHTTPRequestHandler):
@@ -518,7 +587,7 @@ class FoundryHandler(BaseHTTPRequestHandler):
                 ctype, _ = mimetypes.guess_type(str(target))
                 if target.suffix.lower() == ".pdf":
                     ctype = "application/pdf"
-                elif target.suffix.lower() in (".tex", ".bib", ".md", ".json", ".py", ".csv"):
+                elif target.suffix.lower() in (".tex", ".bib", ".md", ".json", ".py", ".csv", ".log"):
                     ctype = "text/plain; charset=utf-8"
                 headers = {}
                 if download:
@@ -552,13 +621,36 @@ class FoundryHandler(BaseHTTPRequestHandler):
             self._send_json({"error": "Forbidden origin"}, 403)
             return
         # Requiring a JSON content type forces a CORS preflight for cross-site pages, which we never grant.
-        if "application/json" not in (self.headers.get("Content-Type") or "").lower() and self.path.split("?")[0] == "/api/run":
+        req_path = self.path.split("?")[0]
+        if "application/json" not in (self.headers.get("Content-Type") or "").lower() and req_path in {"/api/run", "/api/plan"}:
             self._send_json({"error": "Content-Type must be application/json"}, 415)
             return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/stop":
             stopped = stop_active_job()
             self._send_json({"ok": True, "stopped": stopped})
+            return
+
+        if parsed.path == "/api/plan":
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                if length > MAX_BODY_BYTES:
+                    raise ValueError("Request body too large.")
+                payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+                if not isinstance(payload, dict):
+                    raise ValueError("Request body must be a JSON object.")
+                slug = _safe_project_slug(str(payload.get("project") or ""))
+                if not slug or slug == "--latest":
+                    raise ValueError("A specific project slug is required.")
+                proj_dir = (PROJECTS_DIR / slug).resolve()
+                saved = save_plan_state(
+                    proj_dir,
+                    list(payload.get("completed_tasks") or []),
+                    str(payload.get("notes") or ""),
+                )
+                self._send_json({"ok": True, "plan_state": saved})
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, 400)
             return
 
         if parsed.path == "/api/run":

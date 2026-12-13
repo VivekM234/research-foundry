@@ -15,6 +15,7 @@ from research_foundry.models import GapCandidate
 from research_foundry.paper.compiler import compile_paper, find_tectonic
 from research_foundry.paper.composer import compose_conference_paper
 from research_foundry.registry import ProjectRegistry
+from research_foundry.run_store import ensure_project_plan_md, record_run
 from research_foundry.scientific.landscape_analyzer import analyze_landscape, synthesize_niche_gaps
 from research_foundry.scientific.llm_adapter import detect_available_backends
 from research_foundry.scientific.methodology_architect import (
@@ -116,6 +117,7 @@ def _save_project_bundle(
         seed_paper=seed_info.get("seed") if seed_info else None,
     )
     scaffold_paths = write_experiment_scaffold(proj_dir, spec)
+    ensure_project_plan_md(proj_dir)
     paper_info = compose_conference_paper(proj_dir, venue=venue, author_name=author)
     compile_info = compile_paper(proj_dir) if do_compile else {"skipped": True}
 
@@ -135,7 +137,7 @@ def _save_project_bundle(
         }
     )
 
-    return {
+    out = {
         "ok": True,
         "project_slug": slug,
         "project_dir": str(proj_dir),
@@ -146,6 +148,15 @@ def _save_project_bundle(
         "paper": paper_info,
         "compile": _slim_compile(compile_info),
     }
+    record_run(
+        proj_dir,
+        "hunt-paper" if seed_info else "hunt-niche",
+        ok=True,
+        returncode=0,
+        summary=out,
+        headline=chosen.title,
+    )
+    return out
 
 
 def cmd_hunt_niche(args: argparse.Namespace) -> int:
@@ -303,7 +314,9 @@ def cmd_design_methodology(args: argparse.Namespace) -> int:
         entry["gap_class"] = gap.gap_class
         entry["gap_signature"] = gap.signature
         reg.register_project(entry)
-    print(json.dumps({"ok": True, "gap_id": gap.gap_id, "novelty_audit": spec.novelty_audit, "paths": paths}, indent=2))
+    out = {"ok": True, "gap_id": gap.gap_id, "novelty_audit": spec.novelty_audit, "paths": paths}
+    record_run(proj_dir, "design-methodology", ok=True, summary=out, headline=f"Activated {gap.gap_id}: {gap.title}")
+    print(json.dumps(out, indent=2))
     return 0
 
 
@@ -317,8 +330,10 @@ def cmd_draft_paper(args: argparse.Namespace) -> int:
     comp = compile_paper(proj_dir) if args.compile else {"skipped": True}
     if comp.get("ok"):
         _set_status(proj_dir, "paper_compiled")
-    print(json.dumps({"ok": (not args.compile or bool(comp.get("ok"))), "paper": info, "compile": _slim_compile(comp)}, indent=2))
-    return 0 if (not args.compile or comp.get("ok")) else 1
+    out = {"ok": (not args.compile or bool(comp.get("ok"))), "paper": info, "compile": _slim_compile(comp)}
+    record_run(proj_dir, "draft-paper", ok=out["ok"], summary=out)
+    print(json.dumps(out, indent=2))
+    return 0 if out["ok"] else 1
 
 
 def cmd_compile(args: argparse.Namespace) -> int:
@@ -360,8 +375,23 @@ def cmd_run_phase(args: argparse.Namespace) -> int:
     except (FileNotFoundError, ValueError, AssertionError) as exc:
         print(json.dumps({"ok": False, "project_slug": proj_dir.name, "phase": args.phase, "error": str(exc)}, indent=2))
         return 1
-    print(json.dumps({"ok": True, "project_slug": proj_dir.name, **res}, indent=2))
+    out = {"ok": True, "project_slug": proj_dir.name, **res}
+    record_run(proj_dir, "run-phase", ok=True, summary=out)
+    print(json.dumps(out, indent=2))
     return 0
+
+
+def _phase_already_cached(proj_dir: Path, phase: int) -> dict[str, Any] | None:
+    ckpt = proj_dir / "results" / "checkpoints" / f"phase{phase}" / "status.json"
+    if not ckpt.exists():
+        return None
+    try:
+        data = json.loads(ckpt.read_text(encoding="utf-8"))
+        if data.get("status") in {"completed", "smoke_verified"}:
+            return data
+    except Exception:
+        return None
+    return None
 
 
 def cmd_run_all(args: argparse.Namespace) -> int:
@@ -373,8 +403,16 @@ def cmd_run_all(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
         return 2
     phases_out = []
+    skipped_cached = []
+    skip_completed = bool(getattr(args, "skip_completed", False))
     for ph in range(6):
         try:
+            cached = _phase_already_cached(proj_dir, ph) if skip_completed else None
+            if cached is not None:
+                print(f"[run-all] phase {ph} already {cached.get('status')} (cached, skipping)", flush=True)
+                phases_out.append(cached)
+                skipped_cached.append(ph)
+                continue
             print(f"[run-all] phase {ph} ...", flush=True)
             phases_out.append(run_project_phase(proj_dir, ph, smoke_test=args.smoke_test))
         except (FileNotFoundError, ValueError, AssertionError) as exc:
@@ -384,19 +422,17 @@ def cmd_run_all(args: argparse.Namespace) -> int:
     comp = compile_paper(proj_dir) if args.compile else {"skipped": True}
     if comp.get("ok"):
         _set_status(proj_dir, "paper_compiled")
-    print(
-        json.dumps(
-            {
-                "ok": (not args.compile or bool(comp.get("ok"))),
-                "project_slug": proj_dir.name,
-                "phases_completed": len(phases_out),
-                "paper": paper_info,
-                "compile": _slim_compile(comp),
-            },
-            indent=2,
-        )
-    )
-    return 0 if (not args.compile or comp.get("ok")) else 1
+    out = {
+        "ok": (not args.compile or bool(comp.get("ok"))),
+        "project_slug": proj_dir.name,
+        "phases_completed": len(phases_out),
+        "skipped_cached": skipped_cached,
+        "paper": paper_info,
+        "compile": _slim_compile(comp),
+    }
+    record_run(proj_dir, "run-all", ok=out["ok"], summary=out)
+    print(json.dumps(out, indent=2))
+    return 0 if out["ok"] else 1
 
 
 def cmd_ui(args: argparse.Namespace) -> int:
@@ -491,6 +527,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ra.add_argument("--venue", default=None)
     p_ra.add_argument("--author", default="Vivek (Research Foundry)")
     p_ra.add_argument("--smoke-test", action="store_true")
+    p_ra.add_argument("--skip-completed", action="store_true", help="Skip phases already marked completed in results/checkpoints.")
     p_ra.add_argument("--compile", action="store_true")
     p_ra.set_defaults(func=cmd_run_all)
 

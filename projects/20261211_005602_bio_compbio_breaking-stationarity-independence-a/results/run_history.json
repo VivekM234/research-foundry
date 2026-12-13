@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seed-stats-20261211_005602",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "run-all",
+    "ok": true,
+    "headline": "Phase 5 statistics saved (benchmark_proxy_smoke)",
+    "summary": {
+      "mode": "benchmark_proxy_smoke",
+      "primary_metric": "OOD AUROC",
+      "proposed_method": "Proposed Invariant Method",
+      "n_seeds": null
+    },
+    "log_file": ""
+  },
+  {
+    "id": "seed-20261211_005602",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-niche",
+    "ok": true,
+    "headline": "Breaking Stationarity & Independence Assumptions in Biomolecules via Stress-Tested Conformal Uncertainty Quantification",
+    "summary": {
+      "selected_gap_id": "GAP-01",
+      "gap_class": "ASSUMPTION_VIOLATION",
+      "novelty_score": 0.9,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.903,
+      "baselines_to_beat": [
+        "Standard empirical risk / classical baseline (conformal uncertainty quantification)",
+        "Published SOTA representation learning baseline (reproduced with matched compute)",
+        "Domain-adapted / post-hoc temperature-scaled baseline",
+        "Ablated variant removing structural invariance penalty"
+      ],
+      "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+      "estimated_compute_days": "6-10 days",
+      "novelty_audit": {
+        "project_slug": "20261211_005602_bio_compbio_breaking-stationarity-independence-a",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 4,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

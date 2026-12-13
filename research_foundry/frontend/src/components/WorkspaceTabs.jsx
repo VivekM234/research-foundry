@@ -1,19 +1,25 @@
 import React from 'react';
 
-// Ordered the way a project is actually worked through. Console is a utility, so it has no step number.
+// Ordered the way a project is actually worked through: Plan first, then Gap -> Paper, plus Console utility.
 export const WORKSPACE_TABS = [
-  { id: 'overview', step: 1, label: 'Gap', help: 'Read the research gap this project targets and compare the alternatives.' },
-  { id: 'literature', step: 2, label: 'Literature', help: 'Check the papers the gap is built on.' },
-  { id: 'datasets', step: 3, label: 'Datasets', help: 'See what you can download now and what needs an access request.' },
-  { id: 'methodology', step: 4, label: 'Phases', help: 'Run the six gated phases, then read the results.' },
-  { id: 'paper', step: 5, label: 'Paper', help: 'Compile the manuscript and download the PDF.' },
-  { id: 'runbook', label: 'Console', help: 'Watch live logs and check your local toolchain.' },
+  {
+    id: 'plan',
+    step: 1,
+    label: 'Plan & Vault',
+    help: 'See your saved discovery summary, follow stages 1–4 in order, and access every stored file without re-running.',
+  },
+  { id: 'overview', step: 2, label: 'Gap', help: 'Read the research gap this project targets and compare the alternatives.' },
+  { id: 'literature', step: 3, label: 'Literature', help: 'Check the papers the gap is built on.' },
+  { id: 'datasets', step: 4, label: 'Datasets', help: 'See what you can download now and what needs an access request.' },
+  { id: 'methodology', step: 5, label: 'Phases', help: 'Run remaining phases (cached phases stay skipped) and inspect results.' },
+  { id: 'paper', step: 6, label: 'Paper', help: 'Compile the manuscript and download the PDF.' },
+  { id: 'runbook', label: 'Console', help: 'Watch live logs, inspect saved raw output, and check your toolchain.' },
 ];
 
 export function WorkspaceTabs({ activeTab, onSelect }) {
   const active = WORKSPACE_TABS.find((t) => t.id === activeTab) || WORKSPACE_TABS[0];
   return (
-    <div className="z-20 bg-[var(--rf-white)] pt-3 pb-4 md:sticky md:top-0 md:-mx-7 md:px-7">
+    <div className="bg-[var(--rf-white)] pt-3 pb-4">
       <nav aria-label="Project steps" className="flex flex-wrap gap-1">
         {WORKSPACE_TABS.map((t) => {
           const isActive = t.id === activeTab;

@@ -14,13 +14,17 @@ function nextStep(detail, phases, livePhaseIdx) {
   }
   const next = nextPhase(phases);
   if (next) {
-    return { text: `Next: run Phase ${next.phase}, ${next.name}.`, button: `Go to Phase ${next.phase}`, tab: 'methodology' };
+    return {
+      text: `Next: Follow your Plan or run Phase ${next.phase} (${next.name}).`,
+      button: `Open Project Plan`,
+      tab: 'plan',
+    };
   }
   if (hasPendingCells(detail.paper)) {
-    return { urgent: true, text: 'Action needed: draft the paper again to add the results.', button: 'Update the paper', tab: 'paper' };
+    return { urgent: true, text: 'Action needed: re-draft the paper to fill empirical results.', button: 'Update paper', tab: 'paper' };
   }
   if (detail.paper?.has_pdf) {
-    return { text: 'All phases are done. Next: read the paper.', button: 'Open the paper', tab: 'paper' };
+    return { text: 'All 6 phases are saved and your PDF is compiled.', button: 'Open the paper', tab: 'paper' };
   }
   return { text: 'All phases are done. Next: compile the paper.', button: 'Compile the paper', tab: 'paper' };
 }
@@ -36,7 +40,8 @@ export function ProjectSummary({ detail, project, livePhaseIdx, onGoTo }) {
   return (
     <section aria-label="Open project" className="fade-group mb-4">
       <p className="rf-eyebrow text-[var(--rf-cobalt)]">
-        {NICHE_SHORT[project?.niche] || 'STEM'} · {(detail.paper?.venue || project?.venue || 'neurips').toUpperCase()}
+        {NICHE_SHORT[project?.niche] || 'STEM'} · {(detail.paper?.venue || project?.venue || 'neurips').toUpperCase()} · Saved in{' '}
+        <span className="font-mono-tech lowercase">projects/{detail.slug}</span>
       </p>
       <h2 className="font-display mt-2 text-3xl leading-[1.12] font-bold text-[var(--rf-ink)] md:text-[2.75rem]">{title}</h2>
 
@@ -49,7 +54,7 @@ export function ProjectSummary({ detail, project, livePhaseIdx, onGoTo }) {
           <div className="mt-3 flex items-center gap-3">
             <Bar value={done / total} />
             <span className="shrink-0 text-sm font-bold text-[var(--rf-ink)]">
-              <span className="num">{done}/{total}</span> phases
+              <span className="num">{done}/{total}</span> phases cached
             </span>
           </div>
         </div>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "seed-20261206_145654",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-paper",
+    "ok": true,
+    "headline": "Adversarial & Leakage/Confounder Stress-Audit of 'Adaptive Conformal Inference Under Distribution Sh...' Under Pareto Resource Constraints",
+    "summary": {
+      "selected_gap_id": "SEED-GAP-03",
+      "gap_class": "SCALE_AND_PARETO_WALL",
+      "novelty_score": 0.86,
+      "feasibility_score": 0.84,
+      "rigor_score": 0.89,
+      "overall_score": 0.863,
+      "baselines_to_beat": [
+        "Full Seed Paper (gibbs2021adaptive)",
+        "Compute-matched naive scaled-down baseline",
+        "Standard quantization/pruning or heuristic surrogate"
+      ],
+      "anti_replication_mitigation": "Compares all baselines on identical wall-clock/FLOPs/memory budgets across >=5 seeds.",
+      "estimated_compute_days": "5-9 days",
+      "novelty_audit": {
+        "project_slug": "20261206_145654_ai_ml_adversarial-leakage-confounder-stres",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 3,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

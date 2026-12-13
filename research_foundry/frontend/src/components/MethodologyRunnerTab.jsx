@@ -119,13 +119,14 @@ function StatsTable({ stats }) {
   );
 }
 
-export function MethodologyRunnerTab({ detail, busy, offline, livePhaseIdx, onRunPhase, onRunAll }) {
+export function MethodologyRunnerTab({ detail, busy, offline, livePhaseIdx, onRunPhase, onRunAll, onForceRunAll }) {
   if (!detail) return null;
 
   const phases = detail.phases || [];
   const stats = detail.results?.statistical_summary;
   const stressCurve = detail.results?.phase3_stress_ood?.stress_curve || [];
   const upNext = nextPhase(phases)?.phase;
+  const doneCount = phases.filter(isDone).length;
   const isProxy = [stats?.mode, detail.results?.phase3_stress_ood?.mode].some((mode) => /proxy/i.test(mode || ''));
 
   return (
@@ -134,12 +135,19 @@ export function MethodologyRunnerTab({ detail, busy, offline, livePhaseIdx, onRu
         <span className="hyer-highlight-dark rf-eyebrow">6-phase pipeline</span>
         <h2 className="font-display mt-4 text-3xl leading-tight font-bold md:text-4xl">Run the experiment</h2>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--rf-sky-mid)]">
-          Run one phase at a time, or all six with Holm–Bonferroni paired tests and PDF compilation at the end.
+          Completed phases stay cached on disk so you never repeat finished work. Run only the remaining steps or force a fresh pass.
         </p>
-        <button type="button" disabled={busy} onClick={onRunAll} className="hyer-pill-light hyer-pill-lg mt-6">
-          <Lightning size={18} weight="fill" />
-          <span>Run all 6 phases</span>
-        </button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" disabled={busy} onClick={onRunAll} className="hyer-pill-light hyer-pill-lg">
+            <Lightning size={18} weight="fill" />
+            <span>{doneCount > 0 && doneCount < 6 ? `Run remaining (${6 - doneCount} left)` : 'Run remaining (skip cached)'}</span>
+          </button>
+          {doneCount > 0 && (
+            <button type="button" disabled={busy} onClick={onForceRunAll} className="hyer-pill-white-outline hyer-pill-lg">
+              <span>Force re-run all 6</span>
+            </button>
+          )}
+        </div>
         {(busy || offline) && (
           <p className="mt-3 text-sm font-bold text-[var(--rf-sky-soft)]">
             {offline ? 'Preview only: run this project on your computer.' : 'Wait: a job is already running.'}

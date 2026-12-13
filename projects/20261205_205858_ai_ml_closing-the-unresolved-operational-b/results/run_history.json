@@ -1,0 +1,36 @@
+[
+  {
+    "id": "seed-20261205_205858",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-paper",
+    "ok": true,
+    "headline": "Closing the Unresolved Operational Bottleneck in 'Adaptive Conformal Inference Under Distribution Shif...' via Structural Regularization & Stress Testing",
+    "summary": {
+      "selected_gap_id": "SEED-GAP-01",
+      "gap_class": "UNRESOLVED_SEED_LIMITATION",
+      "novelty_score": 0.9,
+      "feasibility_score": 0.84,
+      "rigor_score": 0.89,
+      "overall_score": 0.879,
+      "baselines_to_beat": [
+        "Exact reproduction of Seed Paper (gibbs2021adaptive)",
+        "Strongest citing follow-up baseline (angelopoulos2023conformal)",
+        "Classical / domain-standard non-neural or linear baseline",
+        "Ablated intervention without uncertainty/structural regularizer"
+      ],
+      "anti_replication_mitigation": "Requires faithful reproduction of the seed paper first on original metrics before claiming superiority on the new stress regime.",
+      "estimated_compute_days": "7-14 days",
+      "novelty_audit": {
+        "project_slug": "20261205_205858_ai_ml_closing-the-unresolved-operational-b",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 4,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "seed-20261210_232558",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-niche",
+    "ok": true,
+    "headline": "Causal Deconfounding & Leakage-Free Benchmarking for Biomolecules And Modeling Under Adversarial Shift",
+    "summary": {
+      "selected_gap_id": "GAP-03",
+      "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+      "novelty_score": 0.91,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.907,
+      "baselines_to_beat": [
+        "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+        "Grouped-split unadjusted SOTA model",
+        "Propensity / linear residual deconfounding baseline",
+        "Domain-adversarial baseline"
+      ],
+      "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+      "estimated_compute_days": "5-10 days",
+      "novelty_audit": {
+        "project_slug": "20261210_232558_ai_ml_causal-deconfounding-leakage-free-be",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 4,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

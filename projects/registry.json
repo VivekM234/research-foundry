@@ -336,6 +336,42 @@
         "cited_count": 12
       },
       "updated_at": "2026-12-11T05:56:10.698442+00:00"
+    },
+    {
+      "slug": "20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu",
+      "project_dir": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu",
+      "title": "Cross-Cohort & Distribution-Shift Robustness in Microbiology Under Realistic Resource Budgets",
+      "niche": "bio_compbio",
+      "venue": "ieee",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "gap_signature": "40822c5a66abefa2",
+      "title_tokens": [
+        "cross-cohort",
+        "distribution-shift",
+        "robustness",
+        "microbiology",
+        "under",
+        "realistic",
+        "resource",
+        "budgets"
+      ],
+      "seed_title": "",
+      "status": "paper_compiled",
+      "artifacts": {
+        "methodology_md": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\methodology\\METHODOLOGY.md",
+        "methodology_spec": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\methodology\\methodology_spec.json",
+        "execution_plan": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\methodology\\execution_plan.json",
+        "agent_runbook": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\methodology\\AGENT_RUNBOOK.md",
+        "stats_eval": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\experiments\\stats_eval.py",
+        "run_phase": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\experiments\\run_phase.py",
+        "venue": "ieee",
+        "mode": "pre_execution_registered_report",
+        "tex_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\paper\\main.tex",
+        "bib_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\paper\\references.bib",
+        "md_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu\\paper\\PAPER.md",
+        "cited_count": 12
+      },
+      "updated_at": "2026-12-13T04:20:18.369598+00:00"
     }
   ]
 }

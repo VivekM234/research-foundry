@@ -1,0 +1,590 @@
+{
+  "project_slug": "20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu",
+  "title": "Cross-Cohort & Distribution-Shift Robustness in Microbiology Under Realistic Resource Budgets",
+  "niche": "bio_compbio",
+  "venue": "ieee",
+  "compute_horizon": "7-14 days",
+  "gap": {
+    "gap_id": "GAP-02",
+    "title": "Cross-Cohort & Distribution-Shift Robustness in Microbiology Under Realistic Resource Budgets",
+    "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+    "niche": "bio_compbio",
+    "problem_statement": "Current microbiology evaluations concentrate on homogeneous benchmark splits, leaving cross-cohort/external transfer and tail reliability uncharacterized across niche repositories.",
+    "hypothesis": "A regime-aware adaptation protocol trained on big-open source corpora and stress-tested on disjoint niche cohorts reduces worst-subgroup degradation by >=20% compared to pooled empirical training.",
+    "null_hypothesis": "Regime-aware adaptation performs equivalently to standard pooled fine-tuning on worst-subgroup OOD metrics.",
+    "why_existing_methods_fail": "Pooled optimization overfits source cohort artifacts and risks: single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation.",
+    "supporting_papers": [
+      {
+        "uid": "oa:W4238473618",
+        "bibtex_key": "layre2022microbiology",
+        "title": "Microbiology Spectrum",
+        "authors": [
+          "Emilie Layre",
+          "Reem Al-Mubarak",
+          "John T. Belisle",
+          "David Branch Moody"
+        ],
+        "year": 2022,
+        "venue": "Microbiology Spectrum",
+        "doi": "10.1128/microbiolspec",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1128/microbiolspec",
+        "citation_count": 443
+      },
+      {
+        "uid": "oa:W4232095376",
+        "bibtex_key": "anon2022international",
+        "title": "International Journal of Microbiology",
+        "authors": [],
+        "year": 2022,
+        "venue": "International Journal of Microbiology",
+        "doi": "10.1155/8472",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1155/8472",
+        "citation_count": 380
+      },
+      {
+        "uid": "oa:W4406864557",
+        "bibtex_key": "anon2025international",
+        "title": "INTERNATIONAL JOURNAL OF MEDICAL MICROBIOLOGY",
+        "authors": [],
+        "year": 2025,
+        "venue": "",
+        "doi": "10.34218/ijomm",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.34218/ijomm",
+        "citation_count": 283
+      },
+      {
+        "uid": "oa:W3138777723",
+        "bibtex_key": "goodswen2021machine",
+        "title": "Machine learning and applications in microbiology",
+        "authors": [
+          "Stephen J. Goodswen",
+          "Joel Barratt",
+          "Paul J Kennedy",
+          "Alexa Kaufer"
+        ],
+        "year": 2021,
+        "venue": "FEMS Microbiology Reviews",
+        "doi": "10.1093/femsre/fuab015",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1093/femsre/fuab015",
+        "citation_count": 255
+      },
+      {
+        "uid": "oa:W3214890898",
+        "bibtex_key": "lee2021raman",
+        "title": "Raman microspectroscopy for microbiology",
+        "authors": [
+          "Kang Soo Lee",
+          "Zachary Landry",
+          "Fátima C. Pereira",
+          "Michael Wagner"
+        ],
+        "year": 2021,
+        "venue": "Nature Reviews Methods Primers",
+        "doi": "10.1038/s43586-021-00075-6",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1038/s43586-021-00075-6",
+        "citation_count": 182
+      }
+    ],
+    "unsolved_assumptions": [
+      "Contrast in-distribution benchmark metrics with unmeasured external-cohort/OOD shift regimes.",
+      "Leave-one-domain-out & progressive shift-intensity evaluation with calibration coverage."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "hf:xingqiang/microbiology-opensource-filtered",
+        "name": "xingqiang/microbiology-opensource-filtered",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-opensource-filtered",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Opensource Filtered\n\t\n\nFiltered microbiology QA from open-source datasets (270K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n243,578\n\n\nValidation\n13,532\n\n\nTest\n13,533\n\n\nTotal\n270,643\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer o",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "131 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-opensource-filtered')\"",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "dryad:doi:10.5061/dryad.cnp5hqck8",
+        "name": "U-Behavior: A method to promote spaced and interleaved retrieval practice in challenging undergraduate microbiology and biomedical sciences courses",
+        "source": "dryad",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://datadryad.org/stash/dataset/doi%3A10.5061/dryad.cnp5hqck8",
+        "description": "<p>The underlying data for this study consist of anonymized student performance metrics, retrieval practice activity (RPA) usage logs (including timestamps of quiz attempts, scores, spacing intervals, and mixing patterns), UB-rubric scores, demographic descriptors (aggregated only), and exam/retention test scores from ",
+        "domains": [],
+        "license_name": "https://spdx.org/licenses/CC0-1.0.html",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "hf:xingqiang/microbiology-textbook-qa",
+        "name": "xingqiang/microbiology-textbook-qa",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-textbook-qa",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Textbook Qa\n\t\n\nMicrobiology QA from medical textbooks via LLM (15K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n13,938\n\n\nValidation\n774\n\n\nTest\n775\n\n\nTotal\n15,487\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer or response\",\n  \"sourc",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "123 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-textbook-qa')\"",
+        "relevance_score": 1.0
+      }
+    ],
+    "proposed_method_concept": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+    "baselines_to_beat": [
+      "Classical statistical / domain heuristic baseline",
+      "Pooled SOTA backbone (standard split & ERM)",
+      "IRM / GroupDRO invariance baseline",
+      "Test-time adaptation without structural anchor"
+    ],
+    "novelty_score": 0.89,
+    "feasibility_score": 0.9,
+    "rigor_score": 0.91,
+    "overall_score": 0.899,
+    "cliche_flags": [
+      "Deduped against prior project registry"
+    ],
+    "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+    "estimated_compute_days": "7-14 days",
+    "signature": "40822c5a66abefa2"
+  },
+  "seed_paper": null,
+  "formal_model": {
+    "summary": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+    "seed_anchoring": "Directly addresses gap archetype CROSS_REGIME_TRANSFER_FAILURE without naive backbone concatenation.",
+    "objective_latex": "\\min_{\\theta, \\phi} \\; \\max_{e \\in \\mathcal{E}_{\\text{train}}} \\mathbb{E}_{(x,y,c)\\sim P_e}[\\ell(f_\\theta(z_\\phi(x)), y)] + \\lambda_{\\text{inv}} \\,\\mathcal{I}(z_\\phi(X); C \\mid Y) + \\lambda_{\\text{cal}} \\,\\text{ECE}_{\\alpha}(f_\\theta)",
+    "notation": [
+      {
+        "symbol": "x_i \\in \\mathbb{R}^d",
+        "meaning": "Input clinical/omics/molecular representation for subject or sample i"
+      },
+      {
+        "symbol": "g_i \\in \\mathcal{G}",
+        "meaning": "Grouping key (patient ID, clinical site, sequence homology cluster) enforcing zero split leakage"
+      },
+      {
+        "symbol": "c_i \\in \\mathcal{C}",
+        "meaning": "Measured nuisance/batch/demographic confounders (site, age, assay batch)"
+      },
+      {
+        "symbol": "y_i \\in \\mathcal{Y}",
+        "meaning": "Primary biological or clinical endpoint label"
+      },
+      {
+        "symbol": "\\mathcal{L}_{\\text{task}} + \\lambda_{\\text{inv}}\\mathcal{L}_{\\text{inv}} + \\lambda_{\\text{cal}}\\mathcal{L}_{\\text{cal}}",
+        "meaning": "Joint risk, cross-cohort invariance, and calibration objective"
+      }
+    ],
+    "pseudocode": [
+      "Input: Big-open pretraining corpus D_open, niche/external corpus D_niche, grouped split map G, seeds S={1..5}.",
+      "Step 1 (Leakage Gate): Verify hash(G_train) disjoint from hash(G_val) and hash(G_test); abort if non-empty.",
+      "Step 2 (Representation Anchor): Train deconfounded encoder g_phi + task head f_theta under regime-invariance penalty.",
+      "Step 3 (Adaptive Calibration): Fit finite-sample conformal/temperature calibrator h_psi on held-out calibration split.",
+      "Step 4 (Stress & Perturbation Sweep): Evaluate across shift intensity alpha in [0.0, 0.25, 0.5, 0.75, 1.0] and missingness/adversarial budget.",
+      "Step 5 (Statistical Audit): Compute 10-seed mean, stratified bootstrap 95% CI, paired Wilcoxon p-value vs compute-matched baselines, and Holm-Bonferroni correction."
+    ]
+  },
+  "data_governance_plan": {
+    "datasets_selected": [
+      {
+        "uid": "hf:xingqiang/microbiology-opensource-filtered",
+        "name": "xingqiang/microbiology-opensource-filtered",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-opensource-filtered",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Opensource Filtered\n\t\n\nFiltered microbiology QA from open-source datasets (270K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n243,578\n\n\nValidation\n13,532\n\n\nTest\n13,533\n\n\nTotal\n270,643\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer o",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "131 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-opensource-filtered')\"",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "dryad:doi:10.5061/dryad.cnp5hqck8",
+        "name": "U-Behavior: A method to promote spaced and interleaved retrieval practice in challenging undergraduate microbiology and biomedical sciences courses",
+        "source": "dryad",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://datadryad.org/stash/dataset/doi%3A10.5061/dryad.cnp5hqck8",
+        "description": "<p>The underlying data for this study consist of anonymized student performance metrics, retrieval practice activity (RPA) usage logs (including timestamps of quiz attempts, scores, spacing intervals, and mixing patterns), UB-rubric scores, demographic descriptors (aggregated only), and exam/retention test scores from ",
+        "domains": [],
+        "license_name": "https://spdx.org/licenses/CC0-1.0.html",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "hf:xingqiang/microbiology-textbook-qa",
+        "name": "xingqiang/microbiology-textbook-qa",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-textbook-qa",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Textbook Qa\n\t\n\nMicrobiology QA from medical textbooks via LLM (15K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n13,938\n\n\nValidation\n774\n\n\nTest\n775\n\n\nTotal\n15,487\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer or response\",\n  \"sourc",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "123 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-textbook-qa')\"",
+        "relevance_score": 1.0
+      }
+    ],
+    "open_dataset_count": 3,
+    "request_access_count": 1,
+    "dua_and_request_protocol": [
+      {
+        "dataset": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "url": "https://physionet.org/content/mimiciv/",
+        "access_model": "credentialed_dua",
+        "procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "approval_time": "3-10 business days",
+        "open_proxy": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification."
+      }
+    ],
+    "leakage_guards": [
+      "Group-aware train/val/test partitioning by patient/entity/site/cluster/temporal boundary (never uniform random row split).",
+      "Automated pre-run SHA-256 fingerprint intersection check asserting zero entity/sequence overlap across splits.",
+      "Fit all scalers, imputers, PCA/batch-correction transforms, and conformal thresholds strictly on training/calibration folds only.",
+      "Mandatory negative-control label/confounder permutation test verifying model drops to chance when true signal is permuted."
+    ],
+    "niche_rigor_rules": [
+      "Strict subject/patient/site/sequence-cluster grouped splitting (zero biological or patient leakage)",
+      "Explicit batch-effect & demographic confounder sensitivity checks + propensity/residual diagnostics",
+      "Cross-cohort external validation (or leave-one-hospital/study-out) + TRIPOD-AI / MIAME reporting alignment",
+      "Dual-tier data strategy: reproducible open-access pilot cohort + credentialed request-access confirmatory protocol (DUA/IRB)"
+    ]
+  },
+  "baseline_matrix": [
+    {
+      "baseline_id": "BASE-01",
+      "name": "Classical statistical / domain heuristic baseline",
+      "role": "Primary Literature Anchor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-02",
+      "name": "Pooled SOTA backbone (standard split & ERM)",
+      "role": "Compute-Matched SOTA Competitor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-03",
+      "name": "IRM / GroupDRO invariance baseline",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-04",
+      "name": "Test-time adaptation without structural anchor",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    }
+  ],
+  "ablation_matrix": [
+    {
+      "ablation_id": "ABL-01",
+      "variant": "Full Proposed Method",
+      "removed_or_altered": "None (reference configuration)",
+      "hypothesis_tested": "Full joint mechanism achieves target primary + calibration + OOD gains"
+    },
+    {
+      "ablation_id": "ABL-02",
+      "variant": "w/o Structural Invariance Penalty (lambda_inv = 0)",
+      "removed_or_altered": "Removes deconfounding / environment invariance regularizer",
+      "hypothesis_tested": "Isolates causal invariance contribution vs raw backbone capacity under OOD/cross-cohort shift"
+    },
+    {
+      "ablation_id": "ABL-03",
+      "variant": "w/o Uncertainty / Conformal Calibration Head",
+      "removed_or_altered": "Replaces calibrated uncertainty wrapper with uncalibrated point logits",
+      "hypothesis_tested": "Quantifies ECE, Brier, and decision-curve utility gains"
+    },
+    {
+      "ablation_id": "ABL-04",
+      "variant": "w/o Niche External/Multi-Tier Training Data (Big-Open Only)",
+      "removed_or_altered": "Restricts training strictly to big-open corpus",
+      "hypothesis_tested": "Measures marginal value of niche/request-access domain grounding"
+    },
+    {
+      "ablation_id": "ABL-05",
+      "variant": "Negative Control (Permuted Primary Targets / Confounder-Only)",
+      "removed_or_altered": "Retains confounder covariates while permuting true signal",
+      "hypothesis_tested": "Falsifies shortcut learning or split leakage (must collapse near random baseline)"
+    }
+  ],
+  "statistical_plan": {
+    "random_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71,
+      83,
+      97,
+      101,
+      113,
+      127
+    ],
+    "confidence_interval_method": "Stratified non-parametric bootstrap (B = 2,000 resamples, 95% two-sided CI)",
+    "hypothesis_tests": [
+      "Two-sided paired Wilcoxon signed-rank test across paired folds/seeds (proposed vs strongest baseline)",
+      "Holm-Bonferroni step-down correction across all pairwise baseline & dataset comparisons (family-wise alpha = 0.05)",
+      "Effect size reporting: Cliff's delta + relative error reduction (%) alongside raw p-values"
+    ],
+    "primary_and_secondary_metrics": [
+      "AUPRC & AUROC (stratified by prevalence)",
+      "Calibration / Decision-Curve Net Benefit",
+      "External Cohort / Cross-Site Generalization",
+      "Subgroup Equity (Age/Sex/Ancestry)",
+      "Biological Enrichment / Pathway Validity"
+    ],
+    "failure_and_null_result_protocol": "If null hypothesis H0 is not rejected (corrected p >= 0.05) on external/niche regimes, report exact failure regimes, diagnostic error buckets, and boundary conditions transparently rather than cherry-picking subsets."
+  },
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (xingqiang/microbiology-opensource-filtered, U-Behavior: A method to promote spaced and..., PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Classical statistical / domain heuristic..., Pooled SOTA backbone (standard split & ERM), IRM / GroupDRO invariance baseline on identical grouped splits and matched hyperparameter budgets across all 10 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 10 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed CROSS_REGIME_TRANSFER_FAILURE architecture (Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimiza...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 10-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ],
+  "risks_and_controls": [
+    {
+      "risk": "Implicit data or entity leakage inflates baseline/proposed scores",
+      "severity": "Critical",
+      "mitigation": "Enforce Phase-0 SHA-256 group overlap assertions and ABL-05 negative-control permutation probe."
+    },
+    {
+      "risk": "Request-access (DUA/IRB) dataset approval delays execution timeline",
+      "severity": "High",
+      "mitigation": "Dual-tier design: submit DUA in Phase 0 while developing/validating full pipeline on open proxy cohorts."
+    },
+    {
+      "risk": "Unfair hyperparameter tuning favoring proposed method over baselines",
+      "severity": "High",
+      "mitigation": "Lock identical max HPO trial count and validation-only selection criteria across all models."
+    },
+    {
+      "risk": "Null result where H0 cannot be rejected under strict OOD shift",
+      "severity": "Medium",
+      "mitigation": "Pre-registered failure analysis protocol converts negative results into rigorous boundary-characterization findings."
+    }
+  ],
+  "novelty_audit": {
+    "project_slug": "20261212_232012_bio_compbio_cross-cohort-distribution-shift-robu",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 4,
+    "ablation_count": 5
+  }
+}

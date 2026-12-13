@@ -493,3 +493,49 @@ def test_job_slot_is_claimed_atomically() -> None:
     finally:
         with foundry_ui.JOB_LOCK:
             foundry_ui.JOB_STATE["running"] = False
+
+
+def test_run_store_and_skip_completed_cache(tmp_path: Path) -> None:
+    import foundry_ui
+    from research_foundry import cli
+    from research_foundry.phase_executor import run_project_phase
+    from research_foundry.run_store import (
+        ensure_project_plan_md,
+        list_project_artifacts,
+        load_plan_state,
+        load_run_history,
+        record_run,
+        save_plan_state,
+    )
+
+    proj_dir = _scaffold_project(tmp_path)
+    plan_file = ensure_project_plan_md(proj_dir)
+    assert plan_file.exists() and "Stage 1" in plan_file.read_text(encoding="utf-8")
+
+    save_plan_state(proj_dir, ["stage1_review_gap"], "Cohort DUA sent")
+    state = load_plan_state(proj_dir)
+    assert state["completed_tasks"] == ["stage1_review_gap"] and state["notes"] == "Cohort DUA sent"
+
+    run_project_phase(proj_dir, 0)
+    cached = cli._phase_already_cached(proj_dir, 0)
+    assert cached is not None and cached["status"] == "completed"
+    assert cli._phase_already_cached(proj_dir, 1) is None
+
+    entry = record_run(proj_dir, "run-phase", ok=True, summary={"phase": 0}, raw_log='{"ok": true}')
+    hist = load_run_history(proj_dir)
+    assert hist[0]["id"] == entry["id"] and hist[0]["log_file"].startswith("results/logs/")
+    assert any(a["path"] == "PROJECT_PLAN.md" for a in list_project_artifacts(proj_dir))
+
+    argv_cached = foundry_ui.build_argv({"action": "run-all", "project": "--latest"})
+    argv_force = foundry_ui.build_argv({"action": "run-all", "project": "--latest", "skip_completed": False})
+    assert "--skip-completed" in argv_cached
+    assert "--skip-completed" not in argv_force
+
+
+def test_ui_plan_endpoint_validation(live_server: int) -> None:
+    port = live_server
+    json_h = {"Content-Type": "application/json"}
+    assert _http(port, "POST", "/api/plan", b"{}", {**json_h, "Origin": "https://evil.example.com"})[0] == 403
+    assert _http(port, "POST", "/api/plan", b"{}", {"Content-Type": "text/plain"})[0] == 415
+    assert _http(port, "POST", "/api/plan", b'{"project":".."}', json_h)[0] == 400
+

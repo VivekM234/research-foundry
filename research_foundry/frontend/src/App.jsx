@@ -7,6 +7,7 @@ import { TopInstrumentBar } from './components/TopInstrumentBar';
 import { WorkspaceTabs, WORKSPACE_TABS } from './components/WorkspaceTabs';
 import { ProjectSummary } from './components/ProjectSummary';
 import { PortfolioRail } from './components/PortfolioRail';
+import { PlanAndResultsTab } from './components/PlanAndResultsTab';
 import { OverviewGapsTab } from './components/OverviewGapsTab';
 import { MethodologyRunnerTab } from './components/MethodologyRunnerTab';
 import { LiteratureTab } from './components/LiteratureTab';
@@ -88,7 +89,7 @@ export default function App() {
   const [projects, setProjects] = useState([]);
   const [activeSlug, setActiveSlug] = useState(null);
   const [detail, setDetail] = useState(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('plan');
   const [query, setQuery] = useState('');
   const [nicheFilter, setNicheFilter] = useState('all');
   const [modalKind, setModalKind] = useState(null);
@@ -188,7 +189,14 @@ export default function App() {
           await refreshProjects(selectNewest ? null : activeSlug);
           if (selectNewest) {
             const pList = await api('/api/projects');
-            if (pList[0]) await selectProject(pList[0].slug);
+            if (pList[0]) {
+              await selectProject(pList[0].slug);
+              setActiveTab('plan');
+              contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              notify('Project created & saved! Follow your step-by-step Plan below.');
+            }
+          } else if (st.returncode === 0 && (st.action === 'run-all' || st.action === 'run-phase')) {
+            notify('Results saved to disk.');
           }
         }
         wasRunningRef.current = !!st.running;
@@ -215,6 +223,20 @@ export default function App() {
 
   const runForProject = (payload) => {
     if (detail?.slug) runAction({ ...payload, project: detail.slug });
+  };
+
+  const savePlan = async (completedTasks, notes) => {
+    if (!detail?.slug || offline) return;
+    try {
+      const res = await api('/api/plan', {
+        method: 'POST',
+        body: { project: detail.slug, completed_tasks: completedTasks, notes },
+      });
+      setDetail((prev) => (prev ? { ...prev, plan_state: res.plan_state } : prev));
+      notify('Project plan progress saved.');
+    } catch (err) {
+      notify(`Action needed: ${err.message}`);
+    }
   };
 
   const stopRun = async () => {
@@ -333,6 +355,25 @@ export default function App() {
 
             {/* A CSS animation, so it stays smooth while a heavy tab is still rendering */}
             <div key={`${activeTab}-${detail?.slug || 'none'}`} className="fade-group rf-enter pt-4">
+              {activeTab === 'plan' && (
+                <PlanAndResultsTab
+                  detail={detail}
+                  busy={busy}
+                  offline={offline}
+                  onGoToTab={goToTab}
+                  onRunRemaining={() =>
+                    runForProject({
+                      action: 'run-all',
+                      venue: detail?.paper?.venue || 'neurips',
+                      skip_completed: true,
+                      compile: true,
+                    })
+                  }
+                  onSavePlan={savePlan}
+                  onCopied={(msg) => notify(msg)}
+                />
+              )}
+
               {activeTab === 'overview' && (
                 <OverviewGapsTab
                   detail={detail}
@@ -350,7 +391,20 @@ export default function App() {
                   livePhaseIdx={livePhaseIdx}
                   onRunPhase={(phase) => runForProject({ action: 'run-phase', phase })}
                   onRunAll={() =>
-                    runForProject({ action: 'run-all', venue: detail?.paper?.venue || 'neurips', compile: true })
+                    runForProject({
+                      action: 'run-all',
+                      venue: detail?.paper?.venue || 'neurips',
+                      skip_completed: true,
+                      compile: true,
+                    })
+                  }
+                  onForceRunAll={() =>
+                    runForProject({
+                      action: 'run-all',
+                      venue: detail?.paper?.venue || 'neurips',
+                      skip_completed: false,
+                      compile: true,
+                    })
                   }
                 />
               )}
@@ -432,7 +486,7 @@ export default function App() {
           />
         )}
 
-        <CommandDrawer status={status} onStop={stopRun} />
+        <CommandDrawer status={status} onStop={stopRun} onOpenPlan={() => goToTab('plan')} />
 
         <AnimatePresence>
           {toast && (

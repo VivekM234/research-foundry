@@ -1,0 +1,35 @@
+[
+  {
+    "id": "seed-20261206_014905",
+    "timestamp": "2026-12-13T04:28:31+00:00",
+    "action": "hunt-paper",
+    "ok": true,
+    "headline": "Cross-Cohort & Out-of-Distribution Generalization Beyond 'Adaptive Conformal Inference Under Distributio...' Using Niche & Credentialed Benchmarks",
+    "summary": {
+      "selected_gap_id": "SEED-GAP-02",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "novelty_score": 0.88,
+      "feasibility_score": 0.84,
+      "rigor_score": 0.89,
+      "overall_score": 0.871,
+      "baselines_to_beat": [
+        "Frozen/fine-tuned Seed Paper (gibbs2021adaptive)",
+        "GroupDRO / Domain-adversarial baseline",
+        "Post-hoc temperature scaling / Platt calibration"
+      ],
+      "anti_replication_mitigation": "Strictly enforces disjoint external validation cohorts and reports subgroup worst-case + calibration coverage.",
+      "estimated_compute_days": "6-12 days",
+      "novelty_audit": {
+        "project_slug": "20261206_014905_ai_ml_cross-cohort-out-of-distribution-gen",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 3,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]
