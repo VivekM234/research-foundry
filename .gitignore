@@ -8,6 +8,7 @@ venv/
 .tmp/
 
 # Node / Frontend
+node_modules/
 research_foundry/frontend/node_modules/
 research_foundry/web/dist/
 
@@ -18,3 +19,4 @@ research_foundry/web/dist/
 Thumbs.db
 
 .vercel
+.env*

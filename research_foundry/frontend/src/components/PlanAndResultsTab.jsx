@@ -143,18 +143,15 @@ export function PlanAndResultsTab({
   const toggleTask = async (taskId) => {
     const next = checked.includes(taskId) ? checked.filter((id) => id !== taskId) : [...checked, taskId];
     setChecked(next);
-    if (!offline) {
-      setSaving(true);
-      try {
-        await onSavePlan(next, notes);
-      } finally {
-        setSaving(false);
-      }
+    setSaving(true);
+    try {
+      await onSavePlan(next, notes);
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleSaveNotes = async () => {
-    if (offline) return;
     setSaving(true);
     try {
       await onSavePlan(checked, notes);
@@ -340,17 +337,15 @@ export function PlanAndResultsTab({
                 Saved directly inside <code>results/project_plan_state.json</code> for this research run.
               </p>
             </div>
-            {!offline && (
-              <button
-                type="button"
-                disabled={saving}
-                onClick={handleSaveNotes}
-                className="hyer-pill-dark"
-              >
-                <Sparkle size={14} weight="fill" />
-                <span>{saving ? 'Saving...' : 'Save notes'}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleSaveNotes}
+              className="hyer-pill-dark"
+            >
+              <Sparkle size={14} weight="fill" />
+              <span>{saving ? 'Saving...' : 'Save notes'}</span>
+            </button>
           </div>
           <textarea
             rows={3}

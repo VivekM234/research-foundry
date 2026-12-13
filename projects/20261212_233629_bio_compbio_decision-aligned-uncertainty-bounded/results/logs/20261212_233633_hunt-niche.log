@@ -1,0 +1,233 @@
+$ C:\Users\vivek\AppData\Local\Programs\Python\Python313\python.exe -m research_foundry hunt-niche --topic microbiology --niche bio_compbio --venue ieee --horizon 7-14 days --compile
+--------------------------------------------------------------------
+{
+  "ok": true,
+  "project_slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+  "project_dir": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+  "selected_gap": {
+    "gap_id": "GAP-04",
+    "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Microbiology Under Compute/Operational Constraints",
+    "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+    "niche": "bio_compbio",
+    "problem_statement": "Existing microbiology pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.",
+    "hypothesis": "Directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost.",
+    "null_hypothesis": "Decision-aligned optimization achieves identical Pareto frontier and risk coverage as post-hoc thresholding.",
+    "why_existing_methods_fail": "Surrogate cross-entropy/MSE optimization ignores asymmetric error costs and budget constraints.",
+    "supporting_papers": [
+      {
+        "uid": "epmc:PPR1366188",
+        "bibtex_key": "d2026lowdose",
+        "title": "Low-dose computed tomography and rapid molecular sputum testing in adults with suspected non-ventilator-associated hospital-acquired pneumonia: the HAP-FAST pilot sequential multiple assignment randomised trial with embedded qualitative and costing studies",
+        "authors": [
+          "Wootton D",
+          "Sherratt F",
+          "Powell I",
+          "Abrams S"
+        ],
+        "year": 2026,
+        "venue": "medRxiv",
+        "doi": "10.64898/2026.11.10.26367346",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.64898/2026.11.10.26367346",
+        "citation_count": 0
+      },
+      {
+        "uid": "cr:10.1093/hesc/9780198818144.003.0017",
+        "bibtex_key": "ford2019whole",
+        "title": "Whole genome sequencing in microbiology",
+        "authors": [
+          "Michael Ford"
+        ],
+        "year": 2019,
+        "venue": "Medical Microbiology",
+        "doi": "10.1093/hesc/9780198818144.003.0017",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1093/hesc/9780198818144.003.0017",
+        "citation_count": 0
+      },
+      {
+        "uid": "oa:W4238473618",
+        "bibtex_key": "layre2022microbiology",
+        "title": "Microbiology Spectrum",
+        "authors": [
+          "Emilie Layre",
+          "Reem Al-Mubarak",
+          "John T. Belisle",
+          "David Branch Moody"
+        ],
+        "year": 2022,
+        "venue": "Microbiology Spectrum",
+        "doi": "10.1128/microbiolspec",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1128/microbiolspec",
+        "citation_count": 443
+      },
+      {
+        "uid": "oa:W4232095376",
+        "bibtex_key": "anon2022international",
+        "title": "International Journal of Microbiology",
+        "authors": [],
+        "year": 2022,
+        "venue": "International Journal of Microbiology",
+        "doi": "10.1155/8472",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1155/8472",
+        "citation_count": 380
+      },
+      {
+        "uid": "oa:W4406864557",
+        "bibtex_key": "anon2025international",
+        "title": "INTERNATIONAL JOURNAL OF MEDICAL MICROBIOLOGY",
+        "authors": [],
+        "year": 2025,
+        "venue": "",
+        "doi": "10.34218/ijomm",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.34218/ijomm",
+        "citation_count": 283
+      }
+    ],
+    "unsolved_assumptions": [
+      "Show mismatch between reported proxy scores and operational/physical/clinical decision utility.",
+      "Decision-curve / conformal risk / physical conservation residual comparison against proxy-trained baselines."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "hf:xingqiang/microbiology-opensource-filtered",
+        "name": "xingqiang/microbiology-opensource-filtered",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-opensource-filtered",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Opensource Filtered\n\t\n\nFiltered microbiology QA from open-source datasets (270K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n243,578\n\n\nValidation\n13,532\n\n\nTest\n13,533\n\n\nTotal\n270,643\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer o",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "131 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-opensource-filtered')\"",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "dryad:doi:10.5061/dryad.cnp5hqck8",
+        "name": "U-Behavior: A method to promote spaced and interleaved retrieval practice in challenging undergraduate microbiology and biomedical sciences courses",
+        "source": "dryad",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://datadryad.org/stash/dataset/doi%3A10.5061/dryad.cnp5hqck8",
+        "description": "<p>The underlying data for this study consist of anonymized student performance metrics, retrieval practice activity (RPA) usage logs (including timestamps of quiz attempts, scores, spacing intervals, and mixing patterns), UB-rubric scores, demographic descriptors (aggregated only), and exam/retention test scores from ",
+        "domains": [],
+        "license_name": "https://spdx.org/licenses/CC0-1.0.html",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "hf:xingqiang/microbiology-textbook-qa",
+        "name": "xingqiang/microbiology-textbook-qa",
+        "source": "huggingface",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets/xingqiang/microbiology-textbook-qa",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\t🦠 Textbook Qa\n\t\n\nMicrobiology QA from medical textbooks via LLM (15K samples)\n\n\t\n\t\t\n\t\n\t\n\t\t📊 Dataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\nSamples\n\n\n\t\t\nTrain\n13,938\n\n\nValidation\n774\n\n\nTest\n775\n\n\nTotal\n15,487\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t📝 Data Format\n\t\n\n{\n  \"instruction\": \"Question or instruction\",\n  \"input\": \"Optional context\",\n  \"output\": \"Answer or response\",\n  \"sourc",
+        "domains": [],
+        "license_name": "apache-2.0",
+        "size_hint": "123 downloads",
+        "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "",
+        "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('xingqiang/microbiology-textbook-qa')\"",
+        "relevance_score": 1.0
+      }
+    ],
+    "proposed_method_concept": "Risk-constrained Lagrangian training objective with finite-sample conformal wrappers and multi-fidelity budgeted inference.",
+    "baselines_to_beat": [
+      "Standard surrogate-trained model + post-hoc thresholding",
+      "Conformalized baseline without cost-aware training",
+      "Unconstrained heavyweight SOTA oracle"
+    ],
+    "novelty_score": 0.88,
+    "feasibility_score": 0.9,
+    "rigor_score": 0.85,
+    "overall_score": 0.877,
+    "cliche_flags": [
+      "Deduped against prior project registry"
+    ],
+    "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+    "estimated_compute_days": "4-8 days",
+    "signature": "f2d96a57f6f73da9"
+  },
+  "gap_count": 5,
+  "novelty_audit": {
+    "project_slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 3,
+    "ablation_count": 5
+  },
+  "scaffold_paths": {
+    "methodology_md": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\METHODOLOGY.md",
+    "methodology_spec": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\methodology_spec.json",
+    "execution_plan": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\execution_plan.json",
+    "agent_runbook": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\AGENT_RUNBOOK.md",
+    "stats_eval": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\experiments\\stats_eval.py",
+    "run_phase": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\experiments\\run_phase.py"
+  },
+  "paper": {
+    "venue": "ieee",
+    "mode": "pre_execution_registered_report",
+    "tex_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\main.tex",
+    "bib_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\references.bib",
+    "md_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\PAPER.md",
+    "cited_count": 13
+  },
+  "compile": {
+    "ok": true,
+    "tectonic_bin": "C:\\Users\\vivek\\.local\\bin\\tectonic.EXE",
+    "returncode": 0,
+    "pdf_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\main.pdf",
+    "page_count": 3,
+    "citation_check": {
+      "ok": true,
+      "defined_count": 13,
+      "cited_count": 8,
+      "missing_keys": [],
+      "unused_keys": [
+        "am2026assessing",
+        "anon2013microbiology",
+        "j2026antibiotic",
+        "kc2026bridging",
+        "parija2023textbook"
+      ]
+    },
+    "tex_warnings": 29
+  }
+}
+
+[Process exited with code 0]

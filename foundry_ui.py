@@ -550,11 +550,20 @@ class FoundryHandler(BaseHTTPRequestHandler):
             self._send_json(
                 {
                     "ok": True,
+                    "cloud": False,
+                    "db_connected": False,
+                    "local_disk": True,
                     "tectonic": find_tectonic(),
                     "backends": detect_available_backends(),
                     "project_count": len(get_projects()),
                 }
             )
+            return
+
+        if path == "/api/auth":
+            prof_path = PROJECTS_DIR / ".local_profile.json"
+            user = _read_json_safe(prof_path, None)
+            self._send_json({"ok": True, "local": True, "user": user})
             return
 
         if path == "/api/config":
@@ -622,13 +631,42 @@ class FoundryHandler(BaseHTTPRequestHandler):
             return
         # Requiring a JSON content type forces a CORS preflight for cross-site pages, which we never grant.
         req_path = self.path.split("?")[0]
-        if "application/json" not in (self.headers.get("Content-Type") or "").lower() and req_path in {"/api/run", "/api/plan"}:
+        if "application/json" not in (self.headers.get("Content-Type") or "").lower() and req_path in {"/api/run", "/api/plan", "/api/auth"}:
             self._send_json({"error": "Content-Type must be application/json"}, 415)
             return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/stop":
             stopped = stop_active_job()
             self._send_json({"ok": True, "stopped": stopped})
+            return
+
+        if parsed.path == "/api/auth":
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                if length > MAX_BODY_BYTES:
+                    raise ValueError("Request body too large.")
+                payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+                action = str(payload.get("action") or "").strip()
+                prof_path = PROJECTS_DIR / ".local_profile.json"
+                if action == "logout":
+                    if prof_path.exists():
+                        prof_path.unlink()
+                    self._send_json({"ok": True, "user": None})
+                    return
+                existing = _read_json_safe(prof_path, {}) or {}
+                email = str(payload.get("email") or existing.get("email") or "local@research.foundry").strip()
+                user = {
+                    "id": "local-disk",
+                    "email": email,
+                    "display_name": str(payload.get("display_name") or existing.get("display_name") or email.split("@")[0]).strip(),
+                    "default_niche": str(payload.get("default_niche") or existing.get("default_niche") or "ai_ml"),
+                    "default_venue": str(payload.get("default_venue") or existing.get("default_venue") or "neurips"),
+                }
+                PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
+                prof_path.write_text(json.dumps(user, indent=2), encoding="utf-8")
+                self._send_json({"ok": True, "user": user})
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, 400)
             return
 
         if parsed.path == "/api/plan":

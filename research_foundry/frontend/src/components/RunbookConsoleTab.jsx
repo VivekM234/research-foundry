@@ -63,11 +63,31 @@ export function RunbookConsoleTab({ detail, health, offline, status, onCheckEnv,
           </button>
         </div>
         <dl className="m-0 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <EnvRow label="Backend" ok={!offline} value={offline ? 'Preview only, no server' : 'Running on this computer'} />
           <EnvRow
-            label="Tectonic LaTeX"
+            label="Backend & Database"
+            ok={!offline || Boolean(health?.cloud)}
+            value={
+              health?.cloud
+                ? health?.db_connected
+                  ? 'Vercel Cloud + Neon Postgres'
+                  : 'Vercel Cloud + Browser Vault'
+                : offline
+                ? 'Browser storage only'
+                : 'Running on your computer'
+            }
+          />
+          <EnvRow
+            label="Tectonic LaTeX PDF"
             ok={Boolean(health?.tectonic)}
-            value={health?.tectonic ? 'Ready' : offline || !health ? 'Not checked' : 'Action needed: not found'}
+            value={
+              health?.tectonic
+                ? 'Ready'
+                : health?.cloud
+                ? 'Local only (TeX/Bib download ready in Cloud)'
+                : offline || !health
+                ? 'Not checked'
+                : 'Action needed: not found'
+            }
           />
         </dl>
         {backends.length > 0 && (

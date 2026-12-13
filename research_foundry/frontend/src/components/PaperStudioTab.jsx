@@ -16,7 +16,7 @@ const DOWNLOADS = [
   ['has_md', 'paper/PAPER.md', 'PAPER.md'],
 ];
 
-export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompile }) {
+export function PaperStudioTab({ detail, config, busy, offline, cloud, onDraftAndCompile }) {
   const paper = detail?.paper || {};
   const venues = config?.venues?.length ? config.venues : FALLBACK_VENUES;
   const [venue, setVenue] = useState(paper.venue || venues[0]?.value || 'neurips');
@@ -27,6 +27,7 @@ export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompil
   const slug = detail.slug;
   const hasResults = Boolean(detail.results?.statistical_summary);
   const pending = hasPendingCells(paper);
+  const canPreviewPdf = Boolean(paper.has_pdf) && !offline && !cloud;
   const pdfUrl = fileUrl(slug, 'paper/main.pdf', { bust: detail._loadedAt });
 
   return (
@@ -52,7 +53,7 @@ export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompil
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          {paper.has_pdf && !offline && (
+          {canPreviewPdf && (
             <a href={fileUrl(slug, 'paper/main.pdf', { download: true })} className="hyer-pill-cobalt hyer-pill-lg">
               <FilePdf size={20} weight="fill" />
               <span>Download PDF</span>
@@ -91,7 +92,7 @@ export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompil
         <h3 className="font-display mb-3 text-xl font-bold text-[var(--rf-ink)]">
           PDF preview <span className="num text-sm text-[var(--rf-muted)]">{(paper.venue || venue).toUpperCase()}</span>
         </h3>
-        {paper.has_pdf && !offline ? (
+        {canPreviewPdf ? (
           <>
             <iframe src={`${pdfUrl}#view=FitH`} title="Compiled paper PDF" className="pdf-frame h-[75svh] w-full rounded-[24px] bg-[var(--rf-ice)]" />
             <a href={pdfUrl} target="_blank" rel="noreferrer" className="hyer-pill-outline mt-3">
@@ -102,10 +103,12 @@ export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompil
           <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[24px] bg-[var(--rf-ice)] p-8 text-center">
             <FilePdf size={44} weight="fill" className="text-[var(--rf-cobalt)]" />
             <p className="font-display mt-3 text-xl font-bold text-[var(--rf-ink)]">
-              {paper.has_pdf ? 'PDF preview needs the local server' : 'No PDF yet'}
+              {cloud ? 'LaTeX & BibTeX ready in Cloud' : paper.has_pdf ? 'PDF preview needs the local server' : 'No PDF yet'}
             </p>
-            <p className="mt-1 max-w-sm text-sm text-[var(--rf-muted)]">
-              {paper.has_pdf
+            <p className="mt-1 max-w-md text-sm text-[var(--rf-muted)]">
+              {cloud
+                ? 'Download main.tex, references.bib, and PAPER.md above, or open locally to compile the PDF binary with Tectonic.'
+                : paper.has_pdf
                 ? 'This hosted copy shows the LaTeX source below.'
                 : 'Pick a venue, then choose “Draft and compile”.'}
             </p>

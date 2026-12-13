@@ -2,6 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { ArrowRight, Compass, FileText, Database } from '@phosphor-icons/react';
 import { api, livePhase, loadDemoSnapshot } from './lib/api';
+import {
+  getBrowserVaultDetail,
+  getPlanFromBrowserVault,
+  listAllBrowserVaultBundles,
+  listBrowserVaultProjects,
+  savePlanToBrowserVault,
+  saveProjectToBrowserVault,
+} from './lib/localVault';
 import { EASE, Reveal, move, rise, stagger } from './lib/motion';
 import { TopInstrumentBar } from './components/TopInstrumentBar';
 import { WorkspaceTabs, WORKSPACE_TABS } from './components/WorkspaceTabs';
@@ -16,6 +24,7 @@ import { PaperStudioTab } from './components/PaperStudioTab';
 import { RunbookConsoleTab } from './components/RunbookConsoleTab';
 import { CommandDrawer } from './components/CommandDrawer';
 import { LaunchModal } from './components/LaunchModal';
+import { ProfileModal } from './components/ProfileModal';
 
 const EMPTY_CONFIG = { niches: [], venues: [] };
 
@@ -93,6 +102,8 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [nicheFilter, setNicheFilter] = useState('all');
   const [modalKind, setModalKind] = useState(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const [toast, setToast] = useState('');
   const [status, setStatus] = useState({ running: false, logs: '', returncode: null });
   const wasRunningRef = useRef(false);
@@ -119,66 +130,95 @@ export default function App() {
     }
   }, []);
 
+  const profileKey = user?.id || 'guest';
+
   const selectProject = useCallback(
-    async (slug, snapOverride = null) => {
+    async (slug, snapOverride = null, pKeyOverride = null) => {
       if (!slug) return;
+      const pKey = pKeyOverride || profileKey;
       setActiveSlug(slug);
       wantedSlug.current = slug;
       const snap = snapOverride || snapshot;
-      if (offline && snap?.details?.[slug]) {
-        setDetail({ ...snap.details[slug], _loadedAt: Date.now() });
+      const vaultDetail = getBrowserVaultDetail(pKey, slug);
+      const vaultPlan = getPlanFromBrowserVault(pKey, slug);
+
+      if (offline) {
+        const picked = vaultDetail || snap?.details?.[slug];
+        if (picked) {
+          setDetail({ ...picked, plan_state: vaultPlan || picked.plan_state, _loadedAt: Date.now() });
+        }
         return;
       }
       try {
         const data = await api('/api/project?slug=' + encodeURIComponent(slug));
-        data._loadedAt = Date.now();
-        // A slower, older request must not replace the project picked after it.
-        if (wantedSlug.current === slug) setDetail(data);
+        const merged = {
+          ...data,
+          plan_state:
+            vaultPlan && (!data.plan_state?.updated_at || vaultPlan.updated_at > data.plan_state.updated_at)
+              ? vaultPlan
+              : data.plan_state,
+          _loadedAt: Date.now(),
+        };
+        if (wantedSlug.current === slug) setDetail(merged);
       } catch (_) {
-        if (snap?.details?.[slug]) {
-          setDetail({ ...snap.details[slug], _loadedAt: Date.now() });
+        const picked = vaultDetail || snap?.details?.[slug];
+        if (picked) {
+          setDetail({ ...picked, plan_state: vaultPlan || picked.plan_state, _loadedAt: Date.now() });
         }
       }
     },
-    [offline, snapshot]
+    [offline, snapshot, profileKey]
   );
 
   const refreshProjects = useCallback(
-    async (preferSlug = null) => {
+    async (preferSlug = null, pKeyOverride = null) => {
+      const pKey = pKeyOverride || profileKey;
+      const localList = listBrowserVaultProjects(pKey);
       try {
-        const list = await api('/api/projects');
-        setProjects(list);
-        const target = preferSlug || activeSlug || (list[0] ? list[0].slug : null);
-        if (target) await selectProject(target);
+        const serverList = await api('/api/projects');
+        const seen = new Set(serverList.map((p) => p.slug));
+        const merged = [...localList.filter((p) => !seen.has(p.slug)), ...serverList];
+        setProjects(merged);
+        const target = preferSlug || activeSlug || (merged[0] ? merged[0].slug : null);
+        if (target) await selectProject(target, null, pKey);
       } catch (_) {
         const snap = await loadDemoSnapshot();
         if (snap) {
           setSnapshot(snap);
           setOffline(true);
           if (snap.config) setConfig(snap.config);
-          setProjects(snap.projects || []);
-          const target = preferSlug || snap.projects?.[0]?.slug;
-          if (target) await selectProject(target, snap);
+          const snapList = snap.projects || [];
+          const seen = new Set(snapList.map((p) => p.slug));
+          const merged = [...localList.filter((p) => !seen.has(p.slug)), ...snapList];
+          setProjects(merged);
+          const target = preferSlug || merged[0]?.slug;
+          if (target) await selectProject(target, snap, pKey);
         }
       }
     },
-    [activeSlug, selectProject]
+    [activeSlug, selectProject, profileKey]
   );
 
   useEffect(() => {
     (async () => {
       const ok = await loadHealth();
+      let currentUser = null;
       if (ok) {
         try {
           setConfig(await api('/api/config'));
         } catch (_) {}
+        try {
+          const authRes = await api('/api/auth');
+          currentUser = authRes.user || null;
+          setUser(currentUser);
+        } catch (_) {}
       }
-      await refreshProjects();
+      await refreshProjects(null, currentUser?.id || 'guest');
     })();
   }, []);
 
   useEffect(() => {
-    if (offline) return undefined;
+    if (offline || health?.cloud) return undefined;
     const id = setInterval(async () => {
       try {
         const st = await api('/api/status');
@@ -206,16 +246,54 @@ export default function App() {
   }, [offline, activeSlug, loadHealth, refreshProjects, selectProject]);
 
   const runAction = async (payload) => {
-    if (offline) {
-      const why = 'this is a preview. Run `python -m research_foundry ui` on your computer to start jobs.';
+    if (offline && !health?.cloud) {
+      const why = 'Offline mode: open your Profile to sign in or run `python -m research_foundry ui` locally.';
       notify(`Action needed: ${why}`);
       return why;
     }
+    const isCloud = Boolean(health?.cloud);
+    if (isCloud) {
+      setStatus({ running: true, action: payload.action, command: `cloud://${payload.action}`, logs: 'Running in Vercel Cloud…', returncode: null });
+    }
     try {
-      await api('/api/run', { method: 'POST', body: payload });
+      const body = isCloud && payload.project ? { ...payload, client_detail: detail } : payload;
+      const res = await api('/api/run', { method: 'POST', body });
+      if (res?.synchronous) {
+        setStatus({
+          running: false,
+          action: payload.action,
+          command: `cloud://${payload.action}`,
+          elapsed: res.elapsed || 0,
+          logs: res.message || JSON.stringify(res.result || { ok: true, project_slug: res.project_slug }, null, 2),
+          returncode: 0,
+        });
+        if (res.detail && res.summary) {
+          saveProjectToBrowserVault(profileKey, res.summary, res.detail);
+          setProjects((prev) => [res.summary, ...prev.filter((p) => p.slug !== res.summary.slug)]);
+          setActiveSlug(res.project_slug);
+          setDetail({ ...res.detail, _loadedAt: Date.now() });
+          if (payload.action === 'hunt-niche' || payload.action === 'hunt-paper') {
+            setActiveTab('plan');
+            contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          notify(
+            res.cloud_saved
+              ? 'Saved permanently to Neon Postgres cloud!'
+              : 'Saved to your Browser Vault (Sign in to sync across devices).'
+          );
+        } else if (payload.action === 'check-env') {
+          notify(res.message || 'Cloud DB ready.');
+        } else if (res.datasets) {
+          notify(`Found ${res.datasets.all?.length || 0} datasets across 3 tiers.`);
+        }
+        return true;
+      }
       notify(`Started: ${payload.action}`);
       return true;
     } catch (err) {
+      if (isCloud) {
+        setStatus((prev) => ({ ...prev, running: false, returncode: 1, logs: err.message }));
+      }
       notify(`Action needed: ${err.message}`);
       return err.message;
     }
@@ -226,17 +304,55 @@ export default function App() {
   };
 
   const savePlan = async (completedTasks, notes) => {
-    if (!detail?.slug || offline) return;
+    if (!detail?.slug) return;
+    const planState = {
+      completed_tasks: Array.from(new Set(completedTasks)).sort(),
+      notes: String(notes || ''),
+      updated_at: new Date().toISOString(),
+    };
+    savePlanToBrowserVault(profileKey, detail.slug, planState);
+    if (offline) {
+      setDetail((prev) => (prev ? { ...prev, plan_state: planState } : prev));
+      notify('Saved to Browser Storage.');
+      return;
+    }
     try {
       const res = await api('/api/plan', {
         method: 'POST',
         body: { project: detail.slug, completed_tasks: completedTasks, notes },
       });
-      setDetail((prev) => (prev ? { ...prev, plan_state: res.plan_state } : prev));
-      notify('Project plan progress saved.');
+      setDetail((prev) => (prev ? { ...prev, plan_state: res.plan_state || planState } : prev));
+      notify(res.cloud_saved === false ? 'Saved to Browser Storage (Sign in for Cloud DB).' : 'Project plan saved!');
     } catch (err) {
-      notify(`Action needed: ${err.message}`);
+      setDetail((prev) => (prev ? { ...prev, plan_state: planState } : prev));
+      notify('Saved to Browser Storage (Cloud sync unavailable).');
     }
+  };
+
+  const handleAuth = async (payload) => {
+    const res = await api('/api/auth', { method: 'POST', body: payload });
+    const nextUser = res.user || null;
+    setUser(nextUser);
+    if (nextUser && health?.db_connected) {
+      const guestBundles = listAllBrowserVaultBundles('guest');
+      if (guestBundles.length > 0) {
+        await api('/api/sync', { method: 'POST', body: { projects: guestBundles } }).catch(() => {});
+      }
+    }
+    await loadHealth();
+    await refreshProjects(null, nextUser?.id || 'guest');
+    notify(nextUser ? `Signed in as ${nextUser.display_name}` : 'Signed out.');
+  };
+
+  const handleSyncVault = async () => {
+    const bundles = [
+      ...listAllBrowserVaultBundles('guest'),
+      ...listAllBrowserVaultBundles(profileKey),
+    ];
+    if (!bundles.length) return;
+    const res = await api('/api/sync', { method: 'POST', body: { projects: bundles } });
+    await refreshProjects();
+    notify(`Synced ${res.synced || 0} project(s) to Neon Postgres cloud.`);
   };
 
   const stopRun = async () => {
@@ -283,9 +399,11 @@ export default function App() {
           <TopInstrumentBar
             health={health}
             offline={offline}
+            user={user}
             running={busy}
             onHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             onOpenModal={setModalKind}
+            onOpenProfile={() => setProfileOpen(true)}
             onCheckEnv={() => runAction({ action: 'check-env' })}
             onStop={stopRun}
           />
@@ -419,6 +537,7 @@ export default function App() {
                   config={config}
                   busy={busy}
                   offline={offline}
+                  cloud={Boolean(health?.cloud)}
                   onDraftAndCompile={(venue) => runForProject({ action: 'draft-paper', venue, compile: true })}
                 />
               )}
@@ -483,6 +602,20 @@ export default function App() {
               if (result === true) setModalKind(null);
               return result;
             }}
+          />
+        )}
+
+        {profileOpen && (
+          <ProfileModal
+            user={user}
+            cloud={Boolean(health?.cloud)}
+            dbConnected={Boolean(health?.db_connected)}
+            config={config}
+            vaultCount={listBrowserVaultProjects('guest').length + (user ? listBrowserVaultProjects(user.id).length : 0)}
+            onClose={() => setProfileOpen(false)}
+            onAuth={handleAuth}
+            onSyncVault={handleSyncVault}
+            onUseLocalOnly={() => notify('Using local browser storage for this session.')}
           />
         )}
 

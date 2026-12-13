@@ -1,7 +1,8 @@
 import React from 'react';
-import { Plus, StopCircle, CheckCircle, WarningCircle, Broadcast } from '@phosphor-icons/react';
+import { Plus, StopCircle, CheckCircle, WarningCircle, CloudCheck, UserCircle } from '@phosphor-icons/react';
 
-export function TopInstrumentBar({ health, offline, running, onHome, onOpenModal, onCheckEnv, onStop }) {
+export function TopInstrumentBar({ health, offline, user, running, onHome, onOpenModal, onOpenProfile, onCheckEnv, onStop }) {
+  const isCloud = Boolean(health?.cloud);
   return (
     <header className="rf-wrap flex flex-wrap items-center justify-between gap-4 pt-6 pb-4">
       <a
@@ -19,13 +20,18 @@ export function TopInstrumentBar({ health, offline, running, onHome, onOpenModal
         <button
           type="button"
           onClick={onCheckEnv}
-          title="Verify local environment and LaTeX toolchain"
+          title={isCloud ? 'Neon Postgres & Vercel Cloud status' : 'Verify local environment and LaTeX toolchain'}
           className="hyer-pill-outline"
         >
-          {offline ? (
+          {isCloud ? (
             <>
-              <Broadcast size={16} weight="bold" className="text-[var(--rf-cobalt)]" />
-              <span>Preview only</span>
+              <CloudCheck size={16} weight="fill" className="text-[var(--rf-cobalt)]" />
+              <span>{health?.db_connected ? 'Cloud DB ready' : 'Browser vault'}</span>
+            </>
+          ) : offline ? (
+            <>
+              <CheckCircle size={16} weight="bold" className="text-[var(--rf-cobalt)]" />
+              <span>Browser vault</span>
             </>
           ) : health?.tectonic ? (
             <>
@@ -38,6 +44,11 @@ export function TopInstrumentBar({ health, offline, running, onHome, onOpenModal
               <span>Check setup</span>
             </>
           )}
+        </button>
+
+        <button type="button" onClick={onOpenProfile} className="hyer-pill-outline">
+          <UserCircle size={17} weight={user ? 'fill' : 'bold'} className="text-[var(--rf-cobalt)]" />
+          <span>{user ? user.display_name : 'Sign in'}</span>
         </button>
 
         {running ? (

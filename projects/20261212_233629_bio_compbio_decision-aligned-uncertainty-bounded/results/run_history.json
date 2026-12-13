@@ -1,0 +1,73 @@
+[
+  {
+    "id": "run-1797136593097",
+    "timestamp": "2026-12-13T04:36:33+00:00",
+    "action": "hunt-niche",
+    "command": "C:\\Users\\vivek\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m research_foundry hunt-niche --topic microbiology --niche bio_compbio --venue ieee --horizon 7-14 days --compile",
+    "ok": true,
+    "returncode": 0,
+    "elapsed": 9.9,
+    "headline": "Decision-Aligned & Uncertainty-Bounded Optimization for Microbiology Under Compute/Operational Constraints",
+    "summary": {
+      "selected_gap_id": "GAP-04",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "ok": true,
+      "paper_compiled": true,
+      "page_count": 3,
+      "novelty_audit": {
+        "project_slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 3,
+        "ablation_count": 5
+      }
+    },
+    "log_file": "results/logs/20261212_233633_hunt-niche.log"
+  },
+  {
+    "id": "seed-20261212_233629",
+    "timestamp": "2026-12-13T04:36:33+00:00",
+    "action": "hunt-niche",
+    "ok": true,
+    "headline": "Decision-Aligned & Uncertainty-Bounded Optimization for Microbiology Under Compute/Operational Constraints",
+    "summary": {
+      "selected_gap_id": "GAP-04",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "novelty_audit": {
+        "project_slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+        "passed": true,
+        "audit_score": 1.0,
+        "findings": [],
+        "phase_count": 6,
+        "baseline_count": 3,
+        "ablation_count": 5
+      },
+      "paper_compiled": true
+    },
+    "log_file": ""
+  }
+]

@@ -372,6 +372,41 @@
         "cited_count": 12
       },
       "updated_at": "2026-12-13T04:20:18.369598+00:00"
+    },
+    {
+      "slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+      "project_dir": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+      "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Microbiology Under Compute/Operational Constraints",
+      "niche": "bio_compbio",
+      "venue": "ieee",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "gap_signature": "f2d96a57f6f73da9",
+      "title_tokens": [
+        "decision-aligned",
+        "uncertainty-bounded",
+        "optimization",
+        "microbiology",
+        "under",
+        "compute/operational",
+        "constraints"
+      ],
+      "seed_title": "",
+      "status": "paper_compiled",
+      "artifacts": {
+        "methodology_md": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\METHODOLOGY.md",
+        "methodology_spec": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\methodology_spec.json",
+        "execution_plan": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\execution_plan.json",
+        "agent_runbook": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\methodology\\AGENT_RUNBOOK.md",
+        "stats_eval": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\experiments\\stats_eval.py",
+        "run_phase": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\experiments\\run_phase.py",
+        "venue": "ieee",
+        "mode": "pre_execution_registered_report",
+        "tex_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\main.tex",
+        "bib_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\references.bib",
+        "md_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\PAPER.md",
+        "cited_count": 13
+      },
+      "updated_at": "2026-12-13T04:36:33.085529+00:00"
     }
   ]
 }
