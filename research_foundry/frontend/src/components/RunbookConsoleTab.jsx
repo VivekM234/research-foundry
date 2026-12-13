@@ -1,122 +1,105 @@
 import React from 'react';
-import { DownloadSimple, TerminalWindow, CheckCircle, WarningCircle, Cpu } from '@phosphor-icons/react';
-import { MarkdownView } from './MarkdownView';
+import { DownloadSimple, CheckCircle, WarningCircle } from '@phosphor-icons/react';
+import { Markdown } from './Markdown';
 import { fileUrl, formatDuration } from '../lib/api';
+
+function jobState(status) {
+  if (status?.running) return 'Running now';
+  if (status?.returncode === 0) return 'Completed';
+  if (status?.returncode != null) return `Action needed: failed (exit ${status.returncode})`;
+  return 'Idle';
+}
+
+function EnvRow({ label, ok, value }) {
+  const Icon = ok ? CheckCircle : WarningCircle;
+  return (
+    <div className="rounded-2xl bg-[var(--rf-ice)] p-4">
+      <dt className="text-[13px] font-bold text-[var(--rf-muted)]">{label}</dt>
+      <dd className="m-0 mt-1 flex items-center gap-2 text-base font-bold text-[var(--rf-ink)]">
+        <Icon size={20} weight="fill" className="shrink-0 text-[var(--rf-cobalt)]" />
+        {value}
+      </dd>
+    </div>
+  );
+}
 
 export function RunbookConsoleTab({ detail, health, offline, status, onCheckEnv, onStop }) {
   const rawLogs = status?.logs;
   const logText = Array.isArray(rawLogs) ? rawLogs.join('\n') : String(rawLogs || '');
   const running = Boolean(status?.running);
-  const backends = health?.backends || {};
+  const backends = Object.entries(health?.backends || {});
 
   return (
-    <div className="fade-group flex flex-col gap-10">
-      {/* Environment & Toolchain Status */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="hyer-corner-card p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-[var(--rf-cobalt)]">
-              <Cpu size={20} weight="bold" />
-              <span className="text-xs font-bold uppercase tracking-wider">Runtime Environment</span>
-            </div>
-            <button type="button" onClick={onCheckEnv} className="hyer-pill-outline px-4 py-1.5 text-xs">
-              Check Env
+    <div className="flex flex-col gap-10">
+      <section className="rf-dark rounded-[28px] bg-[var(--rf-navy-deep)] p-5 text-white shadow-[var(--shadow-navy)] md:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl font-bold">Live console</h2>
+            <p className="mt-1 text-sm font-bold text-[var(--rf-sky-soft)]">
+              {jobState(status)}
+              {status?.elapsed > 0 && <span className="num"> · {formatDuration(status.elapsed)}</span>}
+            </p>
+          </div>
+          {running && (
+            <button type="button" onClick={onStop} className="hyer-pill-light">
+              Stop job
             </button>
-          </div>
-
-          <div className="mt-4 flex flex-col gap-3 text-xs">
-            <div className="flex items-center justify-between rounded-xl bg-white p-3.5">
-              <span className="font-semibold text-[var(--rf-ink)]">Backend Mode</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--rf-cobalt)]">
-                {offline ? <WarningCircle size={14} weight="fill" /> : <CheckCircle size={14} weight="fill" />}
-                {offline ? 'Static Showcase' : 'Live Localhost'}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between rounded-xl bg-white p-3.5">
-              <span className="font-semibold text-[var(--rf-ink)]">Tectonic LaTeX</span>
-              <span className="num truncate max-w-[180px] text-[var(--rf-ink-2)]" title={health?.tectonic || ''}>
-                {health?.tectonic ? 'Ready' : 'Not Checked'}
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-white p-3.5">
-              <div className="font-semibold text-[var(--rf-ink)]">Detected Backends</div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {Object.keys(backends).length === 0 ? (
-                  <span className="text-[var(--rf-muted)]">Click Check Env to inspect local backends</span>
-                ) : (
-                  Object.entries(backends).map(([k, v]) => (
-                    <span
-                      key={k}
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        v ? 'bg-[var(--rf-cobalt-soft)] text-[var(--rf-cobalt)]' : 'bg-[var(--rf-ice)] text-[var(--rf-muted)]'
-                      }`}
-                    >
-                      {k}: {v ? 'Available' : 'Off'}
-                    </span>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
+          )}
         </div>
-
-        {/* Full Live Command Console */}
-        <div className="rounded-3xl bg-[var(--rf-navy-deep)] p-6 text-white shadow-[var(--shadow-navy)] lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
-            <div className="flex items-center gap-2.5">
-              <TerminalWindow size={18} className="text-[var(--rf-sky-mid)]" />
-              <span className="font-display text-lg font-bold">Live Command Console</span>
-              <span className="rounded-full bg-[var(--rf-navy-elevated)] px-3 py-0.5 text-xs font-semibold text-[var(--rf-sky-soft)]">
-                {running ? 'RUNNING NOW' : status?.returncode === 0 ? 'COMPLETED' : status?.returncode != null ? `FAILED (${status.returncode})` : 'IDLE'}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {status?.elapsed > 0 && (
-                <span className="num text-xs text-[var(--rf-sky-mid)]">{formatDuration(status.elapsed)}</span>
-              )}
-              {running && (
-                <button
-                  type="button"
-                  onClick={onStop}
-                  className="rounded-full bg-[var(--rf-cobalt)] px-4 py-1.5 text-xs font-bold text-white"
-                >
-                  Stop Job
-                </button>
-              )}
-            </div>
-          </div>
-
-          <pre className="h-[260px] overflow-auto rounded-2xl bg-[#070b16] p-4 font-mono-tech text-xs leading-relaxed text-[var(--rf-sky-soft)]">
-            {logText || '$ Ready — launch a niche hunt, seed paper dissection, or phase run to stream logs here.'}
-          </pre>
-        </div>
+        <pre
+          tabIndex={0}
+          aria-label="Job log"
+          className="mt-4 h-[36svh] min-h-[220px] overflow-y-auto rounded-2xl bg-[var(--rf-navy-black)] p-4 text-[13px] leading-relaxed break-all whitespace-pre-wrap text-[var(--rf-sky-soft)]"
+        >
+          {logText || '$ Ready. Start a hunt or run a phase to stream logs here.'}
+        </pre>
       </section>
 
-      {/* AGENT_RUNBOOK.md */}
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-display text-2xl font-bold text-[var(--rf-ink)]">Your setup</h3>
+          <button type="button" onClick={onCheckEnv} className="hyer-pill-outline">
+            Check again
+          </button>
+        </div>
+        <dl className="m-0 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <EnvRow label="Backend" ok={!offline} value={offline ? 'Preview only, no server' : 'Running on this computer'} />
+          <EnvRow
+            label="Tectonic LaTeX"
+            ok={Boolean(health?.tectonic)}
+            value={health?.tectonic ? 'Ready' : offline || !health ? 'Not checked' : 'Action needed: not found'}
+          />
+        </dl>
+        {backends.length > 0 && (
+          <ul className="flex flex-wrap gap-2 text-[13px] font-bold">
+            {backends.map(([k, v]) => (
+              <li key={k} className={`rounded-full px-3 py-1 ${v ? 'bg-[var(--rf-cobalt-soft)] text-[var(--rf-cobalt)]' : 'bg-[var(--rf-ice)] text-[var(--rf-muted)]'}`}>
+                {k}: {v ? 'available' : 'off'}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-2xl font-bold text-[var(--rf-ink)]">AGENT_RUNBOOK.md</h3>
-            <p className="text-xs text-[var(--rf-muted)]">
-              Step-by-step execution checklist and verification gates for autonomous coding agents.
-            </p>
+            <p className="text-sm text-[var(--rf-muted)]">Step-by-step checklist and pass conditions for coding agents.</p>
           </div>
-
-          {detail?.slug && (
-            <a
-              href={fileUrl(detail.slug, 'methodology/AGENT_RUNBOOK.md', { download: true })}
-              className="hyer-pill-outline inline-flex items-center gap-2 px-5 py-2.5 text-xs"
-            >
-              <DownloadSimple size={14} weight="bold" />
-              <span>Download AGENT_RUNBOOK.md</span>
-            </a>
-          )}
+          {detail?.slug &&
+            (offline ? (
+              <span className="text-sm font-bold text-[var(--rf-muted)]">Downloads need the local server</span>
+            ) : (
+              <a href={fileUrl(detail.slug, 'methodology/AGENT_RUNBOOK.md', { download: true })} className="hyer-pill-outline">
+                <DownloadSimple size={16} weight="bold" />
+                <span>Download</span>
+              </a>
+            ))}
         </div>
-
-        <MarkdownView text={detail?.agent_runbook_md} />
+        <div tabIndex={0} aria-label="Agent runbook" className="max-h-[70svh] overflow-y-auto rounded-[24px] bg-[var(--rf-ice)] p-6 md:px-8">
+          <Markdown text={detail?.agent_runbook_md} empty="No runbook generated yet." />
+        </div>
       </section>
     </div>
   );

@@ -57,7 +57,7 @@ python -m research_foundry draft-paper --project-dir projects\<actual-slug> --ve
 - Rebuild the frontend after editing `research_foundry/frontend/src`: `cd research_foundry/frontend && npm install && npm run build` (outputs to `research_foundry/web/dist`).
 - Niche and venue choices come from `config/` via `/api/config`, so the UI can't offer values the backend doesn't have.
 - `RESEARCH_FOUNDRY_PROJECTS_DIR` moves the projects folder (handy for trying things without touching real projects).
-- UI polish rules (concentric radii, tabular numerals, press states, hover gating, 40px hit areas, focus rings, reduced motion) are listed at the top of `frontend/src/styles/theme.css`.
+- Design system rules (one hue, eased gradients, slashed zeros, non-wrapping buttons, 40px hit areas, focus rings, no sideways scroll, transform/opacity-only motion) are listed at the top of `frontend/src/styles/theme.css`. Set `SITE_URL` at build time to override the absolute social-preview URL (Vercel builds fill it in automatically).
 
 ## Pipeline honesty notes
 

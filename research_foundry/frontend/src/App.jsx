@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { ArrowRight, Compass, FileText, Database } from '@phosphor-icons/react';
 import { api, livePhase, loadDemoSnapshot } from './lib/api';
-import { TopInstrumentBar, WORKSPACE_TABS } from './components/TopInstrumentBar';
+import { EASE, Reveal, move, rise, stagger } from './lib/motion';
+import { TopInstrumentBar } from './components/TopInstrumentBar';
+import { WorkspaceTabs, WORKSPACE_TABS } from './components/WorkspaceTabs';
+import { ProjectSummary } from './components/ProjectSummary';
 import { PortfolioRail } from './components/PortfolioRail';
 import { OverviewGapsTab } from './components/OverviewGapsTab';
 import { MethodologyRunnerTab } from './components/MethodologyRunnerTab';
@@ -14,6 +17,68 @@ import { CommandDrawer } from './components/CommandDrawer';
 import { LaunchModal } from './components/LaunchModal';
 
 const EMPTY_CONFIG = { niches: [], venues: [] };
+
+const MODE_CARDS = [
+  {
+    kind: 'niche',
+    eyebrow: 'Mode A · Start here',
+    title: 'Find a gap in a niche',
+    body: 'Search scholarly databases, rank the assumptions nobody has tested, and draft a six-phase protocol.',
+    cta: 'Hunt gaps',
+    Icon: Compass,
+    surface: 'bg-[var(--rf-cobalt)] shadow-[var(--shadow-cobalt)]',
+  },
+  {
+    kind: 'paper',
+    eyebrow: 'Mode B',
+    title: 'Dissect one paper',
+    body: 'Give an arXiv ID, DOI, or PDF. Get the blind spots its own citations leave open.',
+    cta: 'Dissect a paper',
+    Icon: FileText,
+    surface: 'bg-[var(--rf-navy)] shadow-[var(--shadow-sky)]',
+  },
+  {
+    kind: 'datasets',
+    eyebrow: 'Mode C',
+    title: 'Find datasets',
+    body: 'Search open benchmarks, niche archives, and access-request registries in one pass.',
+    cta: 'Find datasets',
+    Icon: Database,
+    surface: 'bg-[var(--rf-navy-deep)] shadow-[var(--shadow-sky)]',
+  },
+];
+
+function ModeCard({ card, onOpen, delay }) {
+  const { Icon } = card;
+  return (
+    <Reveal delay={delay} as="article" className="flex">
+      <div
+        className={`group rf-dark relative flex w-full flex-col items-start gap-4 rounded-[24px] p-7 text-white transition-transform duration-200 hover:-translate-y-1 ${card.surface}`}
+      >
+        <div className="flex w-full items-center justify-between gap-3">
+          <span className="rf-eyebrow text-[var(--rf-sky-soft)]">{card.eyebrow}</span>
+          <Icon size={28} weight="bold" className="text-[var(--rf-sky-soft)]" />
+        </div>
+        <h2 className="font-display mt-4 text-3xl leading-[1.1] font-bold">{card.title}</h2>
+        <p className="text-base leading-relaxed text-[var(--rf-sky-soft)]">{card.body}</p>
+        <span aria-hidden="true" className="hyer-pill-light mt-auto">
+          {card.cta}
+          <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
+        </span>
+        <button type="button" aria-label={`${card.cta}: ${card.title}`} onClick={onOpen} className="rf-stretch ring-inside" />
+      </div>
+    </Reveal>
+  );
+}
+
+function HeroStat({ value, label }) {
+  return (
+    <div className="flex flex-col-reverse">
+      <dt className="text-sm font-bold text-[var(--rf-ink-2)]">{label}</dt>
+      <dd className="num m-0 text-5xl leading-none font-semibold text-[var(--rf-ink)] md:text-6xl">{value}</dd>
+    </div>
+  );
+}
 
 export default function App() {
   const [config, setConfig] = useState(EMPTY_CONFIG);
@@ -31,10 +96,14 @@ export default function App() {
   const [status, setStatus] = useState({ running: false, logs: '', returncode: null });
   const wasRunningRef = useRef(false);
   const workspaceRef = useRef(null);
+  const contentRef = useRef(null);
+  const toastTimer = useRef(null);
+  const wantedSlug = useRef(null);
 
   const notify = useCallback((msg) => {
+    clearTimeout(toastTimer.current);
     setToast(msg);
-    setTimeout(() => setToast(''), 3400);
+    toastTimer.current = setTimeout(() => setToast(''), 4500);
   }, []);
 
   const loadHealth = useCallback(async () => {
@@ -53,6 +122,7 @@ export default function App() {
     async (slug, snapOverride = null) => {
       if (!slug) return;
       setActiveSlug(slug);
+      wantedSlug.current = slug;
       const snap = snapOverride || snapshot;
       if (offline && snap?.details?.[slug]) {
         setDetail({ ...snap.details[slug], _loadedAt: Date.now() });
@@ -61,7 +131,8 @@ export default function App() {
       try {
         const data = await api('/api/project?slug=' + encodeURIComponent(slug));
         data._loadedAt = Date.now();
-        setDetail(data);
+        // A slower, older request must not replace the project picked after it.
+        if (wantedSlug.current === slug) setDetail(data);
       } catch (_) {
         if (snap?.details?.[slug]) {
           setDetail({ ...snap.details[slug], _loadedAt: Date.now() });
@@ -128,24 +199,31 @@ export default function App() {
 
   const runAction = async (payload) => {
     if (offline) {
-      notify('Static Preview Mode: run locally (`python -m research_foundry ui`) to execute jobs.');
-      return false;
+      const why = 'this is a preview. Run `python -m research_foundry ui` on your computer to start jobs.';
+      notify(`Action needed: ${why}`);
+      return why;
     }
     try {
       await api('/api/run', { method: 'POST', body: payload });
       notify(`Started: ${payload.action}`);
       return true;
     } catch (err) {
-      notify(`Action Needed: ${err.message}`);
-      return false;
+      notify(`Action needed: ${err.message}`);
+      return err.message;
     }
+  };
+
+  const runForProject = (payload) => {
+    if (detail?.slug) runAction({ ...payload, project: detail.slug });
   };
 
   const stopRun = async () => {
     try {
       await api('/api/stop', { method: 'POST' });
       notify('Stop signal sent');
-    } catch (_) {}
+    } catch (_) {
+      notify('Action needed: could not stop the job. Check the terminal running the server.');
+    }
   };
 
   const filteredProjects = useMemo(() => {
@@ -157,314 +235,220 @@ export default function App() {
     });
   }, [projects, query, nicheFilter]);
 
-  const scrollToWorkspace = (tab) => {
-    if (tab) setActiveTab(tab);
-    workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const goToTab = (tab) => {
+    setActiveTab(tab);
+    scrollTo(contentRef);
+  };
+
+  const openProject = (slug) => {
+    selectProject(slug);
+    // On narrow screens the project opens below the list, so bring it into view.
+    if (window.matchMedia('(max-width: 1023px)').matches) scrollTo(contentRef);
   };
 
   const busy = Boolean(status?.running);
-  const livePhaseIdx = livePhase(status);
+  // Only the project the job belongs to shows it as running.
+  const livePhaseIdx = detail && status?.command?.includes(detail.slug) ? livePhase(status) : null;
+  const activeProject = projects.find((p) => p.slug === activeSlug);
+  const nextTab = WORKSPACE_TABS[WORKSPACE_TABS.findIndex((t) => t.id === activeTab) + 1];
 
   return (
-    <div id="top" className="min-h-[100svh] bg-white text-[var(--rf-ink)]">
-      {/* 1. Eased Sky-Blue Gradient Hero */}
-      <div className="hyer-hero-sky">
-        <TopInstrumentBar
-          health={health}
-          offline={offline}
-          running={busy}
-          activeTab={activeTab}
-          onSelectTab={scrollToWorkspace}
-          onOpenModal={(kind) => setModalKind(kind)}
-          onCheckEnv={() => runAction({ action: 'check-env' })}
-          onStop={stopRun}
-        />
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-[100svh]">
+        <div className="hyer-hero-sky">
+          <TopInstrumentBar
+            health={health}
+            offline={offline}
+            running={busy}
+            onHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onOpenModal={setModalKind}
+            onCheckEnv={() => runAction({ action: 'check-env' })}
+            onStop={stopRun}
+          />
 
-        <motion.section
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="fade-group mx-auto flex min-h-[54svh] max-w-[1440px] flex-col justify-between px-6 pt-10 pb-14 md:px-12 md:pt-16 md:pb-20"
-        >
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="hyer-highlight text-xs font-bold uppercase tracking-wider">
-                Scientific Research Engine
-              </span>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--rf-ink-2)]">
-                Multi-database literature triangulation, assumption-breaking gap discovery, gated 6-phase runbooks, and
-                Tectonic-compiled conference manuscripts.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <h1 className="font-display text-5xl font-bold leading-[0.96] tracking-[-0.03em] text-[var(--rf-ink)] sm:text-6xl md:text-7xl">
-                Autonomous STEM Research.
-                <br />
-                Engineered.
-              </h1>
-            </div>
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
-            <div className="num flex flex-wrap items-center gap-4 text-xs font-semibold text-[var(--rf-ink-2)]">
-              <span>{projects.length} Active Projects</span>
-              <span>·</span>
-              <span>{offline ? 'Static Showcase Mode' : health?.tectonic ? 'Tectonic LaTeX Ready' : 'Tectonic Checking'}</span>
-              <span>·</span>
-              <span>OpenAlex · arXiv · S2 · CrossRef</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setModalKind('niche')}
-                className="hyer-pill-dark inline-flex cursor-pointer items-center gap-2 px-6 py-3 text-xs"
-              >
-                <span>Hunt Niche Gaps</span>
-                <ArrowRight size={14} weight="bold" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setModalKind('paper')}
-                className="hyer-pill-outline cursor-pointer px-6 py-3 text-xs"
-              >
-                Dissect Seed Paper
-              </button>
-            </div>
-          </div>
-        </motion.section>
-      </div>
-
-      {/* 2. Single-Hue Midnight-Navy & Cobalt 3-Column Strip */}
-      <section className="w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3">
-          <button
-            type="button"
-            onClick={() => setModalKind('niche')}
-            className="group flex min-h-[260px] cursor-pointer flex-col justify-between bg-[var(--rf-navy)] p-10 text-left text-white whitespace-normal! transition-transform duration-200 hover:-translate-y-0.5 md:p-12"
-          >
-            <div className="flex w-full items-center justify-between">
-              <span className="num text-xs font-bold uppercase tracking-widest text-[var(--rf-sky-mid)]">Mode A</span>
-              <Compass size={22} className="text-[var(--rf-sky-mid)] transition-transform group-hover:translate-x-0.5" />
-            </div>
-            <div className="mt-8">
-              <h2 className="font-display text-3xl font-bold leading-tight">Niche Gap Discovery</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--rf-sky-mid)]">
-                Triangulate multi-database literature to surface assumption violations and synthesize 6-phase protocols.
-              </p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setModalKind('paper')}
-            className="group flex min-h-[260px] cursor-pointer flex-col justify-between bg-[var(--rf-navy-deep)] p-10 text-left text-white whitespace-normal! transition-transform duration-200 hover:-translate-y-0.5 md:p-12"
-          >
-            <div className="flex w-full items-center justify-between">
-              <span className="num text-xs font-bold uppercase tracking-widest text-[var(--rf-sky-mid)]">Mode B</span>
-              <FileText size={22} className="text-[var(--rf-sky-mid)] transition-transform group-hover:translate-x-0.5" />
-            </div>
-            <div className="mt-8">
-              <h2 className="font-display text-3xl font-bold leading-tight">Seed Paper Dissection</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--rf-sky-mid)]">
-                Deconstruct any arXiv ID, DOI, or PDF into forward-citation blind spots and Pareto stress-audits.
-              </p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setModalKind('datasets')}
-            className="group relative flex min-h-[260px] cursor-pointer flex-col justify-between overflow-hidden bg-[var(--rf-cobalt)] p-10 text-left text-white whitespace-normal! transition-transform duration-200 hover:-translate-y-0.5 md:p-12"
-          >
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-4 -right-4 h-44 w-44 opacity-25"
-              viewBox="0 0 180 180"
-              fill="none"
+          <motion.section variants={stagger} initial="hidden" animate="show" className="rf-wrap pt-12 pb-16 md:pt-20 md:pb-24">
+            <motion.p variants={rise}>
+              <span className="hyer-highlight rf-eyebrow">Scientific research engine</span>
+            </motion.p>
+            <motion.h1
+              variants={rise}
+              className="font-display mt-6 text-[clamp(2.375rem,9vw,7.5rem)] leading-[1] font-bold text-[var(--rf-ink)]"
             >
-              <path d="M12 160 C 55 95, 110 85, 165 20" stroke="#ffffff" strokeWidth="2" strokeDasharray="6 6" />
-              <circle cx="165" cy="20" r="4" fill="#ffffff" />
-            </svg>
-            <div className="relative flex w-full items-center justify-between">
-              <span className="num text-xs font-bold uppercase tracking-widest text-[var(--rf-sky-soft)]">Mode C</span>
-              <Database size={22} className="text-white" />
-            </div>
-            <div className="relative mt-8">
-              <h2 className="font-display text-3xl font-bold leading-tight">3-Tier Dataset Hunter</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--rf-sky-soft)]">
-                Source Big-Open benchmarks, Niche Open archives, and Credentialed DUA repositories in one pass.
-              </p>
-            </div>
-          </button>
+              Autonomous <br />
+              STEM research. <br />
+              <span className="rf-mark">Engineered.</span>
+            </motion.h1>
+            <motion.p variants={rise} className="mt-8 max-w-2xl text-lg leading-relaxed font-semibold text-[var(--rf-ink-2)] md:text-xl">
+              Find an untested assumption, plan six gated phases to test it, and draft the conference paper.
+            </motion.p>
+
+            <motion.div variants={rise} className="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => setModalKind('niche')} className="hyer-pill-dark hyer-pill-lg">
+                <span>Hunt niche gaps</span>
+                <ArrowRight size={18} weight="bold" />
+              </button>
+              <button type="button" onClick={() => setModalKind('paper')} className="hyer-pill-outline hyer-pill-lg">
+                Dissect a seed paper
+              </button>
+            </motion.div>
+
+            <motion.div variants={rise} className="mt-12">
+              <dl className="m-0 flex flex-wrap gap-x-8 gap-y-4 md:gap-x-12">
+                <HeroStat value={projects.length} label="projects" />
+                <HeroStat value="6" label="gated phases" />
+                <HeroStat value="3" label="dataset tiers" />
+              </dl>
+              {offline && (
+                <p className="mt-4 text-sm font-bold text-[var(--rf-ink)]">
+                  Preview only: running jobs is turned off on this hosted copy.
+                </p>
+              )}
+            </motion.div>
+          </motion.section>
         </div>
-      </section>
 
-      {/* 3. Main Research Workspace */}
-      <main ref={workspaceRef} className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 md:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <PortfolioRail
-              projects={filteredProjects}
-              config={config}
-              activeSlug={activeSlug}
-              query={query}
-              nicheFilter={nicheFilter}
-              onQuery={setQuery}
-              onFilter={setNicheFilter}
-              onSelect={(slug) => selectProject(slug)}
-            />
-          </div>
+        <section aria-label="Ways to start" className="rf-wrap grid grid-cols-1 gap-4 md:grid-cols-3">
+          {MODE_CARDS.map((card, i) => (
+            <ModeCard key={card.kind} card={card} delay={i * 0.08} onOpen={() => setModalKind(card.kind)} />
+          ))}
+        </section>
 
-          <div className="min-w-0 lg:col-span-9">
-            {/* Proper 6-Tab Workspace Bar */}
-            <div className="mb-10 flex flex-wrap items-center gap-2.5">
-              {WORKSPACE_TABS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id)}
-                  className={
-                    activeTab === t.id
-                      ? 'hyer-pill-dark px-5 py-2.5 text-xs'
-                      : 'hyer-pill-outline px-5 py-2.5 text-xs'
+        <main ref={workspaceRef} className="rf-wrap grid grid-cols-1 gap-12 py-16 md:py-24 lg:grid-cols-[18rem_minmax(0,1fr)]">
+          <PortfolioRail
+            projects={filteredProjects}
+            config={config}
+            activeSlug={activeSlug}
+            query={query}
+            nicheFilter={nicheFilter}
+            onQuery={setQuery}
+            onFilter={setNicheFilter}
+            onSelect={openProject}
+          />
+
+          <div ref={contentRef} className="min-w-0">
+            <ProjectSummary detail={detail} project={activeProject} livePhaseIdx={livePhaseIdx} onGoTo={goToTab} />
+            <WorkspaceTabs activeTab={activeTab} onSelect={setActiveTab} />
+
+            {/* A CSS animation, so it stays smooth while a heavy tab is still rendering */}
+            <div key={`${activeTab}-${detail?.slug || 'none'}`} className="fade-group rf-enter pt-4">
+              {activeTab === 'overview' && (
+                <OverviewGapsTab
+                  detail={detail}
+                  busy={busy}
+                  onOpenModal={setModalKind}
+                  onActivateGap={(gapIndex) => runForProject({ action: 'design-methodology', gap_index: gapIndex })}
+                />
+              )}
+
+              {activeTab === 'methodology' && (
+                <MethodologyRunnerTab
+                  detail={detail}
+                  busy={busy}
+                  offline={offline}
+                  livePhaseIdx={livePhaseIdx}
+                  onRunPhase={(phase) => runForProject({ action: 'run-phase', phase })}
+                  onRunAll={() =>
+                    runForProject({ action: 'run-all', venue: detail?.paper?.venue || 'neurips', compile: true })
                   }
-                >
-                  {t.label}
-                </button>
-              ))}
+                />
+              )}
+
+              {activeTab === 'literature' && <LiteratureTab detail={detail} />}
+
+              {activeTab === 'datasets' && <DatasetsTab detail={detail} />}
+
+              {activeTab === 'paper' && (
+                <PaperStudioTab
+                  detail={detail}
+                  config={config}
+                  busy={busy}
+                  offline={offline}
+                  onDraftAndCompile={(venue) => runForProject({ action: 'draft-paper', venue, compile: true })}
+                />
+              )}
+
+              {activeTab === 'runbook' && (
+                <RunbookConsoleTab
+                  detail={detail}
+                  health={health}
+                  offline={offline}
+                  status={status}
+                  onCheckEnv={() => runAction({ action: 'check-env' })}
+                  onStop={stopRun}
+                />
+              )}
             </div>
 
-            {activeTab === 'overview' && (
-              <OverviewGapsTab
-                detail={detail}
-                busy={busy}
-                onActivateGap={(gapIndex) => {
-                  if (!detail?.slug) return;
-                  runAction({
-                    action: 'design-methodology',
-                    project: detail.slug,
-                    gap_index: gapIndex,
-                  });
-                }}
-              />
-            )}
-
-            {activeTab === 'methodology' && (
-              <MethodologyRunnerTab
-                detail={detail}
-                busy={busy}
-                livePhaseIdx={livePhaseIdx}
-                onRunPhase={(phase) => {
-                  if (!detail?.slug) return;
-                  runAction({
-                    action: 'run-phase',
-                    project: detail.slug,
-                    phase,
-                  });
-                }}
-                onRunAll={() => {
-                  if (!detail?.slug) return;
-                  runAction({
-                    action: 'run-all',
-                    project: detail.slug,
-                    venue: detail.paper?.venue || 'neurips',
-                    compile: true,
-                  });
-                }}
-              />
-            )}
-
-            {activeTab === 'literature' && <LiteratureTab detail={detail} />}
-
-            {activeTab === 'datasets' && <DatasetsTab detail={detail} />}
-
-            {activeTab === 'paper' && (
-              <PaperStudioTab
-                detail={detail}
-                config={config}
-                busy={busy}
-                onDraftAndCompile={(venue) => {
-                  if (!detail?.slug) return;
-                  runAction({
-                    action: 'draft-paper',
-                    project: detail.slug,
-                    venue,
-                    compile: true,
-                  });
-                }}
-              />
-            )}
-
-            {activeTab === 'runbook' && (
-              <RunbookConsoleTab
-                detail={detail}
-                health={health}
-                offline={offline}
-                status={status}
-                onCheckEnv={() => runAction({ action: 'check-env' })}
-                onStop={stopRun}
-              />
+            {nextTab && detail && (
+              <div className="mt-10 flex justify-end">
+                <button type="button" onClick={() => goToTab(nextTab.id)} className="hyer-pill-outline hyer-pill-lg">
+                  <span>
+                    Next: {nextTab.step ? `${nextTab.step}. ` : ''}
+                    {nextTab.label}
+                  </span>
+                  <ArrowRight size={18} weight="bold" />
+                </button>
+              </div>
             )}
           </div>
-        </div>
-      </main>
+        </main>
 
-      {/* 4. Closing Eased Sky CTA Band */}
-      <section className="hyer-cta-sky px-6 py-20 md:px-12">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <span className="hyer-highlight text-xs font-bold uppercase tracking-wider">Ready for Submission</span>
-            <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-[var(--rf-ink)] md:text-5xl">
+        <section className="hyer-cta-sky py-20 md:py-28">
+          <Reveal className="rf-wrap flex flex-col items-start gap-8">
+            <span className="hyer-highlight rf-eyebrow">Ready for submission</span>
+            <h2 className="font-display max-w-4xl text-4xl leading-[1.05] font-bold text-[var(--rf-ink)] md:text-7xl">
               From gap hypothesis to compiled PDF.
             </h2>
+            <button type="button" onClick={() => setModalKind('niche')} className="hyer-pill-dark hyer-pill-lg">
+              <span>Start a research run</span>
+              <ArrowRight size={18} weight="bold" />
+            </button>
+          </Reveal>
+        </section>
+
+        <footer className="bg-[var(--rf-ink)] py-10 text-[var(--rf-sky-mid)]">
+          <div className="rf-wrap flex flex-col gap-2 text-sm font-semibold">
+            <div className="font-display text-2xl font-bold text-white">Foundry®</div>
+            <div>Research Foundry · Autonomous STEM pipeline and manuscript studio</div>
           </div>
+        </footer>
 
-          <button
-            type="button"
-            onClick={() => setModalKind('niche')}
-            className="hyer-pill-dark inline-flex cursor-pointer items-center gap-2 px-7 py-3.5 text-xs"
-          >
-            <span>Start New Research Run</span>
-            <ArrowRight size={14} weight="bold" />
-          </button>
-        </div>
-      </section>
+        {modalKind && (
+          <LaunchModal
+            mode={modalKind}
+            config={config}
+            offline={offline}
+            defaults={{ niche: nicheFilter === 'all' ? 'ai_ml' : nicheFilter }}
+            onMode={setModalKind}
+            onClose={() => setModalKind(null)}
+            onSubmit={async (payload) => {
+              // true when started, otherwise the reason, which the dialog shows (it covers the toast).
+              const result = await runAction(payload);
+              if (result === true) setModalKind(null);
+              return result;
+            }}
+          />
+        )}
 
-      {/* 5. Footer */}
-      <footer className="bg-[var(--rf-ink)] px-6 py-10 text-[var(--rf-sky-mid)] md:px-12">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="font-display text-lg font-bold text-white">Foundry®</div>
-          <div className="num">Research Foundry · Autonomous STEM Pipeline &amp; Manuscript Studio</div>
-        </div>
-      </footer>
+        <CommandDrawer status={status} onStop={stopRun} />
 
-      {modalKind && (
-        <LaunchModal
-          mode={modalKind}
-          config={config}
-          defaults={{ niche: nicheFilter === 'all' ? 'ai_ml' : nicheFilter }}
-          onMode={setModalKind}
-          onClose={() => setModalKind(null)}
-          onSubmit={async (payload) => {
-            const ok = await runAction(payload);
-            if (ok) setModalKind(null);
-            return ok;
-          }}
-        />
-      )}
-
-      <CommandDrawer status={status} onStop={stopRun} />
-
-      {toast && (
-        <div
-          role="status"
-          className="fixed top-6 right-6 z-50 rounded-full bg-[var(--rf-ink)] px-5 py-2.5 text-xs font-semibold text-white shadow-[var(--shadow-navy)]"
-        >
-          {toast}
-        </div>
-      )}
-    </div>
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              role="status"
+              initial={{ opacity: 0, transform: move('translateY(-16px)') }}
+              animate={{ opacity: 1, transform: move('translateY(0px)') }}
+              exit={{ opacity: 0, transform: move('translateY(-16px)') }}
+              transition={{ duration: 0.24, ease: EASE }}
+              className="fade-group rf-dark fixed top-4 right-4 left-4 z-50 rounded-2xl bg-[var(--rf-ink)] px-5 py-4 text-sm font-bold text-white shadow-[var(--shadow-navy)] sm:left-auto sm:max-w-md"
+            >
+              {toast}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

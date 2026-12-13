@@ -1,267 +1,615 @@
 @import "tailwindcss";
 
+/*
+  Research Foundry design system. Rules every screen follows:
+  - One hue (222deg) for every color, including shadows, selection and scrollbars.
+  - Gradients use stops sampled from an ease curve, never a straight two-stop ramp.
+  - Body text is 500 weight or heavier. The display face is for large headings only.
+  - Code and numbers use IBM Plex Mono with slashed, tabular zeros.
+  - Button text never wraps. Hit areas are at least 40px. Press state on every button.
+  - The focus ring is never removed. Hover effects only where a pointer can hover.
+  - Nothing scrolls sideways. Heights that follow the viewport use svh.
+  - Concentric radii: outer radius = inner radius + padding.
+  - Highlights stick out past their text. Quote marks hang outside the text column.
+  - Urgency is written in words ("Action needed", "Failed"), never color alone.
+  - Motion animates transform and opacity only, and respects reduced motion.
+*/
+
+/* Full IBM Plex Mono build: the subsetted web package drops the slashed-zero feature. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/IBMPlexMono-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
 :root {
-  /* Single-Hue Cool Midnight Slate-Navy System (222deg) */
-  --rf-white: #ffffff;
-  --rf-ice: hsl(222 45% 97%);
+  --rf-white: hsl(222 0% 100%);
+  --rf-ice: hsl(222 45% 96.5%);
   --rf-sky-soft: hsl(222 58% 92%);
   --rf-sky-mid: hsl(222 46% 81%);
   --rf-sky-top: hsl(222 42% 68%);
   --rf-ink: hsl(222 48% 9%);
-  --rf-ink-hover: hsl(222 36% 20%);
-  --rf-ink-2: hsl(222 24% 28%);
-  --rf-muted: hsl(222 14% 46%);
+  --rf-ink-2: hsl(222 26% 27%);
+  --rf-muted: hsl(222 16% 40%);
   --rf-navy: hsl(222 46% 12%);
-  --rf-navy-elevated: hsl(222 42% 17%);
+  --rf-navy-elevated: hsl(222 42% 18%);
   --rf-navy-deep: hsl(222 52% 8%);
+  --rf-navy-black: hsl(222 56% 6%);
   --rf-cobalt: hsl(222 68% 42%);
   --rf-cobalt-bright: hsl(222 76% 52%);
   --rf-cobalt-soft: hsl(222 85% 93%);
-  --rf-rule: hsl(222 22% 89%);
+  --rf-rule: hsl(222 24% 88%);
 
-  /* Hue-tinted shadows */
-  --shadow-sky: 0 20px 48px -14px hsla(222, 55%, 24%, 0.16);
-  --shadow-navy: 0 24px 56px -12px hsla(222, 70%, 5%, 0.52);
-  --shadow-cobalt: 0 18px 42px -10px hsla(222, 75%, 22%, 0.36);
+  /* Hue-tinted shadows: never neutral black on a colored surface */
+  --shadow-sky: 0 20px 44px -16px hsl(222 60% 28% / 0.28);
+  --shadow-navy: 0 22px 40px -20px hsl(222 70% 10% / 0.55);
+  --shadow-cobalt: 0 18px 40px -14px hsl(222 75% 28% / 0.5);
+
+  --r-card: 24px;
+  --r-inner: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100svh;
+    margin: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    scrollbar-color: var(--rf-sky-top) var(--rf-ice);
+    accent-color: var(--rf-cobalt);
+    caret-color: var(--rf-cobalt);
+  }
+
+  body {
+    background: var(--rf-white);
+    color: var(--rf-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--rf-sky-mid);
+    color: var(--rf-ink);
+  }
+
+  ::placeholder {
+    color: var(--rf-muted);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .num,
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: "zero" 1, "tnum" 1;
+  }
+
+  button,
+  [role="button"] {
+    white-space: nowrap;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
-html,
-body,
-#root {
-  min-height: 100svh;
-  margin: 0;
-  max-width: 100%;
-  overflow-x: clip;
-  background-color: var(--rf-white);
-  color: var(--rf-ink);
-  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Never remove the focus ring */
+/* Never remove the focus ring. Unlayered so no utility can override it. */
 :focus-visible {
-  outline: 2.5px solid var(--rf-cobalt-bright);
+  outline: 3px solid var(--rf-cobalt-bright);
   outline-offset: 2px;
-  border-radius: 8px;
 }
 
-/* Reserve display font for headings; keep small text in Plus Jakarta Sans */
-.font-display {
-  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -0.025em;
+.rf-dark :focus-visible,
+.rf-dark:focus-visible {
+  outline-color: var(--rf-sky-mid);
 }
 
-/* Slash zeros in code and numeric readouts */
-.font-mono-tech,
-code,
-pre,
-.num {
-  font-family: "IBM Plex Mono", Consolas, monospace;
-  font-variant-numeric: tabular-nums slashed-zero;
-  font-feature-settings: "zero" 1, "tnum" 1;
+/* For controls flush against a clipping edge */
+.ring-inside:focus-visible {
+  outline-offset: -4px;
 }
 
-/* Never let button text wrap */
-button,
-.hyer-pill-dark,
-.hyer-pill-outline,
-.hyer-pill-white-outline {
-  white-space: nowrap;
-  flex-shrink: 0;
+@layer components {
+  /* One shared content column, so every section lines up on the same two edges */
+  .rf-wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .font-display {
+    font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .rf-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Eased sky gradients (smoothstep-sampled stops) */
+  .hyer-hero-sky {
+    background: linear-gradient(
+      180deg,
+      hsl(222 46% 73%) 0%,
+      hsl(222 46% 73.8%) 10%,
+      hsl(222 46% 75.8%) 20%,
+      hsl(222 46% 78.8%) 30%,
+      hsl(222 46% 82.5%) 40%,
+      hsl(222 46% 86.5%) 50%,
+      hsl(222 46% 90.5%) 60%,
+      hsl(222 46% 94.2%) 70%,
+      hsl(222 46% 97.2%) 80%,
+      hsl(222 46% 99.2%) 90%,
+      hsl(222 46% 100%) 100%
+    );
+  }
+
+  .hyer-cta-sky {
+    background: linear-gradient(
+      180deg,
+      hsl(222 46% 100%) 0%,
+      hsl(222 46.3% 99.7%) 10%,
+      hsl(222 47% 99%) 20%,
+      hsl(222 48.2% 97.8%) 30%,
+      hsl(222 49.5% 96.5%) 40%,
+      hsl(222 51% 95%) 50%,
+      hsl(222 52.5% 93.5%) 60%,
+      hsl(222 53.8% 92.2%) 70%,
+      hsl(222 55% 91%) 80%,
+      hsl(222 55.7% 90.3%) 90%,
+      hsl(222 56% 90%) 100%
+    );
+  }
+
+  /* Cards: soft surface, no outline by default (fewer drawn lines) */
+  .hyer-corner-card {
+    position: relative;
+    border-radius: var(--r-card);
+    background: var(--rf-ice);
+    box-shadow: inset 0 0 0 2px transparent;
+    transition: transform 0.22s var(--ease-out);
+  }
+
+  .hyer-corner-card.active {
+    background: var(--rf-cobalt-soft);
+    box-shadow: inset 0 0 0 2px var(--rf-cobalt), var(--shadow-sky);
+  }
+
+  @media (hover: hover) {
+    .hyer-corner-card.liftable:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* Invisible button that makes a whole card clickable without wrapping any button text */
+  .rf-stretch {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: transparent;
+  }
+
+  /* Highlights stick out past the text on both sides */
+  .hyer-highlight,
+  .hyer-highlight-dark {
+    display: inline;
+    margin-inline: -0.5em;
+    padding: 0.2em 0.5em;
+    border-radius: 0.45em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .hyer-highlight {
+    background: var(--rf-cobalt-soft);
+    color: var(--rf-cobalt);
+  }
+
+  .hyer-highlight-dark {
+    background: var(--rf-cobalt);
+    color: var(--rf-white);
+  }
+
+  /* Headline marker */
+  .rf-mark {
+    display: inline-block;
+    margin-inline: -0.16em;
+    padding: 0.02em 0.16em 0.1em;
+    border-radius: 0.14em;
+    background: var(--rf-cobalt);
+    color: var(--rf-white);
+    box-shadow: var(--shadow-cobalt);
+  }
+
+  /* Quote mark hangs fully outside the text column */
+  .hanging-quote {
+    position: relative;
+  }
+
+  .hanging-quote::before {
+    content: "\201C";
+    position: absolute;
+    right: calc(100% + 0.04em);
+    top: -0.12em;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rf-cobalt);
+    pointer-events: none;
+  }
+
+  .rf-enter {
+    animation: rf-enter 0.32s var(--ease-out) backwards;
+  }
+
+  @keyframes rf-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* Composite overlapping children first, then fade the result as one layer */
+  .fade-group {
+    isolation: isolate;
+  }
+
+  /* Buttons */
+  .hyer-pill-dark,
+  .hyer-pill-outline,
+  .hyer-pill-white-outline,
+  .hyer-pill-light,
+  .hyer-pill-cobalt {
+    display: inline-flex;
+    min-height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    padding-inline: 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.16s var(--ease-out), background-color 0.16s ease, color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .hyer-pill-lg {
+    min-height: 56px;
+    padding-inline: 1.75rem;
+    font-size: 1rem;
+  }
+
+  .hyer-pill-dark {
+    background: var(--rf-ink);
+    color: var(--rf-white);
+  }
+
+  .hyer-pill-cobalt {
+    background: var(--rf-cobalt);
+    color: var(--rf-white);
+    box-shadow: var(--shadow-cobalt);
+  }
+
+  .hyer-pill-light {
+    background: var(--rf-white);
+    color: var(--rf-ink);
+  }
+
+  .hyer-pill-outline {
+    background: var(--rf-white);
+    border-color: var(--rf-rule);
+    color: var(--rf-ink);
+  }
+
+  .hyer-pill-white-outline {
+    background: transparent;
+    border-color: var(--rf-sky-top);
+    color: var(--rf-white);
+  }
+
+  @media (hover: hover) {
+    .hyer-pill-dark:hover:not(:disabled) {
+      background: var(--rf-cobalt);
+      transform: translateY(-2px);
+    }
+    .hyer-pill-cobalt:hover:not(:disabled) {
+      background: var(--rf-ink);
+      transform: translateY(-2px);
+    }
+    .hyer-pill-light:hover:not(:disabled) {
+      background: var(--rf-sky-soft);
+      transform: translateY(-2px);
+    }
+    .hyer-pill-outline:hover:not(:disabled) {
+      border-color: var(--rf-ink);
+      transform: translateY(-2px);
+    }
+    .hyer-pill-white-outline:hover:not(:disabled) {
+      background: var(--rf-white);
+      border-color: var(--rf-white);
+      color: var(--rf-ink);
+    }
+  }
+
+  button:active:not(:disabled):not(.rf-stretch),
+  a.hyer-pill-dark:active,
+  a.hyer-pill-cobalt:active,
+  a.hyer-pill-outline:active {
+    transform: scale(0.96);
+  }
+
+  /* Disabled is a solid tint, not see-through */
+  .hyer-pill-dark:disabled,
+  .hyer-pill-cobalt:disabled,
+  .hyer-pill-light:disabled,
+  .hyer-pill-outline:disabled,
+  .hyer-pill-white-outline:disabled,
+  .hyer-pill-outline[aria-disabled="true"] {
+    background: var(--rf-rule);
+    border-color: var(--rf-rule);
+    color: var(--rf-muted);
+    box-shadow: none;
+  }
+
+  .rf-field {
+    min-height: 44px;
+    width: 100%;
+    border: 2px solid var(--rf-rule);
+    border-radius: 14px;
+    background: var(--rf-white);
+    padding-inline: 0.875rem;
+    color: var(--rf-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+
+  /* Tables turn into stacked rows on narrow screens instead of scrolling sideways */
+  .rf-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  @container (max-width: 640px) {
+    .rf-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .rf-table,
+    .rf-table tbody,
+    .rf-table tr,
+    .rf-table td {
+      display: block;
+      width: 100%;
+    }
+    .rf-table tr {
+      padding-block: 0.625rem;
+    }
+    .rf-table td {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.2rem 0.5rem;
+      text-align: right;
+    }
+    .rf-table td[data-label]::before {
+      content: attr(data-label);
+      flex-shrink: 0;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      text-align: left;
+    }
+    .rf-table td.rf-cell-lead {
+      display: block;
+      text-align: left;
+    }
+  }
+
+  /* Long documents: skip layout and paint for blocks that are off screen, so opening a tab stays smooth */
+  .md > *,
+  .rf-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 80px;
+  }
+
+  /* Rendered Markdown documents */
+  .md {
+    color: var(--rf-ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .md h1,
+  .md h2,
+  .md h3,
+  .md h4 {
+    margin: 1.6em 0 0.5em;
+    color: var(--rf-ink);
+    font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .md h1 {
+    margin-top: 0;
+    font-size: 1.625rem;
+  }
+  .md h2 {
+    font-size: 1.375rem;
+  }
+  .md h3 {
+    font-size: 1.125rem;
+  }
+  .md h4 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+  .md p,
+  .md ul,
+  .md ol,
+  .md blockquote,
+  .md pre,
+  .md .table-wrap {
+    margin: 0 0 1em;
+  }
+  .md ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .md ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .md strong {
+    color: var(--rf-ink);
+    font-weight: 700;
+  }
+  .md a {
+    color: var(--rf-cobalt);
+    text-decoration: underline;
+  }
+  .md hr {
+    margin: 1.5em 0;
+    border: 0;
+    border-top: 2px solid var(--rf-rule);
+  }
+  .md code {
+    border-radius: 6px;
+    background: var(--rf-cobalt-soft);
+    padding: 0.1em 0.35em;
+    color: var(--rf-cobalt);
+    font-size: 0.875em;
+  }
+  .md pre {
+    border-radius: var(--r-inner);
+    background: var(--rf-white);
+    padding: 1rem;
+    white-space: pre-wrap;
+  }
+  .md pre code {
+    background: none;
+    padding: 0;
+    color: var(--rf-ink);
+  }
+  .md blockquote {
+    position: relative;
+    margin-left: 0;
+    color: var(--rf-ink);
+    font-weight: 600;
+  }
+  .md blockquote::before {
+    content: "\201C";
+    position: absolute;
+    right: calc(100% + 0.04em);
+    top: -0.12em;
+    color: var(--rf-cobalt);
+    font-size: 1.6em;
+    line-height: 1;
+  }
+  .md table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .md th,
+  .md td {
+    border-bottom: 1px solid var(--rf-rule);
+    padding: 0.4rem 0.5rem 0.4rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Native <dialog> launch modal: panel and backdrop fade as one group each */
+  dialog.hyer-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: var(--rf-white);
+    color: var(--rf-ink);
+    max-height: 90svh;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-navy);
+    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+  }
+
+  dialog.hyer-dialog::backdrop {
+    background: hsl(222 52% 8% / 0.82);
+    transition: opacity 0.22s var(--ease-out);
+  }
+
+  @starting-style {
+    dialog.hyer-dialog[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    dialog.hyer-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  body.modal-open iframe.pdf-frame {
+    visibility: hidden;
+  }
 }
 
-/* Multi-stop cubic-eased sky gradients (no banding) */
-.hyer-hero-sky {
-  background: linear-gradient(
-    180deg,
-    hsl(222, 42%, 69%) 0%,
-    hsl(222, 44%, 74%) 14%,
-    hsl(222, 48%, 81%) 28%,
-    hsl(222, 52%, 88%) 44%,
-    hsl(222, 54%, 94%) 62%,
-    hsl(222, 50%, 97.5%) 78%,
-    hsl(222, 45%, 99%) 90%,
-    #ffffff 100%
-  );
-}
-
-.hyer-cta-sky {
-  background: linear-gradient(
-    0deg,
-    hsl(222, 58%, 90%) 0%,
-    hsl(222, 56%, 93%) 22%,
-    hsl(222, 52%, 96%) 46%,
-    hsl(222, 48%, 98.5%) 72%,
-    #ffffff 100%
-  );
-}
-
-/* Architectural Bottom-Right Corner Card (fewer alignment lines, soft surface contrast) */
-.hyer-corner-card {
-  position: relative;
-  border-radius: 16px;
-  border-bottom-right-radius: 28px;
-  background: var(--rf-ice);
-  border: 1px solid hsla(222, 30%, 86%, 0.7);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-.hyer-corner-card:hover {
-  transform: translateY(-2px);
-  background: #ffffff;
-  border-color: var(--rf-sky-top);
-  box-shadow: var(--shadow-sky);
-}
-
-.hyer-corner-card.active {
-  background: #ffffff;
-  border-color: var(--rf-cobalt);
-  box-shadow: var(--shadow-sky);
-}
-
-/* Highlights stick out past the text */
-.hyer-highlight {
-  display: inline-block;
-  margin-inline: -0.45em;
-  padding: 0.14em 0.45em;
-  border-radius: 0.45em;
-  background: var(--rf-cobalt-soft);
-  color: var(--rf-cobalt);
-}
-
-.hyer-highlight-dark {
-  display: inline-block;
-  margin-inline: -0.45em;
-  padding: 0.14em 0.45em;
-  border-radius: 0.45em;
-  background: hsla(222, 76%, 62%, 0.2);
-  color: hsl(222, 85%, 86%);
-}
-
-/* Hang quote marks outside the text */
-.hanging-quote {
-  position: relative;
-  hanging-punctuation: first last;
-}
-
-.hanging-quote::before {
-  content: "“";
-  position: absolute;
-  left: -0.62em;
-  top: -0.14em;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.7em;
-  line-height: 1;
-  color: var(--rf-cobalt);
-  pointer-events: none;
-}
-
-/* Fade overlapping things as one composited group */
-.fade-group {
-  isolation: isolate;
-}
-
-/* Nav link underline (GPU transform) */
-.hyer-nav-link {
-  position: relative;
-  padding-bottom: 4px;
-}
-
-.hyer-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--rf-cobalt);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hyer-nav-link:hover::after,
-.hyer-nav-link.active::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Full-Pill Buttons */
-.hyer-pill-dark {
-  background: var(--rf-ink);
-  color: #ffffff;
-  border-radius: 9999px;
-  font-weight: 700;
-  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.hyer-pill-dark:hover {
-  background: var(--rf-cobalt);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sky);
-}
-
-.hyer-pill-outline {
-  background: #ffffff;
-  color: var(--rf-ink);
-  border: 1.5px solid var(--rf-rule);
-  border-radius: 9999px;
-  font-weight: 600;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.hyer-pill-outline:hover {
-  border-color: var(--rf-ink);
-  background: var(--rf-ice);
-  transform: translateY(-1px);
-}
-
-.hyer-pill-white-outline {
-  background: transparent;
-  color: #ffffff;
-  border: 1.5px solid hsla(222, 60%, 88%, 0.45);
-  border-radius: 9999px;
-  font-weight: 600;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-}
-
-.hyer-pill-white-outline:hover {
-  background: #ffffff;
-  color: var(--rf-ink);
-  border-color: #ffffff;
-  transform: translateY(-1px);
-}
-
-/* Native <dialog> modal rules per modern-web-guidance */
-dialog.hyer-dialog {
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--rf-rule);
-  border-radius: 28px;
-  background: #ffffff;
-  color: var(--rf-ink);
-  max-height: 90svh;
-  box-shadow: var(--shadow-navy);
-}
-
-dialog.hyer-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog.hyer-dialog::backdrop {
-  background: hsla(222, 52%, 8%, 0.72);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-body.modal-open iframe.pdf-frame {
-  visibility: hidden;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,66 +1,75 @@
 import React, { useState } from 'react';
-import { ArrowSquareOut, Database, ShieldCheck } from '@phosphor-icons/react';
+import { ArrowSquareOut, ShieldCheck, WarningCircle } from '@phosphor-icons/react';
+import { Reveal } from '../lib/motion';
+import { humanize } from '../lib/api';
 
 const TIERS = [
-  { id: 'all', label: 'All 3 Tiers' },
-  { id: 'big_open', label: 'Big Open' },
-  { id: 'niche_open', label: 'Niche Open' },
-  { id: 'request_access', label: 'Request-Access & DUA' },
+  { id: 'big_open', label: 'Big open', title: 'Big open benchmarks', note: 'Tier 1 · Download now' },
+  { id: 'niche_open', label: 'Niche open', title: 'Niche open archives', note: 'Tier 2 · Specialist sources and APIs' },
+  { id: 'request_access', label: 'Access request', title: 'Request-access data', note: 'Tier 3 · Action needed: apply before you can download' },
 ];
 
-function DatasetColumn({ title, subtitle, items }) {
+function DatasetCard({ ds }) {
   return (
-    <div className="hyer-corner-card flex flex-col gap-5 p-6">
-      <div>
-        <span className="hyer-highlight text-xs font-bold uppercase tracking-wider">{subtitle}</span>
-        <h3 className="mt-3 font-display text-xl font-bold text-[var(--rf-ink)]">{title}</h3>
+    <li className="flex min-w-0 flex-col gap-3 rounded-[24px] bg-[var(--rf-ice)] p-5">
+      <div className="flex items-start justify-between gap-2">
+        <h4 className="min-w-0 text-base leading-snug font-bold text-[var(--rf-ink)]">{ds.name}</h4>
+        {ds.url && (
+          <a
+            href={ds.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${ds.name}`}
+            className="-mt-2 -mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--rf-cobalt)] hover:bg-white"
+          >
+            <ArrowSquareOut size={20} weight="bold" />
+          </a>
+        )}
       </div>
-
-      {!items || items.length === 0 ? (
-        <p className="text-xs text-[var(--rf-muted)]">No datasets matched in this tier.</p>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {items.map((ds, idx) => (
-            <div key={ds.uid || idx} className="rounded-2xl bg-white p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="text-sm font-bold text-[var(--rf-ink)]">{ds.name}</div>
-                {ds.url && (
-                  <a
-                    href={ds.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open ${ds.name}`}
-                    className="shrink-0 text-[var(--rf-cobalt)] hover:text-[var(--rf-ink)]"
-                  >
-                    <ArrowSquareOut size={16} weight="bold" />
-                  </a>
-                )}
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--rf-ink-2)]">{ds.description}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
-                <span className="rounded-full bg-[var(--rf-ice)] px-3 py-0.5 font-semibold text-[var(--rf-ink)]">
-                  {ds.source || 'registry'}
-                </span>
-                {ds.access_model && (
-                  <span className="rounded-full bg-[var(--rf-cobalt-soft)] px-3 py-0.5 font-semibold text-[var(--rf-cobalt)]">
-                    {ds.access_model}
-                  </span>
-                )}
-              </div>
-              {ds.request_procedure && (
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--rf-muted)]">
-                  <strong className="text-[var(--rf-ink)]">Access:</strong> {ds.request_procedure}
-                </p>
-              )}
-              {ds.download_command && (
-                <code className="mt-2.5 block overflow-x-auto rounded-xl bg-[var(--rf-ice)] px-3 py-2 text-xs text-[var(--rf-ink)]">
-                  {ds.download_command}
-                </code>
-              )}
-            </div>
-          ))}
-        </div>
+      <p className="text-sm leading-relaxed text-[var(--rf-ink-2)]">{ds.description}</p>
+      <div className="flex flex-wrap gap-1.5 text-[13px] font-bold">
+        <span className="rounded-full bg-white px-3 py-1 text-[var(--rf-ink)]">{ds.source || 'registry'}</span>
+        {ds.access_model && (
+          <span className="rounded-full bg-[var(--rf-cobalt-soft)] px-3 py-1 text-[var(--rf-cobalt)]">{ds.access_model}</span>
+        )}
+      </div>
+      {ds.request_procedure && (
+        <p className="text-sm leading-relaxed text-[var(--rf-ink-2)]">
+          <strong className="text-[var(--rf-ink)]">How to get access:</strong> {ds.request_procedure}
+        </p>
       )}
+      {ds.download_command && (
+        <code className="mt-auto block rounded-2xl bg-white px-3 py-2.5 text-[13px] break-all whitespace-pre-wrap text-[var(--rf-ink)]">
+          {ds.download_command}
+        </code>
+      )}
+    </li>
+  );
+}
+
+function SplitAudit({ audit }) {
+  const { disjoint_assertion: verdict, ...counts } = audit;
+  const passed = String(verdict).toUpperCase() === 'PASSED';
+  const Icon = passed ? ShieldCheck : WarningCircle;
+  return (
+    <div className="rounded-[24px] bg-[var(--rf-cobalt-soft)] p-5">
+      <p className="flex items-center gap-2 text-lg font-bold text-[var(--rf-ink)]">
+        <Icon size={24} weight="fill" className="shrink-0 text-[var(--rf-cobalt)]" />
+        {passed ? 'Proxy benchmark splits do not overlap' : 'Action needed: check the proxy benchmark splits for leakage'}
+      </p>
+      <p className="mt-1 text-sm text-[var(--rf-ink-2)]">
+        This checks the generated benchmark the phases run on. The datasets listed below have not been checked.
+      </p>
+      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        {Object.entries(counts).map(([key, value]) => (
+          <div key={key} className="flex flex-col-reverse">
+            <dt className="text-[13px] font-semibold text-[var(--rf-ink-2)]">{humanize(key)}</dt>
+            <dd className="num m-0 text-2xl font-semibold text-[var(--rf-ink)]">
+              {typeof value === 'object' ? JSON.stringify(value) : String(value)}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -70,61 +79,48 @@ export function DatasetsTab({ detail }) {
   if (!detail) return null;
 
   const datasets = detail.datasets || {};
-  const big = datasets.big_open || [];
-  const niche = datasets.niche_open || [];
-  const req = datasets.request_access || [];
-  const splitAudit = datasets.split_audit;
+  const shown = TIERS.filter((t) => tier === 'all' || tier === t.id);
 
   return (
-    <div className="fade-group flex flex-col gap-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-[var(--rf-cobalt)]">
-            <Database size={20} weight="bold" />
-            <span className="text-xs font-bold uppercase tracking-wider">3-Tier Dataset Governance</span>
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold text-[var(--rf-ink)]">
-            Open Benchmarks, Niche Archives &amp; Credentialed DUAs
-          </h2>
-          <p className="num mt-1 text-xs text-[var(--rf-muted)]">
-            {big.length} Big Open · {niche.length} Niche Open · {req.length} Request-Access
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {TIERS.map((t) => (
+    <div className="flex flex-col gap-8">
+      <div>
+        <h2 className="font-display text-3xl font-bold text-[var(--rf-ink)]">Datasets for this project</h2>
+        <div role="group" aria-label="Filter by tier" className="mt-4 flex flex-wrap gap-2">
+          {[{ id: 'all', label: 'All tiers' }, ...TIERS].map((t) => (
             <button
               key={t.id}
               type="button"
+              aria-pressed={tier === t.id}
               onClick={() => setTier(t.id)}
-              className={tier === t.id ? 'hyer-pill-dark px-4 py-2 text-xs' : 'hyer-pill-outline px-4 py-2 text-xs'}
+              className={tier === t.id ? 'hyer-pill-dark' : 'hyer-pill-outline'}
             >
-              {t.label}
+              <span>{t.label}</span>
+              {t.id !== 'all' && <span className="num">{(datasets[t.id] || []).length}</span>}
             </button>
           ))}
         </div>
       </div>
 
-      {splitAudit && (
-        <div className="flex items-center gap-3 rounded-2xl bg-[var(--rf-ice)] p-4 text-xs font-medium text-[var(--rf-ink)]">
-          <ShieldCheck size={18} weight="fill" className="shrink-0 text-[var(--rf-cobalt)]" />
-          <span>
-            <strong>Split &amp; Leakage Audit:</strong> {JSON.stringify(splitAudit)}
-          </span>
-        </div>
-      )}
+      {datasets.split_audit && <SplitAudit audit={datasets.split_audit} />}
 
-      <div className={`grid grid-cols-1 gap-6 ${tier === 'all' ? 'lg:grid-cols-3' : 'lg:grid-cols-1'}`}>
-        {(tier === 'all' || tier === 'big_open') && (
-          <DatasetColumn title="Big Open Benchmarks" subtitle="Tier 1 · Instant Download" items={big} />
-        )}
-        {(tier === 'all' || tier === 'niche_open') && (
-          <DatasetColumn title="Niche Open Archives" subtitle="Tier 2 · Specialist & API" items={niche} />
-        )}
-        {(tier === 'all' || tier === 'request_access') && (
-          <DatasetColumn title="Request-Access & DUA" subtitle="Tier 3 · Credentialed" items={req} />
-        )}
-      </div>
+      {shown.map((t) => {
+        const items = datasets[t.id] || [];
+        return (
+          <Reveal as="section" key={t.id}>
+            <p className="rf-eyebrow text-[var(--rf-cobalt)]">{t.note}</p>
+            <h3 className="font-display mt-1 text-2xl font-bold text-[var(--rf-ink)]">{t.title}</h3>
+            {items.length === 0 ? (
+              <p className="mt-3 text-sm text-[var(--rf-muted)]">No datasets matched in this tier.</p>
+            ) : (
+              <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {items.map((ds, idx) => (
+                  <DatasetCard key={ds.uid || idx} ds={ds} />
+                ))}
+              </ul>
+            )}
+          </Reveal>
+        );
+      })}
     </div>
   );
 }

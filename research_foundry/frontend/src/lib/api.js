@@ -36,6 +36,26 @@ export const fileUrl = (slug, path, { download = false, bust = '' } = {}) =>
 
 export const isDone = (ph) => ph.status === 'completed' || ph.status === 'smoke_verified';
 
+export const isFailed = (ph) => /fail|error/i.test(ph.status || '');
+
+/** Phase state in plain words, so urgency never depends on color alone. */
+export function phaseLabel(ph) {
+  if (ph.status === 'completed') return 'Done';
+  if (ph.status === 'smoke_verified') return 'Done (proxy check)';
+  if (isFailed(ph)) return 'Action needed: failed';
+  if (!ph.status || ph.status === 'pending') return 'Not run yet';
+  return humanize(ph.status);
+}
+
+/** True while the drafted paper still has unfilled result cells. */
+export const hasPendingCells = (paper) => /PENDING/.test(paper?.tex_preview || '');
+
+/** "ASSUMPTION_VIOLATION" -> "Assumption violation" */
+export function humanize(value = '') {
+  const s = String(value).replace(/_/g, ' ').toLowerCase();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export function nextPhase(phases = []) {
   return phases.find((p) => !isDone(p)) || null;
 }

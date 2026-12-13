@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function inline(text) {
   return esc(text)
@@ -8,6 +9,34 @@ function inline(text) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:]|$)/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+}
+
+const LIST_ITEM = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
+
+/** Renders list lines, nesting by indentation so sub-steps stay under their parent. */
+function renderList(rows) {
+  let html = '';
+  const stack = [];
+  const open = (tag, marker) => (tag === 'ol' ? `<ol start="${parseInt(marker, 10)}">` : '<ul>');
+  rows.forEach(([, space, marker, text]) => {
+    const indent = space.length;
+    const tag = /\d/.test(marker) ? 'ol' : 'ul';
+    while (stack.length && indent < stack[stack.length - 1].indent) html += `</li></${stack.pop().tag}>`;
+    const top = stack[stack.length - 1];
+    if (!top || indent > top.indent) {
+      stack.push({ indent, tag });
+      html += open(tag, marker);
+    } else {
+      html += '</li>';
+      if (top.tag !== tag) {
+        html += `</${top.tag}>${open(tag, marker)}`;
+        top.tag = tag;
+      }
+    }
+    html += `<li>${inline(text)}`;
+  });
+  while (stack.length) html += `</li></${stack.pop().tag}>`;
+  return html;
 }
 
 const isTableSep = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
@@ -43,12 +72,10 @@ export function toHtml(md) {
           .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`)
           .join('')}</tbody></table></div>`
       );
-    } else if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
-      const ordered = /^\s*\d+\./.test(line);
-      const items = [];
-      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''));
-      const tag = ordered ? 'ol' : 'ul';
-      out.push(`<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</${tag}>`);
+    } else if (LIST_ITEM.test(line)) {
+      const rows = [];
+      while (i < lines.length && LIST_ITEM.test(lines[i])) rows.push(lines[i++].match(LIST_ITEM));
+      out.push(renderList(rows));
     } else if (/^>\s?/.test(line)) {
       const buf = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
@@ -66,6 +93,6 @@ export function toHtml(md) {
 
 export function Markdown({ text, empty = 'Nothing generated yet.' }) {
   const html = useMemo(() => (text ? toHtml(text) : ''), [text]);
-  if (!text) return <p className="muted">{empty}</p>;
+  if (!text) return <p className="md">{empty}</p>;
   return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;
 }

@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
 import { FilePdf, DownloadSimple, Sparkle, CheckCircle, Clock } from '@phosphor-icons/react';
-import { fileUrl } from '../lib/api';
+import { fileUrl, hasPendingCells } from '../lib/api';
 
-export function PaperStudioTab({ detail, config, busy, onDraftAndCompile }) {
+// Must match the venue keys in config/venues.json; the backend rejects anything else.
+const FALLBACK_VENUES = [
+  { value: 'neurips', label: 'NeurIPS' },
+  { value: 'ieee', label: 'IEEE Conference' },
+  { value: 'acm', label: 'ACM SIGCONF' },
+  { value: 'nature_imrad', label: 'Nature (IMRaD)' },
+];
+
+const DOWNLOADS = [
+  ['has_tex', 'paper/main.tex', 'main.tex'],
+  ['has_bib', 'paper/references.bib', 'references.bib'],
+  ['has_md', 'paper/PAPER.md', 'PAPER.md'],
+];
+
+export function PaperStudioTab({ detail, config, busy, offline, onDraftAndCompile }) {
   const paper = detail?.paper || {};
-  const venues = config?.venues?.length
-    ? config.venues
-    : [
-        { value: 'neurips', label: 'NeurIPS' },
-        { value: 'icml', label: 'ICML' },
-        { value: 'iclr', label: 'ICLR' },
-        { value: 'ieee', label: 'IEEE Conference' },
-        { value: 'acm', label: 'ACM SIGCONF' },
-        { value: 'nature_mi', label: 'Nature MI' },
-      ];
-
+  const venues = config?.venues?.length ? config.venues : FALLBACK_VENUES;
   const [venue, setVenue] = useState(paper.venue || venues[0]?.value || 'neurips');
   const [sourceTab, setSourceTab] = useState('tex');
 
@@ -22,142 +26,121 @@ export function PaperStudioTab({ detail, config, busy, onDraftAndCompile }) {
 
   const slug = detail.slug;
   const hasResults = Boolean(detail.results?.statistical_summary);
-  const pdfUrl = `${fileUrl(slug, 'paper/main.pdf', { bust: detail._loadedAt })}#view=FitH`;
-
-  const downloads = [
-    ['has_pdf', 'paper/main.pdf', 'Download main.pdf', true],
-    ['has_tex', 'paper/main.tex', 'main.tex', false],
-    ['has_bib', 'paper/references.bib', 'references.bib', false],
-    ['has_md', 'paper/PAPER.md', 'PAPER.md', false],
-  ];
+  const pending = hasPendingCells(paper);
+  const pdfUrl = fileUrl(slug, 'paper/main.pdf', { bust: detail._loadedAt });
 
   return (
-    <div className="fade-group flex flex-col gap-8">
-      {/* Studio Controls */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="hyer-highlight text-xs font-bold uppercase tracking-wider">
-            Conference Manuscript Studio
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-[var(--rf-ink)] md:text-4xl">
-            LaTeX Paper &amp; Tectonic PDF Compiler
-          </h2>
-          <p className="mt-2 flex items-center gap-2 text-xs font-medium text-[var(--rf-ink-2)]">
-            {hasResults ? (
-              <>
-                <CheckCircle size={15} weight="fill" className="text-[var(--rf-cobalt)]" />
-                <span>Includes latest Phase 5 statistical results. Re-draft after re-running phases.</span>
-              </>
-            ) : (
-              <>
-                <Clock size={15} weight="bold" className="text-[var(--rf-cobalt)]" />
-                <span>Pre-execution registered report: result cells show [PENDING] until Phase 5 completes.</span>
-              </>
-            )}
-          </p>
-        </div>
+    <div className="flex flex-col gap-8">
+      <div>
+        <h2 className="font-display text-3xl font-bold text-[var(--rf-ink)] md:text-4xl">Your paper</h2>
+        <p className="mt-2 flex items-start gap-2 text-[15px] font-semibold text-[var(--rf-ink-2)]">
+          {hasResults && !pending ? (
+            <>
+              <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[var(--rf-cobalt)]" />
+              <span>Includes the Phase 5 results. Draft again if you re-run any phase.</span>
+            </>
+          ) : (
+            <>
+              <Clock size={20} weight="bold" className="mt-0.5 shrink-0 text-[var(--rf-cobalt)]" />
+              <span>
+                {hasResults
+                  ? 'Action needed: results exist but the draft still reads [PENDING]. Draft and compile again.'
+                  : 'Action needed: result cells read [PENDING] until Phase 5 has run.'}
+              </span>
+            </>
+          )}
+        </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <select
-            value={venue}
-            onChange={(e) => setVenue(e.target.value)}
-            aria-label="Target conference venue"
-            className="rounded-full border border-[var(--rf-rule)] bg-white px-4 py-2.5 text-xs font-semibold text-[var(--rf-ink)]"
-          >
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {paper.has_pdf && !offline && (
+            <a href={fileUrl(slug, 'paper/main.pdf', { download: true })} className="hyer-pill-cobalt hyer-pill-lg">
+              <FilePdf size={20} weight="fill" />
+              <span>Download PDF</span>
+            </a>
+          )}
+          <select value={venue} onChange={(e) => setVenue(e.target.value)} aria-label="Target venue" className="rf-field min-h-[56px]! max-w-full min-w-0 sm:w-72!">
             {venues.map((v) => (
               <option key={v.value} value={v.value}>
                 {v.label}
               </option>
             ))}
           </select>
-
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => onDraftAndCompile(venue)}
-            className="hyer-pill-dark inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 text-xs disabled:opacity-50"
-          >
-            <Sparkle size={14} weight="bold" />
-            <span>Draft &amp; Compile PDF</span>
+          <button type="button" disabled={busy} onClick={() => onDraftAndCompile(venue)} className="hyer-pill-dark hyer-pill-lg">
+            <Sparkle size={18} weight="fill" />
+            <span>Draft and compile</span>
           </button>
         </div>
+
+        {offline ? (
+          <p className="mt-3 text-sm font-bold text-[var(--rf-ink)]">
+            Preview only: compiling and downloads need the local server.
+          </p>
+        ) : (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DOWNLOADS.filter(([k]) => paper[k]).map(([, path, label]) => (
+              <a key={path} href={fileUrl(slug, path, { download: true })} className="hyer-pill-outline">
+                <DownloadSimple size={16} weight="bold" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Download Pills */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        {downloads
-          .filter(([k]) => paper[k])
-          .map(([, path, label, isPdf]) => (
-            <a
-              key={path}
-              href={fileUrl(slug, path, { download: true })}
-              className="hyer-pill-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs"
-            >
-              {isPdf ? (
-                <FilePdf size={14} weight="fill" className="text-[var(--rf-cobalt)]" />
-              ) : (
-                <DownloadSimple size={14} weight="bold" />
-              )}
-              <span>{label}</span>
+      <section className="min-w-0">
+        <h3 className="font-display mb-3 text-xl font-bold text-[var(--rf-ink)]">
+          PDF preview <span className="num text-sm text-[var(--rf-muted)]">{(paper.venue || venue).toUpperCase()}</span>
+        </h3>
+        {paper.has_pdf && !offline ? (
+          <>
+            <iframe src={`${pdfUrl}#view=FitH`} title="Compiled paper PDF" className="pdf-frame h-[75svh] w-full rounded-[24px] bg-[var(--rf-ice)]" />
+            <a href={pdfUrl} target="_blank" rel="noreferrer" className="hyer-pill-outline mt-3">
+              Open PDF in a new tab
             </a>
+          </>
+        ) : (
+          <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[24px] bg-[var(--rf-ice)] p-8 text-center">
+            <FilePdf size={44} weight="fill" className="text-[var(--rf-cobalt)]" />
+            <p className="font-display mt-3 text-xl font-bold text-[var(--rf-ink)]">
+              {paper.has_pdf ? 'PDF preview needs the local server' : 'No PDF yet'}
+            </p>
+            <p className="mt-1 max-w-sm text-sm text-[var(--rf-muted)]">
+              {paper.has_pdf
+                ? 'This hosted copy shows the LaTeX source below.'
+                : 'Pick a venue, then choose “Draft and compile”.'}
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section className="min-w-0">
+        <h3 className="font-display mb-3 text-xl font-bold text-[var(--rf-ink)]">Source</h3>
+        <div className="mb-3 flex flex-wrap gap-2">
+          {[
+            ['tex', 'main.tex'],
+            ['bib', 'references.bib'],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={sourceTab === id}
+              onClick={() => setSourceTab(id)}
+              className={sourceTab === id ? 'hyer-pill-dark' : 'hyer-pill-outline'}
+            >
+              {label}
+            </button>
           ))}
-      </div>
-
-      {/* Strict 50/50 Grid with min-w-0 overflow-hidden */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="hyer-corner-card min-w-0 overflow-hidden p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-display text-base font-bold text-[var(--rf-ink)]">Compiled PDF Preview</span>
-            <span className="num text-xs font-semibold text-[var(--rf-muted)]">
-              {(paper.venue || venue).toUpperCase()}
-            </span>
-          </div>
-
-          {paper.has_pdf ? (
-            <iframe
-              src={pdfUrl}
-              title="Compiled Conference Paper PDF"
-              className="pdf-frame h-[620px] w-full rounded-xl bg-white"
-            />
-          ) : (
-            <div className="flex h-[620px] flex-col items-center justify-center rounded-xl bg-white p-8 text-center">
-              <FilePdf size={36} className="text-[var(--rf-muted)]" />
-              <p className="mt-3 font-display text-base font-bold text-[var(--rf-ink)]">No compiled PDF yet</p>
-              <p className="mt-1 max-w-xs text-xs text-[var(--rf-muted)]">
-                Select a conference venue and click &ldquo;Draft &amp; Compile PDF&rdquo; to compile via Tectonic.
-              </p>
-            </div>
-          )}
         </div>
-
-        <div className="hyer-corner-card min-w-0 overflow-hidden p-5">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSourceTab('tex')}
-                className={sourceTab === 'tex' ? 'hyer-pill-dark px-4 py-1.5 text-xs' : 'hyer-pill-outline px-4 py-1.5 text-xs'}
-              >
-                main.tex
-              </button>
-              <button
-                type="button"
-                onClick={() => setSourceTab('bib')}
-                className={sourceTab === 'bib' ? 'hyer-pill-dark px-4 py-1.5 text-xs' : 'hyer-pill-outline px-4 py-1.5 text-xs'}
-              >
-                references.bib
-              </button>
-            </div>
-            <span className="text-xs font-medium text-[var(--rf-muted)]">Source Preview</span>
-          </div>
-
-          <pre className="max-h-[620px] overflow-auto whitespace-pre-wrap break-words rounded-xl bg-white p-4 font-mono-tech text-xs leading-relaxed text-[var(--rf-ink)]">
-            {sourceTab === 'tex'
-              ? paper.tex_preview || '% No main.tex generated yet.'
-              : paper.bib_preview || '% No references.bib generated yet.'}
-          </pre>
-        </div>
-      </div>
+        <pre
+          tabIndex={0}
+          aria-label="LaTeX source"
+          className="max-h-[60svh] overflow-y-auto rounded-[24px] bg-[var(--rf-ice)] p-5 text-[13px] leading-relaxed break-all whitespace-pre-wrap text-[var(--rf-ink)]"
+        >
+          {sourceTab === 'tex'
+            ? paper.tex_preview || '% No main.tex generated yet.'
+            : paper.bib_preview || '% No references.bib generated yet.'}
+        </pre>
+      </section>
     </div>
   );
 }

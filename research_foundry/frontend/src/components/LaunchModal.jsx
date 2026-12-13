@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X } from '@phosphor-icons/react';
+import { X, WarningCircle } from '@phosphor-icons/react';
 
 const MODES = {
   niche: {
@@ -16,7 +16,7 @@ const MODES = {
   },
 };
 
-export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit }) {
+export function LaunchModal({ mode, config, offline, defaults, onMode, onClose, onSubmit }) {
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -25,18 +25,17 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
     : [
         { value: 'ai_ml', label: 'AI, Machine Learning & Agents', default_venue: 'neurips' },
         { value: 'systems_sec_robotics', label: 'Systems, Security & Robotics', default_venue: 'ieee' },
-        { value: 'bio_compbio', label: 'Biology & Computational Medicine', default_venue: 'nature_mi' },
+        { value: 'bio_compbio', label: 'Biology & Computational Medicine', default_venue: 'nature_imrad' },
         { value: 'general_stem', label: 'General STEM', default_venue: 'neurips' },
       ];
+  // Must match the venue keys in config/venues.json; the backend rejects anything else.
   const venues = config?.venues?.length
     ? config.venues
     : [
         { value: 'neurips', label: 'NeurIPS' },
-        { value: 'icml', label: 'ICML' },
-        { value: 'iclr', label: 'ICLR' },
         { value: 'ieee', label: 'IEEE Conference' },
         { value: 'acm', label: 'ACM SIGCONF' },
-        { value: 'nature_mi', label: 'Nature MI' },
+        { value: 'nature_imrad', label: 'Nature (IMRaD)' },
       ];
 
   const [text, setText] = useState('');
@@ -45,6 +44,7 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
   const [compile, setCompile] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [launchError, setLaunchError] = useState('');
 
   const nicheObj = niches.find((n) => n.value === niche);
   const effectiveVenue = venue || nicheObj?.default_venue || venues[0]?.value || 'neurips';
@@ -72,6 +72,7 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
     }
     setSubmitting(true);
     setError('');
+    setLaunchError('');
     const payload =
       mode === 'niche'
         ? { action: 'hunt-niche', topic: value, niche, venue: effectiveVenue, compile }
@@ -79,8 +80,11 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
         ? { action: 'hunt-paper', paper: value, niche, venue: effectiveVenue, compile }
         : { action: 'hunt-datasets', query: value, niche };
 
-    const ok = await onSubmit(payload);
-    if (!ok) setSubmitting(false);
+    const result = await onSubmit(payload);
+    if (result !== true) {
+      setLaunchError(result);
+      setSubmitting(false);
+    }
   };
 
   const meta = MODES[mode] || MODES.niche;
@@ -97,75 +101,80 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="launch-dlg-title"
-      className="hyer-dialog fade-group w-[calc(100%-2rem)] max-w-lg"
+      className="hyer-dialog fade-group w-[calc(100%-1.5rem)] max-w-lg"
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-7" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-6 sm:p-7" noValidate>
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <span className="hyer-highlight text-xs font-bold uppercase tracking-wider">Research Foundry</span>
-            <h2 id="launch-dlg-title" className="mt-3 font-display text-2xl font-bold text-[var(--rf-ink)]">
+          <div className="min-w-0">
+            <span className="hyer-highlight rf-eyebrow">Research Foundry</span>
+            <h2 id="launch-dlg-title" className="font-display mt-3 text-2xl font-bold text-[var(--rf-ink)]">
               {meta.title}
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--rf-muted)]">{meta.hint}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--rf-muted)]">{meta.hint}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[var(--rf-ice)] text-[var(--rf-ink)] hover:bg-[var(--rf-sky-soft)]"
+            aria-label="Close"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--rf-ice)] text-[var(--rf-ink)] hover:bg-[var(--rf-sky-soft)]"
           >
-            <X size={16} weight="bold" />
+            <X size={18} weight="bold" />
           </button>
         </div>
 
-        {/* Mode Switcher */}
-        <div className="flex flex-wrap gap-2">
+        {offline && (
+          <p className="flex items-start gap-2 rounded-2xl bg-[var(--rf-cobalt-soft)] p-4 text-sm font-bold text-[var(--rf-ink)]">
+            <WarningCircle size={20} weight="fill" className="shrink-0 text-[var(--rf-cobalt)]" />
+            <span>Preview only: jobs cannot start here. Run the app on your computer to launch.</span>
+          </p>
+        )}
+
+        <div role="group" aria-label="Mode" className="flex flex-wrap gap-2">
           {['niche', 'paper', 'datasets'].map((m) => (
             <button
               key={m}
               type="button"
+              aria-pressed={mode === m}
               onClick={() => onMode(m)}
-              className={mode === m ? 'hyer-pill-dark px-4 py-1.5 text-xs' : 'hyer-pill-outline px-4 py-1.5 text-xs'}
+              className={mode === m ? 'hyer-pill-dark' : 'hyer-pill-outline'}
             >
-              {m === 'niche' ? 'Mode A · Niche' : m === 'paper' ? 'Mode B · Paper' : 'Mode C · Datasets'}
+              {m === 'niche' ? 'Niche' : m === 'paper' ? 'Paper' : 'Datasets'}
             </button>
           ))}
         </div>
 
         <div>
-          <label htmlFor="launch-input" className="mb-1.5 block text-xs font-semibold text-[var(--rf-ink)]">
-            {mode === 'paper'
-              ? 'Seed Paper (arXiv ID, DOI, URL, Title, or Local PDF Path)'
-              : 'Research Topic or Niche Query'}
+          <label htmlFor="launch-input" className="mb-1.5 block text-sm font-bold text-[var(--rf-ink)]">
+            {mode === 'paper' ? 'Paper: arXiv ID, DOI, URL, title, or local PDF path' : 'Research topic'}
           </label>
           <input
             id="launch-input"
             ref={inputRef}
             type="text"
             value={text}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'launch-error' : undefined}
             onChange={(e) => {
               setText(e.target.value);
               if (error) setError('');
             }}
-            placeholder={
-              mode === 'paper' ? 'e.g. 2106.00170 or 10.1038/...' : 'e.g. adversarial robustness in edge robotics'
-            }
-            className="w-full rounded-xl border border-[var(--rf-rule)] bg-white px-4 py-2.5 text-sm text-[var(--rf-ink)]"
+            placeholder={mode === 'paper' ? 'e.g. 2106.00170' : 'e.g. robustness in edge robotics'}
+            className="rf-field"
           />
-          {error && <p className="mt-1.5 text-xs font-semibold text-[var(--rf-cobalt)]">Action Needed: {error}</p>}
+          {error && (
+            <p id="launch-error" role="alert" className="mt-2 flex items-center gap-1.5 text-sm font-bold text-[var(--rf-cobalt)]">
+              <WarningCircle size={16} weight="fill" className="shrink-0" />
+              Action needed: {error}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="launch-niche" className="mb-1.5 block text-xs font-semibold text-[var(--rf-ink)]">
-              STEM Niche
+          <div className="min-w-0">
+            <label htmlFor="launch-niche" className="mb-1.5 block text-sm font-bold text-[var(--rf-ink)]">
+              STEM niche
             </label>
-            <select
-              id="launch-niche"
-              value={niche}
-              onChange={(e) => setNiche(e.target.value)}
-              className="w-full rounded-xl border border-[var(--rf-rule)] bg-white px-3.5 py-2.5 text-xs font-semibold text-[var(--rf-ink)]"
-            >
+            <select id="launch-niche" value={niche} onChange={(e) => setNiche(e.target.value)} className="rf-field">
               {niches.map((n) => (
                 <option key={n.value} value={n.value}>
                   {n.label}
@@ -175,16 +184,11 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
           </div>
 
           {mode !== 'datasets' && (
-            <div>
-              <label htmlFor="launch-venue" className="mb-1.5 block text-xs font-semibold text-[var(--rf-ink)]">
-                Target Venue
+            <div className="min-w-0">
+              <label htmlFor="launch-venue" className="mb-1.5 block text-sm font-bold text-[var(--rf-ink)]">
+                Target venue
               </label>
-              <select
-                id="launch-venue"
-                value={effectiveVenue}
-                onChange={(e) => setVenue(e.target.value)}
-                className="w-full rounded-xl border border-[var(--rf-rule)] bg-white px-3.5 py-2.5 text-xs font-semibold text-[var(--rf-ink)]"
-              >
+              <select id="launch-venue" value={effectiveVenue} onChange={(e) => setVenue(e.target.value)} className="rf-field">
                 {venues.map((v) => (
                   <option key={v.value} value={v.value}>
                     {v.label}
@@ -196,27 +200,30 @@ export function LaunchModal({ mode, config, defaults, onMode, onClose, onSubmit 
         </div>
 
         {mode !== 'datasets' && (
-          <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[var(--rf-ink)]">
+          <label className="flex min-h-[40px] cursor-pointer items-center gap-2.5 text-sm font-semibold text-[var(--rf-ink)]">
             <input
               type="checkbox"
               checked={compile}
               onChange={(e) => setCompile(e.target.checked)}
-              className="h-4 w-4 accent-[var(--rf-cobalt)]"
+              className="h-5 w-5 shrink-0"
             />
-            <span>Compile conference LaTeX paper to PDF via Tectonic</span>
+            <span>Also compile the paper to PDF</span>
           </label>
         )}
 
-        <div className="mt-2 flex items-center justify-end gap-3">
-          <button type="button" onClick={onClose} className="hyer-pill-outline cursor-pointer px-5 py-2.5 text-xs">
+        {launchError && (
+          <p role="alert" className="flex items-start gap-2 text-sm font-bold text-[var(--rf-cobalt)]">
+            <WarningCircle size={18} weight="fill" className="shrink-0" />
+            <span>Action needed: {launchError}</span>
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <button type="button" onClick={onClose} className="hyer-pill-outline">
             Cancel
           </button>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="hyer-pill-dark cursor-pointer px-6 py-2.5 text-xs disabled:opacity-50"
-          >
-            {submitting ? 'Starting...' : 'Launch Pipeline'}
+          <button type="submit" disabled={submitting} className="hyer-pill-dark hyer-pill-lg">
+            {submitting ? 'Starting…' : 'Launch'}
           </button>
         </div>
       </form>
