@@ -1,5 +1,23 @@
 [
   {
+    "id": "run-1797141093503",
+    "timestamp": "2026-12-13T05:51:33+00:00",
+    "action": "run-all",
+    "command": "C:\\Users\\vivek\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m research_foundry run-all --project-dir 20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded --venue ieee --skip-completed --compile",
+    "ok": true,
+    "returncode": 0,
+    "elapsed": 20.8,
+    "headline": "End-to-end 6-phase pipeline completed",
+    "summary": {
+      "phases_completed": 6,
+      "skipped_cached": [],
+      "ok": true,
+      "paper_compiled": true,
+      "page_count": 3
+    },
+    "log_file": "results/logs/20261213_005134_run-all.log"
+  },
+  {
     "id": "run-1797136593097",
     "timestamp": "2026-12-13T04:36:33+00:00",
     "action": "hunt-niche",

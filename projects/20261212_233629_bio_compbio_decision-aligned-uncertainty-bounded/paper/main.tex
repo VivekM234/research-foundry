@@ -16,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-Existing microbiology pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers. Existing literature in Bioinformatics, Computational Biology \& Healthcare \cite{d2026lowdose,ford2019whole,layre2022microbiology,anon2022international} frequently exhibits methodological shortcuts and fragile generalization under structural shift. We formalize a falsifiable research design targeting gap class \texttt{METRIC\_OBJECTIVE\_MISALIGNMENT}, testing the hypothesis that directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost. Our protocol integrates multi-tier data governance across open-hub, niche scientific, and request-access repositories with compute-matched baselines, leakage-proof grouped splitting, multi-seed bootstrap evaluation, and Holm--Bonferroni statistical inference. This manuscript is structured as a complete Pre-Execution Registered Report blueprint; empirical result cells marked \texttt{[PENDING PHASE 1--5]} will populate deterministically upon executing \texttt{experiments/run\_phase.py}.
+Existing microbiology pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers. Existing literature in Bioinformatics, Computational Biology \& Healthcare \cite{d2026lowdose,ford2019whole,layre2022microbiology,anon2022international} frequently exhibits methodological shortcuts and fragile generalization under structural shift. We formalize a falsifiable research design targeting gap class \texttt{METRIC\_OBJECTIVE\_MISALIGNMENT}, testing the hypothesis that directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost. Our protocol integrates multi-tier data governance across open-hub, niche scientific, and request-access repositories with compute-matched baselines, leakage-proof grouped splitting, multi-seed bootstrap evaluation, and Holm--Bonferroni statistical inference. Results reported below reflect deterministic 10-seed grouped-shift \emph{synthetic proxy} validation outputs traced to \texttt{results/statistical\_summary.json} (\texttt{mode: benchmark\_proxy\_smoke}). They exercise the pipeline and its leakage guards on generated data and are \emph{not} evidence for the research hypothesis; external domain-corpus runs remain clearly separated from proxy checks.
 \end{abstract}
 
 \section{Introduction}
@@ -122,7 +122,7 @@ xingqiang/microbiology-textbook-qa & \texttt{big\_open} & \texttt{api\_free} & h
 All train/validation/test splits partition strictly by entity, patient, site, or temporal group with automated SHA-256 disjointness checks prior to training. All models run across fixed seeds \texttt{[11, 23, 37, 53, 71, 83, 97, 101, 113, 127]} under identical hyperparameter search budgets. Uncertainty intervals use 2,000 stratified bootstrap resamples (95\% CI), and pairwise significance uses two-sided paired Wilcoxon signed-rank tests with Holm--Bonferroni correction ($\alpha=0.05$).
 
 \section{Results and Component-Wise Ablations}
-This manuscript is structured as a complete Pre-Execution Registered Report blueprint; empirical result cells marked \texttt{[PENDING PHASE 1--5]} will populate deterministically upon executing \texttt{experiments/run\_phase.py}. Table~\ref{tab:results} presents the comparative evaluation matrix, and Table~\ref{tab:ablations} defines the five causal ablations isolating structural invariance, calibration, external niche grounding, and negative-control leakage collapse.
+Results reported below reflect deterministic 10-seed grouped-shift \emph{synthetic proxy} validation outputs traced to \texttt{results/statistical\_summary.json} (\texttt{mode: benchmark\_proxy\_smoke}). They exercise the pipeline and its leakage guards on generated data and are \emph{not} evidence for the research hypothesis; external domain-corpus runs remain clearly separated from proxy checks. Table~\ref{tab:results} presents the comparative evaluation matrix, and Table~\ref{tab:ablations} defines the five causal ablations isolating structural invariance, calibration, external niche grounding, and negative-control leakage collapse.
 
 \begin{table}[t]
 \centering
@@ -134,10 +134,9 @@ This manuscript is structured as a complete Pre-Execution Registered Report blue
 \toprule
 \textbf{Method} & \textbf{Mean} & \textbf{95\% Boot. CI} & \textbf{Cliff's $\delta$} & \textbf{Holm $p$} \\
 \midrule
-Standard surrogate-trained model + post-hoc & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
-Conformalized baseline without cost-aware tr & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
-Unconstrained heavyweight SOTA oracle & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
-\textbf{Proposed Method (Ours)} & [PENDING] & [PENDING] & -- & -- \\
+Classical ERM Baseline & 0.7929 & [0.7718, 0.8129] & 0.400 & 0.0039 \\
+Published SOTA ERM Baseline & 0.7385 & [0.7092, 0.7707] & 0.800 & 0.0039 \\
+Proposed Invariant Method & 0.8142 & [0.7967, 0.8311] & 0.000 & 1.0000 \\
 \bottomrule
 \end{tabular}%
 }

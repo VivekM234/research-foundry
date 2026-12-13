@@ -1,0 +1,9 @@
+{
+  "disjoint_assertion": "PASSED",
+  "train_groups": 17,
+  "val_groups": 5,
+  "test_groups": 8,
+  "train_rows": 544,
+  "val_rows": 160,
+  "test_rows": 256
+}

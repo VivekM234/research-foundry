@@ -1,0 +1,33 @@
+{
+  "phase_id": "PHASE-2",
+  "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+  "status": "completed",
+  "gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+  "updated_at": "2026-12-13T05:51:21Z",
+  "summary": {
+    "auroc": [
+      0.8323,
+      0.7947,
+      0.8339,
+      0.8138,
+      0.8606,
+      0.8046,
+      0.7606,
+      0.7954,
+      0.8004,
+      0.8454
+    ],
+    "ece": [
+      0.0655,
+      0.0843,
+      0.1179,
+      0.0587,
+      0.1209,
+      0.0692,
+      0.0765,
+      0.0738,
+      0.0632,
+      0.0944
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "phase_id": "PHASE-1",
+  "name": "Faithful Baseline & Seed Paper Reproduction",
+  "status": "completed",
+  "gate": "All baseline runs complete across 10 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+  "updated_at": "2026-12-13T05:51:21Z",
+  "summary": {
+    "Classical ERM Baseline": [
+      0.7946,
+      0.73,
+      0.8287,
+      0.8075,
+      0.8377,
+      0.7849,
+      0.7446,
+      0.7838,
+      0.7834,
+      0.8338
+    ],
+    "Published SOTA ERM Baseline": [
+      0.7871,
+      0.7166,
+      0.7294,
+      0.7659,
+      0.8331,
+      0.7059,
+      0.6548,
+      0.7024,
+      0.7112,
+      0.779
+    ]
+  }
+}

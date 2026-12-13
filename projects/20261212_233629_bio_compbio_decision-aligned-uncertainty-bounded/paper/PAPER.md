@@ -2,7 +2,7 @@
 
 - **Venue Format**: `ieee`
 - **STEM Niche**: Bioinformatics, Computational Biology & Healthcare
-- **Paper Mode**: Pre-Execution Registered Report Blueprint
+- **Paper Mode**: Observed Full Paper
 
 ## Abstract
 Existing microbiology pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.

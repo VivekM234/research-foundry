@@ -1,0 +1,66 @@
+{
+  "phase_id": "PHASE-5",
+  "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+  "status": "completed",
+  "gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+  "updated_at": "2026-12-13T05:51:27Z",
+  "statistical_summary": {
+    "mode": "benchmark_proxy_smoke",
+    "primary_metric": "OOD AUROC",
+    "proposed_method": "Proposed Invariant Method",
+    "data_source": "synthetic_grouped_shift_proxy",
+    "caveats": [
+      "All metrics come from a generated grouped-shift benchmark, not from the discovered datasets.",
+      "The 'proposed' method down-weights the generator's known spurious columns, so it wins by construction; this validates pipeline mechanics and leakage guards, not the research hypothesis."
+    ],
+    "n_seeds": 10,
+    "alpha": 0.05,
+    "min_achievable_p": 0.001953,
+    "underpowered": false,
+    "warnings": [],
+    "comparisons": [
+      {
+        "method": "Classical ERM Baseline",
+        "n": 10,
+        "mean": 0.7929,
+        "std": 0.0361,
+        "ci_low": 0.7718,
+        "ci_high": 0.8129,
+        "mean_diff_vs_proposed": 0.0213,
+        "cliffs_delta_vs_proposed": 0.4,
+        "raw_p": 0.001953,
+        "holm_adjusted_p": 0.003906,
+        "is_comparison": true,
+        "significant_holm": true
+      },
+      {
+        "method": "Published SOTA ERM Baseline",
+        "n": 10,
+        "mean": 0.7385,
+        "std": 0.052,
+        "ci_low": 0.7092,
+        "ci_high": 0.7707,
+        "mean_diff_vs_proposed": 0.0756,
+        "cliffs_delta_vs_proposed": 0.8,
+        "raw_p": 0.001953,
+        "holm_adjusted_p": 0.003906,
+        "is_comparison": true,
+        "significant_holm": true
+      },
+      {
+        "method": "Proposed Invariant Method",
+        "n": 10,
+        "mean": 0.8142,
+        "std": 0.0293,
+        "ci_low": 0.7967,
+        "ci_high": 0.8311,
+        "mean_diff_vs_proposed": 0.0,
+        "cliffs_delta_vs_proposed": 0.0,
+        "raw_p": 1.0,
+        "holm_adjusted_p": 1.0,
+        "is_comparison": false,
+        "significant_holm": false
+      }
+    ]
+  }
+}

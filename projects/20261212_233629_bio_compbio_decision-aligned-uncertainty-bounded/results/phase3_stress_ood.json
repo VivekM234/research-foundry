@@ -1,0 +1,30 @@
+{
+  "mode": "benchmark_proxy_smoke",
+  "stress_curve": [
+    {
+      "shift_alpha": 0.0,
+      "sota_erm_mean": 0.7933,
+      "proposed_mean": 0.8323
+    },
+    {
+      "shift_alpha": 0.25,
+      "sota_erm_mean": 0.7913,
+      "proposed_mean": 0.8226
+    },
+    {
+      "shift_alpha": 0.5,
+      "sota_erm_mean": 0.7699,
+      "proposed_mean": 0.8198
+    },
+    {
+      "shift_alpha": 0.75,
+      "sota_erm_mean": 0.748,
+      "proposed_mean": 0.8158
+    },
+    {
+      "shift_alpha": 1.0,
+      "sota_erm_mean": 0.725,
+      "proposed_mean": 0.8115
+    }
+  ]
+}

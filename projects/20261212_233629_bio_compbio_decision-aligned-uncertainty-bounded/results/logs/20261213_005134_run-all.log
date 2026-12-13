@@ -1,0 +1,45 @@
+$ C:\Users\vivek\AppData\Local\Programs\Python\Python313\python.exe -m research_foundry run-all --project-dir 20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded --venue ieee --skip-completed --compile
+--------------------------------------------------------------------
+[run-all] phase 0 ...
+[run-all] phase 1 ...
+[run-all] phase 2 ...
+[run-all] phase 3 ...
+[run-all] phase 4 ...
+[run-all] phase 5 ...
+{
+  "ok": true,
+  "project_slug": "20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded",
+  "phases_completed": 6,
+  "skipped_cached": [],
+  "paper": {
+    "venue": "ieee",
+    "mode": "post_execution_full_paper",
+    "tex_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\main.tex",
+    "bib_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\references.bib",
+    "md_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\PAPER.md",
+    "cited_count": 13
+  },
+  "compile": {
+    "ok": true,
+    "tectonic_bin": "C:\\Users\\vivek\\.local\\bin\\tectonic.EXE",
+    "returncode": 0,
+    "pdf_path": "C:\\Users\\vivek\\.gemini\\antigravity\\scratch\\research-foundry\\projects\\20261212_233629_bio_compbio_decision-aligned-uncertainty-bounded\\paper\\main.pdf",
+    "page_count": 3,
+    "citation_check": {
+      "ok": true,
+      "defined_count": 13,
+      "cited_count": 8,
+      "missing_keys": [],
+      "unused_keys": [
+        "am2026assessing",
+        "anon2013microbiology",
+        "j2026antibiotic",
+        "kc2026bridging",
+        "parija2023textbook"
+      ]
+    },
+    "tex_warnings": 29
+  }
+}
+
+[Process exited with code 0]
