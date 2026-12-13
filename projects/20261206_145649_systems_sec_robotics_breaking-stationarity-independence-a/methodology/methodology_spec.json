@@ -1,0 +1,600 @@
+{
+  "project_slug": "20261206_145649_systems_sec_robotics_breaking-stationarity-independence-a",
+  "title": "Breaking Stationarity & Independence Assumptions in Adversarial Robustness In Edge Robotics via Stress-Tested Foundation Model",
+  "niche": "systems_sec_robotics",
+  "venue": "ieee",
+  "compute_horizon": "7-14 days",
+  "gap": {
+    "gap_id": "GAP-01",
+    "title": "Breaking Stationarity & Independence Assumptions in Adversarial Robustness In Edge Robotics via Stress-Tested Foundation Model",
+    "gap_class": "ASSUMPTION_VIOLATION",
+    "niche": "systems_sec_robotics",
+    "problem_statement": "Across 23 retrieved studies in Systems, Security, Robotics & Engineering, dominant reinforcement learning formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+    "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over reinforcement learning reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+    "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched reinforcement learning baselines under grouped OOD splits.",
+    "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives; Security evaluation against static or non-adaptive attackers that ignore the proposed defense.",
+    "supporting_papers": [
+      {
+        "uid": "arxiv:2606.14270",
+        "bibtex_key": "hou2026robust",
+        "title": "Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning",
+        "authors": [
+          "Haidong Hou",
+          "Zhangguo Yu",
+          "Tao Han",
+          "Hengbo Qi"
+        ],
+        "year": 2026,
+        "venue": "IEEE Robotics and Automation Letters, 2026",
+        "doi": "10.1109/LRA.2026.3701481",
+        "arxiv_id": "2606.14270v1",
+        "url": "https://arxiv.org/abs/2606.14270v1",
+        "citation_count": 0
+      },
+      {
+        "uid": "arxiv:2409.19617",
+        "bibtex_key": "kobayashi2024lira",
+        "title": "LiRA: Light-Robust Adversary for Model-based Reinforcement Learning in Real World",
+        "authors": [
+          "Taisuke Kobayashi"
+        ],
+        "year": 2024,
+        "venue": "Robotics and Autonomous Systems, 2025",
+        "doi": "10.1016/j.robot.2025.105057",
+        "arxiv_id": "2409.19617v2",
+        "url": "https://arxiv.org/abs/2409.19617v2",
+        "citation_count": 0
+      },
+      {
+        "uid": "oa:W7133239785",
+        "bibtex_key": "zhao2023evaluating",
+        "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+        "authors": [
+          "Yunqing Zhao",
+          "Tianyu Pang",
+          "Chao Du",
+          "Xiao Yang"
+        ],
+        "year": 2023,
+        "venue": "neural information processing systems",
+        "doi": "10.52202/075280-2355",
+        "arxiv_id": "2305.16934",
+        "url": "https://doi.org/10.52202/075280-2355",
+        "citation_count": 614
+      },
+      {
+        "uid": "oa:W4221156702",
+        "bibtex_key": "zhang2022adversarial",
+        "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+        "authors": [
+          "Qingzhao Zhang",
+          "Shengtuo Hu",
+          "Jiachen Sun",
+          "Qi Alfred Chen"
+        ],
+        "year": 2022,
+        "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+        "doi": "10.1109/cvpr52688.2022.01473",
+        "arxiv_id": "2201.05057",
+        "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+        "citation_count": 253
+      },
+      {
+        "uid": "oa:W4399838044",
+        "bibtex_key": "wu2025dissecting",
+        "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "authors": [
+          "Chen Henry Wu",
+          "Shah, Rishi",
+          "Jing Yu Koh",
+          "Ruslan Salakhutdinov"
+        ],
+        "year": 2025,
+        "venue": "International Conference on Learning Representations",
+        "doi": "10.48550/arxiv.2406.12814",
+        "arxiv_id": "2406.12814",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+        "citation_count": 195
+      }
+    ],
+    "unsolved_assumptions": [
+      "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+      "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "github:RobustBench/robustbench",
+        "name": "RobustBench/robustbench",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/RobustBench/robustbench",
+        "description": "RobustBench: a standardized adversarial robustness benchmark [NeurIPS 2021 Benchmarks and Datasets Track] (stars=793)",
+        "domains": [],
+        "license_name": "NOASSERTION",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/RobustBench/robustbench.git",
+        "relevance_score": 0.5
+      },
+      {
+        "uid": "catalog:nist_nvd_cisa_kev",
+        "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://nvd.nist.gov/developers/vulnerabilities",
+        "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:ieee_dataport_request",
+        "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "free_registration",
+        "url": "https://ieee-dataport.org/",
+        "description": "IEEE DataPort",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml",
+          "general_stem"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+        "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+        "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+        "download_command": "",
+        "relevance_score": 0.45
+      },
+      {
+        "uid": "github:Wwangb/AdvT-shirt-1K",
+        "name": "Wwangb/AdvT-shirt-1K",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/Wwangb/AdvT-shirt-1K",
+        "description": "AdvT-shirt-1K A Physical-world Adversarial T-shirt Dataset for Adversarial Robustness Evaluation (stars=17)",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/Wwangb/AdvT-shirt-1K.git",
+        "relevance_score": 0.5
+      }
+    ],
+    "proposed_method_concept": "A dual-objective structural decomposition combining reinforcement learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+    "baselines_to_beat": [
+      "Standard empirical risk / classical baseline (foundation model)",
+      "Published SOTA reinforcement learning baseline (reproduced with matched compute)",
+      "Domain-adapted / post-hoc temperature-scaled baseline",
+      "Ablated variant removing structural invariance penalty"
+    ],
+    "novelty_score": 0.9,
+    "feasibility_score": 0.9,
+    "rigor_score": 0.91,
+    "overall_score": 0.903,
+    "cliche_flags": [
+      "Deduped against prior project registry"
+    ],
+    "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+    "estimated_compute_days": "6-10 days",
+    "signature": "b3b5f2229e628246"
+  },
+  "seed_paper": null,
+  "formal_model": {
+    "summary": "A dual-objective structural decomposition combining reinforcement learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+    "seed_anchoring": "Directly addresses gap archetype ASSUMPTION_VIOLATION without naive backbone concatenation.",
+    "objective_latex": "\\min_{\\theta} \\; \\mathbb{E}_{\\tau \\sim \\mathcal{D}} \\left[ \\max_{\\delta \\in \\mathcal{A}(\\epsilon, B)} \\ell(f_\\theta(\\tau \\oplus \\delta), y_\\tau) \\right] + \\lambda_{\\text{lat}} \\max(0, L_{p99}(\\theta) - \\tau_{\\max}) + \\lambda_{\\text{mem}} \\,\\text{Overhead}(\\theta)",
+    "notation": [
+      {
+        "symbol": "\\tau = (s_t, a_t)_{t=0}^T",
+        "meaning": "System execution trace, control trajectory, or adversarial interaction episode"
+      },
+      {
+        "symbol": "\\mathcal{A}(\\epsilon, B)",
+        "meaning": "Adaptive adversary or fault-injection budget bounded by perturbation radius \\epsilon and cost B"
+      },
+      {
+        "symbol": "L_{p99}(\\theta)",
+        "meaning": "99th-percentile tail latency or recovery settling time under contention"
+      },
+      {
+        "symbol": "R_{\\text{rob}}(\\theta)",
+        "meaning": "Worst-case adversarial/fault risk over adaptive perturbations \\delta \\in \\mathcal{A}"
+      },
+      {
+        "symbol": "\\mathcal{J}(\\theta)",
+        "meaning": "Lagrangian tradeoff between worst-case safety/accuracy and tail resource overhead"
+      }
+    ],
+    "pseudocode": [
+      "Input: Big-open pretraining corpus D_open, niche/external corpus D_niche, grouped split map G, seeds S={1..5}.",
+      "Step 1 (Leakage Gate): Verify hash(G_train) disjoint from hash(G_val) and hash(G_test); abort if non-empty.",
+      "Step 2 (Representation Anchor): Train deconfounded encoder g_phi + task head f_theta under regime-invariance penalty.",
+      "Step 3 (Adaptive Calibration): Fit finite-sample conformal/temperature calibrator h_psi on held-out calibration split.",
+      "Step 4 (Stress & Perturbation Sweep): Evaluate across shift intensity alpha in [0.0, 0.25, 0.5, 0.75, 1.0] and missingness/adversarial budget.",
+      "Step 5 (Statistical Audit): Compute 5-seed mean, stratified bootstrap 95% CI, paired Wilcoxon p-value vs compute-matched baselines, and Holm-Bonferroni correction."
+    ]
+  },
+  "data_governance_plan": {
+    "datasets_selected": [
+      {
+        "uid": "github:RobustBench/robustbench",
+        "name": "RobustBench/robustbench",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/RobustBench/robustbench",
+        "description": "RobustBench: a standardized adversarial robustness benchmark [NeurIPS 2021 Benchmarks and Datasets Track] (stars=793)",
+        "domains": [],
+        "license_name": "NOASSERTION",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/RobustBench/robustbench.git",
+        "relevance_score": 0.5
+      },
+      {
+        "uid": "catalog:nist_nvd_cisa_kev",
+        "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://nvd.nist.gov/developers/vulnerabilities",
+        "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:ieee_dataport_request",
+        "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "free_registration",
+        "url": "https://ieee-dataport.org/",
+        "description": "IEEE DataPort",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml",
+          "general_stem"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+        "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+        "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+        "download_command": "",
+        "relevance_score": 0.45
+      },
+      {
+        "uid": "github:Wwangb/AdvT-shirt-1K",
+        "name": "Wwangb/AdvT-shirt-1K",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/Wwangb/AdvT-shirt-1K",
+        "description": "AdvT-shirt-1K A Physical-world Adversarial T-shirt Dataset for Adversarial Robustness Evaluation (stars=17)",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/Wwangb/AdvT-shirt-1K.git",
+        "relevance_score": 0.5
+      }
+    ],
+    "open_dataset_count": 3,
+    "request_access_count": 1,
+    "dua_and_request_protocol": [
+      {
+        "dataset": "IEEE DataPort (Open & Request/Competition Datasets)",
+        "url": "https://ieee-dataport.org/",
+        "access_model": "free_registration",
+        "procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+        "approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+        "open_proxy": "Zenodo / Harvard Dataverse robotics & communications traces."
+      }
+    ],
+    "leakage_guards": [
+      "Group-aware train/val/test partitioning by patient/entity/site/cluster/temporal boundary (never uniform random row split).",
+      "Automated pre-run SHA-256 fingerprint intersection check asserting zero entity/sequence overlap across splits.",
+      "Fit all scalers, imputers, PCA/batch-correction transforms, and conformal thresholds strictly on training/calibration folds only.",
+      "Mandatory negative-control label/confounder permutation test verifying model drops to chance when true signal is permuted."
+    ],
+    "niche_rigor_rules": [
+      "Explicit threat/fault model defining adversary capabilities, trust boundaries, and non-goals",
+      "Adaptive adversary / white-box stress evaluation or systematic fault/perturbation sweep",
+      "Full resource Pareto characterization (p50/p95/p99 latency, throughput, CPU/RAM/energy overhead)",
+      "Deterministic artifact packaging (pinned seeds, trace replay scripts, hardware/OS spec table)"
+    ]
+  },
+  "baseline_matrix": [
+    {
+      "baseline_id": "BASE-01",
+      "name": "Standard empirical risk / classical baseline (foundation model)",
+      "role": "Primary Literature Anchor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-02",
+      "name": "Published SOTA reinforcement learning baseline (reproduced with matched compute)",
+      "role": "Compute-Matched SOTA Competitor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-03",
+      "name": "Domain-adapted / post-hoc temperature-scaled baseline",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-04",
+      "name": "Ablated variant removing structural invariance penalty",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    }
+  ],
+  "ablation_matrix": [
+    {
+      "ablation_id": "ABL-01",
+      "variant": "Full Proposed Method",
+      "removed_or_altered": "None (reference configuration)",
+      "hypothesis_tested": "Full joint mechanism achieves target primary + calibration + OOD gains"
+    },
+    {
+      "ablation_id": "ABL-02",
+      "variant": "w/o Structural Invariance Penalty (lambda_inv = 0)",
+      "removed_or_altered": "Removes deconfounding / environment invariance regularizer",
+      "hypothesis_tested": "Isolates causal invariance contribution vs raw backbone capacity under OOD/cross-cohort shift"
+    },
+    {
+      "ablation_id": "ABL-03",
+      "variant": "w/o Uncertainty / Conformal Calibration Head",
+      "removed_or_altered": "Replaces calibrated uncertainty wrapper with uncalibrated point logits",
+      "hypothesis_tested": "Quantifies ECE, Brier, and decision-curve utility gains"
+    },
+    {
+      "ablation_id": "ABL-04",
+      "variant": "w/o Niche External/Multi-Tier Training Data (Big-Open Only)",
+      "removed_or_altered": "Restricts training strictly to big-open corpus",
+      "hypothesis_tested": "Measures marginal value of niche/request-access domain grounding"
+    },
+    {
+      "ablation_id": "ABL-05",
+      "variant": "Negative Control (Permuted Primary Targets / Confounder-Only)",
+      "removed_or_altered": "Retains confounder covariates while permuting true signal",
+      "hypothesis_tested": "Falsifies shortcut learning or split leakage (must collapse near random baseline)"
+    }
+  ],
+  "statistical_plan": {
+    "random_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "confidence_interval_method": "Stratified non-parametric bootstrap (B = 2,000 resamples, 95% two-sided CI)",
+    "hypothesis_tests": [
+      "Two-sided paired Wilcoxon signed-rank test across paired folds/seeds (proposed vs strongest baseline)",
+      "Holm-Bonferroni step-down correction across all pairwise baseline & dataset comparisons (family-wise alpha = 0.05)",
+      "Effect size reporting: Cliff's delta + relative error reduction (%) alongside raw p-values"
+    ],
+    "primary_and_secondary_metrics": [
+      "Tail Latency (p50/p95/p99/p99.9)",
+      "Throughput & Memory/Energy Overhead",
+      "Attack Success Rate under Adaptive Adversary",
+      "False Positive Rate at Fixed Recall",
+      "Sim-to-Real / Fault-Injection Recovery"
+    ],
+    "failure_and_null_result_protocol": "If null hypothesis H0 is not rejected (corrected p >= 0.05) on external/niche regimes, report exact failure regimes, diagnostic error buckets, and boundary conditions transparently rather than cherry-picking subsets."
+  },
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (RobustBench/robustbench, NIST National Vulnerability Database (NVD) & , IEEE DataPort (Open & Request/Competition Dat), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Standard empirical risk / classical base, Published SOTA reinforcement learning ba, Domain-adapted / post-hoc temperature-sc on identical grouped splits and matched hyperparameter budgets across all 5 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 5 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed ASSUMPTION_VIOLATION architecture (A dual-objective structural decomposition combining reinforcement learning with residual confounder/...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 5-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ],
+  "risks_and_controls": [
+    {
+      "risk": "Implicit data or entity leakage inflates baseline/proposed scores",
+      "severity": "Critical",
+      "mitigation": "Enforce Phase-0 SHA-256 group overlap assertions and ABL-05 negative-control permutation probe."
+    },
+    {
+      "risk": "Request-access (DUA/IRB) dataset approval delays execution timeline",
+      "severity": "High",
+      "mitigation": "Dual-tier design: submit DUA in Phase 0 while developing/validating full pipeline on open proxy cohorts."
+    },
+    {
+      "risk": "Unfair hyperparameter tuning favoring proposed method over baselines",
+      "severity": "High",
+      "mitigation": "Lock identical max HPO trial count and validation-only selection criteria across all models."
+    },
+    {
+      "risk": "Null result where H0 cannot be rejected under strict OOD shift",
+      "severity": "Medium",
+      "mitigation": "Pre-registered failure analysis protocol converts negative results into rigorous boundary-characterization findings."
+    }
+  ],
+  "novelty_audit": {
+    "project_slug": "20261206_145649_systems_sec_robotics_breaking-stationarity-independence-a",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 4,
+    "ablation_count": 5
+  }
+}

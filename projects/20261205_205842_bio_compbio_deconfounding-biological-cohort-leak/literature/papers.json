@@ -1,0 +1,581 @@
+{
+  "query": "conformal uncertainty clinical ehr drift",
+  "niche": "bio_compbio",
+  "total_raw": 10,
+  "total_unique": 9,
+  "sources": {
+    "crossref": {
+      "count": 2,
+      "ok": true,
+      "error": ""
+    },
+    "pubmed": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "openalex": {
+      "count": 4,
+      "ok": true,
+      "error": ""
+    },
+    "semanticscholar": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 429: "
+    },
+    "biorxiv": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "europepmc": {
+      "count": 4,
+      "ok": true,
+      "error": ""
+    }
+  },
+  "landscape": {
+    "niche": "bio_compbio",
+    "paper_count": 9,
+    "year_range": [
+      2023,
+      2026
+    ],
+    "top_venues": [
+      [
+        "Elsevier BV",
+        2
+      ],
+      [
+        "npj Digital Medicine",
+        1
+      ],
+      [
+        "Frontiers in Digital Health",
+        1
+      ],
+      [
+        "Statistics in Biosciences",
+        1
+      ],
+      [
+        "JURNAL RISET RUMPUN SENI DESAIN DAN MEDIA",
+        1
+      ]
+    ],
+    "top_concepts": [
+      [
+        "Computer science",
+        2
+      ],
+      [
+        "Data mining",
+        2
+      ],
+      [
+        "Multiple sclerosis",
+        1
+      ],
+      [
+        "Medicine",
+        1
+      ],
+      [
+        "Disease",
+        1
+      ],
+      [
+        "Confidence interval",
+        1
+      ],
+      [
+        "Internal medicine",
+        1
+      ],
+      [
+        "Psychiatry",
+        1
+      ],
+      [
+        "Reimbursement",
+        1
+      ],
+      [
+        "Workflow",
+        1
+      ],
+      [
+        "Health care",
+        1
+      ],
+      [
+        "Equity (law)",
+        1
+      ]
+    ],
+    "rising_concepts": [
+      {
+        "concept": "Multiple sclerosis",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Medicine",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Disease",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Confidence interval",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Internal medicine",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Psychiatry",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Reimbursement",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Workflow",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Health care",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Equity (law)",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      }
+    ],
+    "top_methods": [
+      [
+        "conformal prediction",
+        2
+      ],
+      [
+        "distillation",
+        1
+      ],
+      [
+        "xgboost",
+        1
+      ]
+    ],
+    "top_datasets": [],
+    "sparse_method_dataset_pairs": [],
+    "limitations_bank": [
+      {
+        "text": "We prove one-step validity, a drift bound with a recovery guarantee, an assumption-free long-run bound, and an impossibility result across drift points.",
+        "paper_uid": "cr:10.2139/ssrn.7578377",
+        "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+        "year": 2026,
+        "doi": "10.2139/ssrn.7578377",
+        "url": "https://doi.org/10.2139/ssrn.7578377",
+        "citations": 0
+      },
+      {
+        "text": "A process monitor lives or dies on its false-alarm rate, yet classical multivariate statistical process control sets the alarm limit from an assumed Gaussian in-control model, so the realised rate drifts off target whenever that model is wrong.",
+        "paper_uid": "cr:10.2139/ssrn.6989092",
+        "title": "Conformal Koopman residual monitoring: distribution-free, drift-resilient fault detection for multivariate chemical processes",
+        "year": 2026,
+        "doi": "10.2139/ssrn.6989092",
+        "url": "https://doi.org/10.2139/ssrn.6989092",
+        "citations": 0
+      },
+      {
+        "text": "Current biosensing architectures often lack robustness to sensor noise, produce poorly calibrated confidence estimates, ignore physiological causality, and fail to align with clinician workflows.",
+        "paper_uid": "epmc:PMC13821237",
+        "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+        "year": 2026,
+        "doi": "10.3389/fbioe.2026.1925414",
+        "url": "https://europepmc.org/article/MED/43122011",
+        "citations": 0
+      },
+      {
+        "text": "We argue that this plateau reflects a misspecified prediction target rather than a limitation of natural language processing.",
+        "paper_uid": "epmc:PMC13609266",
+        "title": "From Sentiment to Signal: Narrative-Physiology Discordance as a Testable Target for Artificial Intelligence in Critical Care.",
+        "year": 2026,
+        "doi": "10.3390/medsci14050595",
+        "url": "https://europepmc.org/article/MED/42783468",
+        "citations": 0
+      }
+    ]
+  },
+  "papers": [
+    {
+      "uid": "oa:W4409755741",
+      "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+      "authors": [
+        "Akshai Parakkal Sreenivasan",
+        "Aina Vaivade",
+        "Yassine Noui",
+        "Payam Emami Khoonsari",
+        "Joachim Burman",
+        "Ola Spjuth",
+        "Kim Kultima"
+      ],
+      "year": 2025,
+      "venue": "npj Digital Medicine",
+      "source": "openalex",
+      "doi": "10.1038/s41746-025-01616-z",
+      "arxiv_id": "",
+      "pmid": "40275055",
+      "pmcid": "12022056",
+      "url": "https://doi.org/10.1038/s41746-025-01616-z",
+      "pdf_url": "https://www.nature.com/articles/s41746-025-01616-z.pdf",
+      "abstract": "Accurate assessment of progression and disease course in multiple sclerosis (MS) is vital for timely and appropriate clinical intervention. The gradual transition from relapsing-remitting MS (RRMS) to secondary progressive MS (SPMS) is often diagnosed retrospectively with a typical delay of three years. To address this diagnostic delay, we developed a predictive model that uses electronic health records to distinguish between RRMS and SPMS at each individual visit. To enable reliable predictions, conformal prediction was implemented at the individual patient level with a confidence of 93%. Our model accurately predicted the change in diagnosis from RRMS to SPMS for patients who transitioned during the study period. Additionally, we identified new patients who, with high probability, are in the transition phase but have not yet received a clinical diagnosis. Our methodology aids in monitoring MS progression and proactively identifying transitioning patients. An anonymized model is available at https://msp-tracker.serve.scilifelab.se/ .",
+      "tldr": "",
+      "citation_count": 35,
+      "influential_citation_count": 0,
+      "reference_count": 33,
+      "concepts": [
+        "Multiple sclerosis",
+        "Medicine",
+        "Disease",
+        "Confidence interval",
+        "Internal medicine",
+        "Psychiatry"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4409755741",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4409755741"
+      }
+    },
+    {
+      "uid": "oa:W7169877927",
+      "title": "Human-centered AI in healthcare teams: integrating clinical oversight, EHR auditability, and reimbursement pathways for responsible adoption",
+      "authors": [
+        "Michael Changaris",
+        "Franca V. Niameh"
+      ],
+      "year": 2026,
+      "venue": "Frontiers in Digital Health",
+      "source": "openalex",
+      "doi": "10.3389/fdgth.2026.1761009",
+      "arxiv_id": "",
+      "pmid": "42553739",
+      "pmcid": "13435324",
+      "url": "https://doi.org/10.3389/fdgth.2026.1761009",
+      "pdf_url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1761009/pdf",
+      "abstract": "Background: AI is being introduced into clinical workforces during a critical transition toward integrated, value-based models of care, where its greatest promise lies in augmenting clinician judgment and expanding the reach of already strained healthcare teams. Yet clinical adoption remains limited because most AI systems lack reimbursement pathways, impose substantial implementation costs, and lack standardized mechanisms for integration into electronic health records (EHRs). These gaps create misalignment between technological capability and clinical usability. This paper identifies financial, regulatory, and workflow structures required for AI to operate safely, predictably, and sustainably across key domains of healthcare. Methods: This narrative synthesis reviews clinical, economic, regulatory, and implementation-science literature from 2022 to 2025. Four domains were analyzed: (1) AI augmentation of clinical workflows; (2) reimbursement structures and CPT coding pathways; (3) EHR-based AI deployment and governance; and (4) economic and equity considerations for large-scale implementation. Sources included peer-reviewed reviews, white papers, consensus statements, and health policy analyses. Results: AI tools demonstrated benefits in diagnostic accuracy, decision support, and documentation efficiency, particularly in radiology, cardiology, and EHR-integrated workflows. Adoption was hindered by absent reimbursement for clinician-reviewed AI outputs. Implementation and monitoring costs fell heavily on health systems, risking widened disparities. Additional concerns included accuracy, bias, generalizability, and limited oversight. Enabling conditions included clinician-in-the-loop review, auditable outputs, equity-centered validation, and alignment with evolving payment models. Conclusions: AI can strengthen healthcare teams and advance value-based care, but scaling requires aligned incentives, rigorous evaluation standards, equity safeguards, and coordinated governance-echoing lessons from national EHR implementation.",
+      "tldr": "",
+      "citation_count": 2,
+      "influential_citation_count": 0,
+      "reference_count": 109,
+      "concepts": [
+        "Reimbursement",
+        "Workflow",
+        "Health care",
+        "Equity (law)",
+        "Documentation",
+        "Software deployment",
+        "Business",
+        "Medical classification"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7169877927",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7169877927"
+      }
+    },
+    {
+      "uid": "oa:W7162192106",
+      "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+      "authors": [
+        "Yuying Lu",
+        "Lan Luo",
+        "Tian Gu"
+      ],
+      "year": 2026,
+      "venue": "Statistics in Biosciences",
+      "source": "openalex+europepmc",
+      "doi": "10.1007/s12561-026-09525-9",
+      "arxiv_id": "",
+      "pmid": "42422330",
+      "pmcid": "13344382",
+      "url": "https://doi.org/10.1007/s12561-026-09525-9",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344382/pdf/nihms-2181830.pdf",
+      "abstract": "Modern biomedical data are increasingly collected across multiple institutions and time periods, creating opportunities for improved statistical inference through knowledge transfer, but also posing challenges for privacy, scalability, and distributional heterogeneity. We propose a Renewable Federated Incremental Transfer framework, termed ReFIT, for sequentially integrating information from streaming source datasets to improve model estimation and prediction in a target population with limited samples. ReFIT builds upon a density ratio model to account for covariate shift between the source and target populations and employs a renewable updating strategy that allows model parameters to be incrementally refined as new source data become available, using only summary-level information from prior sources. This framework ensures privacy preservation and computational efficiency while adapting to evolving data environments. Beyond improving predictive performance, ReFIT also quantifies predictive uncertainty within a conformal prediction framework, yielding valid prediction intervals that adapt as new information accumulates. Extensive simulation studies demonstrate that ReFIT achieves higher predictive accuracy and better uncertainty quantification than models trained on target or source data alone. The method remains robust under nonlinear model misspecification and varying degrees of source-target shift. Moreover, as ReFIT incrementally integrates additional source data, the conformal prediction intervals become progressively narrower without sacrificing coverage, evidencing improved statistical efficiency with growing information. In an electronic health record application for breast cancer prediction, ReFIT substantially improves prediction for the Hispanic population by sequentially leveraging information from non-Hispanic White patients collected over multiple time periods. These results highlight the potential of ReFIT as a general and practical framework for privacy-preserving, adaptive, and scalable learning from distributed and periodically updated biomedical data.",
+      "tldr": "",
+      "citation_count": 1,
+      "influential_citation_count": 0,
+      "reference_count": 33,
+      "concepts": [
+        "Computer science",
+        "Data mining",
+        "Inference",
+        "Machine learning",
+        "Population",
+        "Scalability",
+        "Statistical model",
+        "Uncertainty quantification"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7162192106",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7162192106",
+        "epmc_id": "42422330",
+        "epmc_src": "MED"
+      }
+    },
+    {
+      "uid": "cr:10.2139/ssrn.7578377",
+      "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+      "authors": [
+        "Dat Lam Quoc"
+      ],
+      "year": 2026,
+      "venue": "Elsevier BV",
+      "source": "crossref",
+      "doi": "10.2139/ssrn.7578377",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.2139/ssrn.7578377",
+      "pdf_url": "",
+      "abstract": "Certifying a per-event miss-risk floor for an energy-gated video pipeline costs n_req = ln δ/ln(1−ε) labeled events — the exact-binomial certification wall, 59 events at ε = δ = 5%. We ask whether conformal risk control (CRC) breaks it, and build the missing instrument: a per-event miss loss that couples the gate&apos;s schedule into the loss, a sliding-window online CRC with a closed-form update, and an adaptive risk budget ported from adaptive conformal inference. We prove one-step validity, a drift bound with a recovery guarantee, an assumption-free long-run bound, and an impossibility result across drift points. Replaying a 3,713-event detection-grounded corpus (121 videos, 3 datasets), stationary and under dataset-shift drift, returns a two-sided verdict. On sample count the wall falls: CRC certifies the 5% floor from 20 events against 59, a 2.95× reduction, with both theoretical thresholds confirmed to the event. On guarantee strength it stands: the cheaper certificate controls expected risk only, exceeding α in 31–44% of deployments even in the exchangeable control arm. The deepest finding is that the binding constraint is video-level exchangeability, not sample size: across 20 redrawn deployment splits neither framework reaches its nominal guarantee at 2,000 calibration events. The wall relocates rather than collapses. Under drift the sliding window is both safer and cheaper than a frozen certificate (risk 0.0446 against 0.0696; activation 0.716 against 0.846), a closed-form rule k_max(w) = ⌊α(w+1)−1⌋ predicts all 5 measured window breakpoints, and on-device calibration costs 10.98 μs and 7.67 μJ per event.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "We prove one-step validity, a drift bound with a recovery guarantee, an assumption-free long-run bound, and an impossibility result across drift points."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Elsevier BV",
+        "type": "posted-content"
+      }
+    },
+    {
+      "uid": "cr:10.2139/ssrn.6989092",
+      "title": "Conformal Koopman residual monitoring: distribution-free, drift-resilient fault detection for multivariate chemical processes",
+      "authors": [
+        "Furkan Guc"
+      ],
+      "year": 2026,
+      "venue": "Elsevier BV",
+      "source": "crossref",
+      "doi": "10.2139/ssrn.6989092",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.2139/ssrn.6989092",
+      "pdf_url": "",
+      "abstract": "A process monitor lives or dies on its false-alarm rate, yet classical multivariate statistical process control sets the alarm limit from an assumed Gaussian in-control model, so the realised rate drifts off target whenever that model is wrong. My claim is that the limit, not the detector, is the weak link. I score each sample by the one-step prediction residual of a multivariate Hankel dynamic-mode-decomposition (DMD) operator, a data-driven Koopman surrogate, reduce it to a Mahalanobis statistic, and turn it into a conformal p-value calibrated against independent fault-free runs; run-level exchangeability then buys a distribution-free, finite-sample false-alarm guarantee. On the Tennessee Eastman benchmark the guarantee holds (FAR 0.9 % at a 1.0 % target), detection accuracy matches the best false-alarm-valid monitors (AUC 0.904 vs 0.875 for dynamic PCA), and the alarm fires far sooner (mean delay ~15 vs 74-117 samples, about 45 minutes vs 4-6 hours at the benchmark&apos;s three-minute sampling) at ~0.01 ms per sample, with a per-variable, Koopman-mode attribution of each alarm. Split conformal breaks under operating-point drift, injected on TEP (FAR 57.0 %) and real on a continuous distillation plant (split 95.5 %, where the parametric limit also fails); a sliding-adaptive layer restores the target rate (1.0 % and 4.7 %) at a cost in detection power.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 36,
+      "concepts": [],
+      "methods_detected": [
+        "distillation"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "A process monitor lives or dies on its false-alarm rate, yet classical multivariate statistical process control sets the alarm limit from an assumed Gaussian in-control model, so the realised rate drifts off target whenever that model is wrong."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Elsevier BV",
+        "type": "posted-content"
+      }
+    },
+    {
+      "uid": "epmc:PMC13412061",
+      "title": "Toward universal representations of the living: Physiological invariance for transportable medical AI.",
+      "authors": [
+        "Vallée A."
+      ],
+      "year": 2026,
+      "venue": "",
+      "source": "europepmc",
+      "doi": "10.1371/journal.pdig.0001610",
+      "arxiv_id": "",
+      "pmid": "42520072",
+      "pmcid": "PMC13412061",
+      "url": "https://europepmc.org/article/MED/42520072",
+      "pdf_url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC13412061&blobtype=pdf",
+      "abstract": "Medical artificial intelligence (AI) models often degrade when deployed beyond their training environment, suggesting reliance on context-specific correlations rather than stable physiological structure. This article considers whether improved transportability may require representation learning strategies aligned with biological mechanisms expected to persist across populations, devices, and care pathways. Physiological invariance is introduced as the hypothesis that outcome-relevant predictive relationships may be mediated by latent physiological processes that are more stable across environments than observed measurements shaped by workflows or data acquisition. Multimodal self-supervised learning combined with mechanism-informed regularization may help identify such environment-stable structure, although empirical validation remains limited. Physiological invariance is not proposed as a sufficient or necessary condition for generalization, but as a candidate structural explanation for transportability in domains where shared biological mechanisms exist.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "epmc_id": "42520072",
+        "epmc_src": "MED"
+      }
+    },
+    {
+      "uid": "epmc:PMC13821237",
+      "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+      "authors": [
+        "Akram A",
+        "Khan WU",
+        "Khan Q",
+        "Boateng D",
+        "Lei L",
+        "Zhong C",
+        "Khan MS."
+      ],
+      "year": 2026,
+      "venue": "",
+      "source": "europepmc",
+      "doi": "10.3389/fbioe.2026.1925414",
+      "arxiv_id": "",
+      "pmid": "43122011",
+      "pmcid": "PMC13821237",
+      "url": "https://europepmc.org/article/MED/43122011",
+      "pdf_url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC13821237&blobtype=pdf",
+      "abstract": "Cardiovascular disease (CVD) monitoring increasingly relies on multimodal biosensors, including electrocardiography (ECG), photoplethysmography (PPG), and advanced imaging systems. While deep learning has enhanced the analytical capacity of these biosensors, the translation of multimodal sensing data into clinical practice is hindered by a trustworthiness gap. Current biosensing architectures often lack robustness to sensor noise, produce poorly calibrated confidence estimates, ignore physiological causality, and fail to align with clinician workflows. Employing a systematic narrative review methodology across PubMed, IEEE Xplore, Scopus, and arXiv (2018-2026), this paper synthesizes the literature around six interconnected challenge areas in biosensor data integration: uncertainty quantification and conflict resolution; handling missing and misaligned modalities; knowledge-guided representation and fusion; causal and evidential reasoning; robust clinical evaluation; and human-centered integration. We propose a taxonomy of fusion strategies based on their trustworthiness properties and identify critical limitations in current methodologies, such as the tendency of black-box transformers to exploit spurious correlations in sensor data and the brittleness of early fusion under distribution shift. Furthermore, we outline a comprehensive research roadmap emphasizing causal disentanglement, federated multimodal learning, and interactive clinician-AI loops. By bridging algorithmic innovation with biosensor reliability, this review provides a blueprint for developing reliable, interpretable, and equitable multimodal biosensing systems. However, we emphasize that while these technical directions are promising, prospective clinical validation, standardized regulatory benchmarks, and equitable dataset curation remain essential prerequisites before these systems can be considered clinically validated solutions capable of transforming cardiovascular care.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "Current biosensing architectures often lack robustness to sensor noise, produce poorly calibrated confidence estimates, ignore physiological causality, and fail to align with clinician workflows."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "epmc_id": "43122011",
+        "epmc_src": "MED"
+      }
+    },
+    {
+      "uid": "epmc:PMC13609266",
+      "title": "From Sentiment to Signal: Narrative-Physiology Discordance as a Testable Target for Artificial Intelligence in Critical Care.",
+      "authors": [
+        "Martin-Loeches I",
+        "Cai H."
+      ],
+      "year": 2026,
+      "venue": "",
+      "source": "europepmc",
+      "doi": "10.3390/medsci14050595",
+      "arxiv_id": "",
+      "pmid": "42783468",
+      "pmcid": "PMC13609266",
+      "url": "https://europepmc.org/article/MED/42783468",
+      "pdf_url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC13609266&blobtype=pdf",
+      "abstract": "Intensive care units generate dense physiological, laboratory, imaging, microbiological and treatment data, yet much of the clinical reasoning that drives decisions is recorded only in free text. Over the past decade, clinical sentiment analysis has repeatedly shown that the affective tone of nursing and medical notes is associated with mortality. The incremental discrimination over established severity scores has nevertheless been small, of the order of 0.01 in the area under the receiver operating characteristic curve in the largest published intensive care cohort, and general-purpose sentiment tools transfer poorly to critical care text. We argue that this plateau reflects a misspecified prediction target rather than a limitation of natural language processing. Mortality at 28 days is not the question the clinician asks at the bedside. We propose that the clinically useful quantity is the narrative-physiology discordance score: the signed difference, expressed on a common calibrated scale, between the short-horizon deterioration risk implied by the documented assessment and the risk implied by time-aligned multimodal data. We specify this quantity formally, fix index time and forecast horizon, and set out the leakage, copy-forward and provenance controls without which retrospective performance is uninterpretable. We then treat alert burden as a design constraint rather than a post hoc observation, deriving the operating threshold from an explicit and context-dependent alert budget, and we outline a staged evaluation pathway aligned with TRIPOD + AI and DECIDE-AI in which discordant cases are adjudicated by clinicians. Until that adjudication has been performed, discordance is a record-level inconsistency that prompts reassessment, not evidence of missed deterioration. Clinical sentiment analysis becomes useful when it stops predicting death and starts flagging disagreement.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "We argue that this plateau reflects a misspecified prediction target rather than a limitation of natural language processing."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "epmc_id": "42783468",
+        "epmc_src": "MED"
+      }
+    },
+    {
+      "uid": "oa:W7161586119",
+      "title": "Explainable Clinical Risk Prediction from EHR Tabular Data using Monotonic Constraints and Calibrated Probabilities",
+      "authors": [
+        "Danang Danang",
+        "Toni Wijanarko Adi Putra"
+      ],
+      "year": 2023,
+      "venue": "JURNAL RISET RUMPUN SENI DESAIN DAN MEDIA",
+      "source": "openalex",
+      "doi": "10.55606/jurrsendem.v2i1.9197",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.55606/jurrsendem.v2i1.9197",
+      "pdf_url": "https://prin.or.id/index.php/JURRSENDEM/article/download/9197/6650",
+      "abstract": "Tabular-based clinical risk prediction models are extensively applied in medical decision support systems; however, two major challenges often reduce their reliability: predictions that contradict basic clinical logic and poorly calibrated probability outputs that weaken threshold-based decision making. This study investigates explainable binary risk prediction using the processed Cleveland subset of the UCI Heart Disease dataset as a public clinical benchmark. A lightweight and CPU-efficient pipeline is proposed by employing an XGBoost classifier integrated with monotonic constraints on clinically relevant features, followed by probability calibration through post-hoc methods, including Platt scaling, temperature scaling, and isotonic regression on a separate validation set. Model performance is assessed in terms of discrimination capability using AUROC, AUPRC, F1-score, sensitivity, and specificity, while probability reliability is evaluated using ECE and Brier score metrics. A monotonicity audit is also conducted through counterfactual feature sweeps to measure violation rates. In addition, the model is applied for risk stratification into low-, medium-, and high-risk categories with corresponding event-rate reporting. The findings demonstrate that isotonic regression improves probability reliability without degrading discrimination performance. Furthermore, the monotonicity audit reveals no observed violations for constrained features. Overall, the integration of monotonic constraints and probability calibration produces more decision-ready risk estimates for threshold-based clinical decision support while maintaining transparency through SHAP-based analysis.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 17,
+      "concepts": [
+        "Isotonic regression",
+        "Computer science",
+        "Monotonic function",
+        "Brier score",
+        "Calibration",
+        "Artificial intelligence",
+        "Data mining",
+        "Regression"
+      ],
+      "methods_detected": [
+        "xgboost"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7161586119",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7161586119"
+      }
+    }
+  ]
+}

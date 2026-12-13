@@ -1,0 +1,620 @@
+{
+  "project_slug": "20261205_205842_bio_compbio_deconfounding-biological-cohort-leak",
+  "title": "Deconfounding Biological & Cohort Leakage in Conformal Uncertainty Clinical Ehr Drift via Multi-Site & Request-Access Validation",
+  "niche": "bio_compbio",
+  "venue": "nature_imrad",
+  "compute_horizon": "7-14 days",
+  "gap": {
+    "gap_id": "GAP-03",
+    "title": "Deconfounding Biological & Cohort Leakage in Conformal Uncertainty Clinical Ehr Drift via Multi-Site & Request-Access Validation",
+    "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+    "niche": "bio_compbio",
+    "problem_statement": "Random sample splitting and unmodeled batch/site/demographic covariates inflate apparent predictive signal in biomedical/omics pipelines while collapsing on independent hospital or GEO cohorts.",
+    "hypothesis": "Explicitly auditing and removing spurious/confounder pathways preserves >=95% of true task signal under interventional/adaptive stress while exposing >=25% collapse in naive SOTA baselines.",
+    "null_hypothesis": "Confounder-invariant modeling shows no robustness advantage over standard SOTA under interventional stress tests.",
+    "why_existing_methods_fail": "Standard validation treats correlated artifacts as valid predictors and lacks negative-control confound checks.",
+    "supporting_papers": [
+      {
+        "uid": "oa:W7169877927",
+        "bibtex_key": "changaris2026humancentered",
+        "title": "Human-centered AI in healthcare teams: integrating clinical oversight, EHR auditability, and reimbursement pathways for responsible adoption",
+        "authors": [
+          "Michael Changaris",
+          "Franca V. Niameh"
+        ],
+        "year": 2026,
+        "venue": "Frontiers in Digital Health",
+        "doi": "10.3389/fdgth.2026.1761009",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.3389/fdgth.2026.1761009",
+        "citation_count": 2
+      },
+      {
+        "uid": "oa:W7162192106",
+        "bibtex_key": "lu2026refit",
+        "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+        "authors": [
+          "Yuying Lu",
+          "Lan Luo",
+          "Tian Gu"
+        ],
+        "year": 2026,
+        "venue": "Statistics in Biosciences",
+        "doi": "10.1007/s12561-026-09525-9",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1007/s12561-026-09525-9",
+        "citation_count": 1
+      },
+      {
+        "uid": "epmc:PMC13821237",
+        "bibtex_key": "a2026trustworthy",
+        "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+        "authors": [
+          "Akram A",
+          "Khan WU",
+          "Khan Q",
+          "Boateng D"
+        ],
+        "year": 2026,
+        "venue": "",
+        "doi": "10.3389/fbioe.2026.1925414",
+        "arxiv_id": "",
+        "url": "https://europepmc.org/article/MED/43122011",
+        "citation_count": 0
+      },
+      {
+        "uid": "epmc:PMC13609266",
+        "bibtex_key": "i2026sentiment",
+        "title": "From Sentiment to Signal: Narrative-Physiology Discordance as a Testable Target for Artificial Intelligence in Critical Care.",
+        "authors": [
+          "Martin-Loeches I",
+          "Cai H."
+        ],
+        "year": 2026,
+        "venue": "",
+        "doi": "10.3390/medsci14050595",
+        "arxiv_id": "",
+        "url": "https://europepmc.org/article/MED/42783468",
+        "citation_count": 0
+      },
+      {
+        "uid": "oa:W4409755741",
+        "bibtex_key": "sreenivasan2025conformal",
+        "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+        "authors": [
+          "Akshai Parakkal Sreenivasan",
+          "Aina Vaivade",
+          "Yassine Noui",
+          "Payam Emami Khoonsari"
+        ],
+        "year": 2025,
+        "venue": "npj Digital Medicine",
+        "doi": "10.1038/s41746-025-01616-z",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1038/s41746-025-01616-z",
+        "citation_count": 35
+      }
+    ],
+    "unsolved_assumptions": [
+      "Compare naive random-split vs grouped/external-site performance and invariance diagnostics.",
+      "Deconfounded grouped validation, adversarial batch invariance test, and subgroup equity audit."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "catalog:huggingface_gated_clinical_eval",
+        "name": "HuggingFace Hub (Open & Gated Datasets)",
+        "source": "curated_registry",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets",
+        "description": "HuggingFace Datasets Hub",
+        "domains": [
+          "ai_ml",
+          "bio_compbio",
+          "systems_sec_robotics",
+          "general_stem"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+        "typical_approval_time": "Instant to 24 hours",
+        "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:openneuro",
+        "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://openneuro.org/",
+        "description": "Markiewicz et al., eLife (2021)",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "Self-contained open archive.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.65
+      },
+      {
+        "uid": "catalog:gdc_tcga_controlled",
+        "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "irb_controlled",
+        "url": "https://portal.gdc.cancer.gov/",
+        "description": "Grossman et al., NEJM (2016), NCI GDC",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+        "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+        "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+        "download_command": "",
+        "relevance_score": 0.25
+      }
+    ],
+    "proposed_method_concept": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+    "baselines_to_beat": [
+      "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+      "Grouped-split unadjusted SOTA model",
+      "Propensity / linear residual deconfounding baseline",
+      "Domain-adversarial baseline"
+    ],
+    "novelty_score": 0.91,
+    "feasibility_score": 0.9,
+    "rigor_score": 0.91,
+    "overall_score": 0.907,
+    "cliche_flags": [
+      "Deduped against prior project registry"
+    ],
+    "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+    "estimated_compute_days": "5-10 days",
+    "signature": "6df85710458ec12d"
+  },
+  "seed_paper": null,
+  "formal_model": {
+    "summary": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+    "seed_anchoring": "Directly addresses gap archetype CONFOUNDER_AND_LEAKAGE_COLLAPSE without naive backbone concatenation.",
+    "objective_latex": "\\min_{\\theta, \\phi} \\; \\max_{e \\in \\mathcal{E}_{\\text{train}}} \\mathbb{E}_{(x,y,c)\\sim P_e}[\\ell(f_\\theta(z_\\phi(x)), y)] + \\lambda_{\\text{inv}} \\,\\mathcal{I}(z_\\phi(X); C \\mid Y) + \\lambda_{\\text{cal}} \\,\\text{ECE}_{\\alpha}(f_\\theta)",
+    "notation": [
+      {
+        "symbol": "x_i \\in \\mathbb{R}^d",
+        "meaning": "Input clinical/omics/molecular representation for subject or sample i"
+      },
+      {
+        "symbol": "g_i \\in \\mathcal{G}",
+        "meaning": "Grouping key (patient ID, clinical site, sequence homology cluster) enforcing zero split leakage"
+      },
+      {
+        "symbol": "c_i \\in \\mathcal{C}",
+        "meaning": "Measured nuisance/batch/demographic confounders (site, age, assay batch)"
+      },
+      {
+        "symbol": "y_i \\in \\mathcal{Y}",
+        "meaning": "Primary biological or clinical endpoint label"
+      },
+      {
+        "symbol": "\\mathcal{L}_{\\text{task}} + \\lambda_{\\text{inv}}\\mathcal{L}_{\\text{inv}} + \\lambda_{\\text{cal}}\\mathcal{L}_{\\text{cal}}",
+        "meaning": "Joint risk, cross-cohort invariance, and calibration objective"
+      }
+    ],
+    "pseudocode": [
+      "Input: Big-open pretraining corpus D_open, niche/external corpus D_niche, grouped split map G, seeds S={1..5}.",
+      "Step 1 (Leakage Gate): Verify hash(G_train) disjoint from hash(G_val) and hash(G_test); abort if non-empty.",
+      "Step 2 (Representation Anchor): Train deconfounded encoder g_phi + task head f_theta under regime-invariance penalty.",
+      "Step 3 (Adaptive Calibration): Fit finite-sample conformal/temperature calibrator h_psi on held-out calibration split.",
+      "Step 4 (Stress & Perturbation Sweep): Evaluate across shift intensity alpha in [0.0, 0.25, 0.5, 0.75, 1.0] and missingness/adversarial budget.",
+      "Step 5 (Statistical Audit): Compute 5-seed mean, stratified bootstrap 95% CI, paired Wilcoxon p-value vs compute-matched baselines, and Holm-Bonferroni correction."
+    ]
+  },
+  "data_governance_plan": {
+    "datasets_selected": [
+      {
+        "uid": "catalog:huggingface_gated_clinical_eval",
+        "name": "HuggingFace Hub (Open & Gated Datasets)",
+        "source": "curated_registry",
+        "tier": "big_open",
+        "access_model": "api_free",
+        "url": "https://huggingface.co/datasets",
+        "description": "HuggingFace Datasets Hub",
+        "domains": [
+          "ai_ml",
+          "bio_compbio",
+          "systems_sec_robotics",
+          "general_stem"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+        "typical_approval_time": "Instant to 24 hours",
+        "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:openneuro",
+        "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://openneuro.org/",
+        "description": "Markiewicz et al., eLife (2021)",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "Self-contained open archive.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.65
+      },
+      {
+        "uid": "catalog:gdc_tcga_controlled",
+        "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "irb_controlled",
+        "url": "https://portal.gdc.cancer.gov/",
+        "description": "Grossman et al., NEJM (2016), NCI GDC",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+        "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+        "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+        "download_command": "",
+        "relevance_score": 0.25
+      }
+    ],
+    "open_dataset_count": 2,
+    "request_access_count": 2,
+    "dua_and_request_protocol": [
+      {
+        "dataset": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "url": "https://physionet.org/content/mimiciv/",
+        "access_model": "credentialed_dua",
+        "procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "approval_time": "3-10 business days",
+        "open_proxy": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification."
+      },
+      {
+        "dataset": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+        "url": "https://portal.gdc.cancer.gov/",
+        "access_model": "irb_controlled",
+        "procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+        "approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+        "open_proxy": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts."
+      }
+    ],
+    "leakage_guards": [
+      "Group-aware train/val/test partitioning by patient/entity/site/cluster/temporal boundary (never uniform random row split).",
+      "Automated pre-run SHA-256 fingerprint intersection check asserting zero entity/sequence overlap across splits.",
+      "Fit all scalers, imputers, PCA/batch-correction transforms, and conformal thresholds strictly on training/calibration folds only.",
+      "Mandatory negative-control label/confounder permutation test verifying model drops to chance when true signal is permuted."
+    ],
+    "niche_rigor_rules": [
+      "Strict subject/patient/site/sequence-cluster grouped splitting (zero biological or patient leakage)",
+      "Explicit batch-effect & demographic confounder sensitivity checks + propensity/residual diagnostics",
+      "Cross-cohort external validation (or leave-one-hospital/study-out) + TRIPOD-AI / MIAME reporting alignment",
+      "Dual-tier data strategy: reproducible open-access pilot cohort + credentialed request-access confirmatory protocol (DUA/IRB)"
+    ]
+  },
+  "baseline_matrix": [
+    {
+      "baseline_id": "BASE-01",
+      "name": "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+      "role": "Primary Literature Anchor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-02",
+      "name": "Grouped-split unadjusted SOTA model",
+      "role": "Compute-Matched SOTA Competitor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-03",
+      "name": "Propensity / linear residual deconfounding baseline",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-04",
+      "name": "Domain-adversarial baseline",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    }
+  ],
+  "ablation_matrix": [
+    {
+      "ablation_id": "ABL-01",
+      "variant": "Full Proposed Method",
+      "removed_or_altered": "None (reference configuration)",
+      "hypothesis_tested": "Full joint mechanism achieves target primary + calibration + OOD gains"
+    },
+    {
+      "ablation_id": "ABL-02",
+      "variant": "w/o Structural Invariance Penalty (lambda_inv = 0)",
+      "removed_or_altered": "Removes deconfounding / environment invariance regularizer",
+      "hypothesis_tested": "Isolates causal invariance contribution vs raw backbone capacity under OOD/cross-cohort shift"
+    },
+    {
+      "ablation_id": "ABL-03",
+      "variant": "w/o Uncertainty / Conformal Calibration Head",
+      "removed_or_altered": "Replaces calibrated uncertainty wrapper with uncalibrated point logits",
+      "hypothesis_tested": "Quantifies ECE, Brier, and decision-curve utility gains"
+    },
+    {
+      "ablation_id": "ABL-04",
+      "variant": "w/o Niche External/Multi-Tier Training Data (Big-Open Only)",
+      "removed_or_altered": "Restricts training strictly to big-open corpus",
+      "hypothesis_tested": "Measures marginal value of niche/request-access domain grounding"
+    },
+    {
+      "ablation_id": "ABL-05",
+      "variant": "Negative Control (Permuted Primary Targets / Confounder-Only)",
+      "removed_or_altered": "Retains confounder covariates while permuting true signal",
+      "hypothesis_tested": "Falsifies shortcut learning or split leakage (must collapse near random baseline)"
+    }
+  ],
+  "statistical_plan": {
+    "random_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "confidence_interval_method": "Stratified non-parametric bootstrap (B = 2,000 resamples, 95% two-sided CI)",
+    "hypothesis_tests": [
+      "Two-sided paired Wilcoxon signed-rank test across paired folds/seeds (proposed vs strongest baseline)",
+      "Holm-Bonferroni step-down correction across all pairwise baseline & dataset comparisons (family-wise alpha = 0.05)",
+      "Effect size reporting: Cliff's delta + relative error reduction (%) alongside raw p-values"
+    ],
+    "primary_and_secondary_metrics": [
+      "AUPRC & AUROC (stratified by prevalence)",
+      "Calibration / Decision-Curve Net Benefit",
+      "External Cohort / Cross-Site Generalization",
+      "Subgroup Equity (Age/Sex/Ancestry)",
+      "Biological Enrichment / Pathway Validity"
+    ],
+    "failure_and_null_result_protocol": "If null hypothesis H0 is not rejected (corrected p >= 0.05) on external/niche regimes, report exact failure regimes, diagnostic error buckets, and boundary conditions transparently rather than cherry-picking subsets."
+  },
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (HuggingFace Hub (Open & Gated Datasets), OpenNeuro (BIDS Brain & Neurophysiology Archi, PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Leakage-prone standard random-split repr, Grouped-split unadjusted SOTA model, Propensity / linear residual deconfoundi on identical grouped splits and matched hyperparameter budgets across all 5 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 5 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed CONFOUNDER_AND_LEAKAGE_COLLAPSE architecture (Counterfactual/residualized invariance training combined with automated leakage-audit gates, negativ...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 5-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ],
+  "risks_and_controls": [
+    {
+      "risk": "Implicit data or entity leakage inflates baseline/proposed scores",
+      "severity": "Critical",
+      "mitigation": "Enforce Phase-0 SHA-256 group overlap assertions and ABL-05 negative-control permutation probe."
+    },
+    {
+      "risk": "Request-access (DUA/IRB) dataset approval delays execution timeline",
+      "severity": "High",
+      "mitigation": "Dual-tier design: submit DUA in Phase 0 while developing/validating full pipeline on open proxy cohorts."
+    },
+    {
+      "risk": "Unfair hyperparameter tuning favoring proposed method over baselines",
+      "severity": "High",
+      "mitigation": "Lock identical max HPO trial count and validation-only selection criteria across all models."
+    },
+    {
+      "risk": "Null result where H0 cannot be rejected under strict OOD shift",
+      "severity": "Medium",
+      "mitigation": "Pre-registered failure analysis protocol converts negative results into rigorous boundary-characterization findings."
+    }
+  ],
+  "novelty_audit": {
+    "project_slug": "20261205_205842_bio_compbio_deconfounding-biological-cohort-leak",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 4,
+    "ablation_count": 5
+  }
+}

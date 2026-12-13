@@ -1,0 +1,1016 @@
+{
+  "selected_gap_id": "GAP-03",
+  "gaps": [
+    {
+      "gap_id": "GAP-03",
+      "title": "Causal Deconfounding & Leakage-Free Benchmarking for Biomolecules And Modeling Under Adversarial Shift",
+      "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+      "niche": "ai_ml",
+      "problem_statement": "Benchmark shortcuts and implicit temporal/feature leakage yield fragile models that underperform under causal interventions and counterfactual stress probes.",
+      "hypothesis": "Explicitly auditing and removing spurious/confounder pathways preserves >=95% of true task signal under interventional/adaptive stress while exposing >=25% collapse in naive SOTA baselines.",
+      "null_hypothesis": "Confounder-invariant modeling shows no robustness advantage over standard SOTA under interventional stress tests.",
+      "why_existing_methods_fail": "Standard validation treats correlated artifacts as valid predictors and lacks negative-control confound checks.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4313612144",
+          "bibtex_key": "mann2023dual",
+          "title": "Dual gate AlGaN/GaN MOS-HEMT biosensor for electrical detection of biomolecules-analytical model",
+          "authors": [
+            "Ruby Mann",
+            "Sonam Rewari",
+            "Sharma Shobha",
+            "R.S. Gupta"
+          ],
+          "year": 2023,
+          "venue": "Semiconductor Science and Technology",
+          "doi": "10.1088/1361-6641/acb0f3",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1088/1361-6641/acb0f3",
+          "citation_count": 36
+        },
+        {
+          "uid": "arxiv:2107.05556",
+          "bibtex_key": "özçelik2021debiaseddta",
+          "title": "DebiasedDTA: A Framework for Improving the Generalizability of Drug-Target Affinity Prediction Models",
+          "authors": [
+            "Rıza Özçelik",
+            "Alperen Bağ",
+            "Berk Atıl",
+            "Melih Barsbey"
+          ],
+          "year": 2021,
+          "venue": "arXiv",
+          "doi": "",
+          "arxiv_id": "2107.05556v5",
+          "url": "https://arxiv.org/abs/2107.05556v5",
+          "citation_count": 0
+        },
+        {
+          "uid": "cr:10.3390/biom3010168",
+          "bibtex_key": "singh2013soybean",
+          "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+          "authors": [
+            "Ashutosh Singh",
+            "Valérie Orsat",
+            "Vijaya Raghavan"
+          ],
+          "year": 2013,
+          "venue": "Biomolecules",
+          "doi": "10.3390/biom3010168",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3390/biom3010168",
+          "citation_count": 97
+        },
+        {
+          "uid": "oa:W3016104548",
+          "bibtex_key": "giulini2020informationtheorybased",
+          "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+          "authors": [
+            "Marco Giulini",
+            "Roberto Menichetti",
+            "M. Scott Shell",
+            "Raffaello Potestio"
+          ],
+          "year": 2020,
+          "venue": "Journal of Chemical Theory and Computation",
+          "doi": "10.1021/acs.jctc.0c00676",
+          "arxiv_id": "2004.03988",
+          "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+          "citation_count": 81
+        },
+        {
+          "uid": "s2:45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "bibtex_key": "yadav2024dielectricallymodulated",
+          "title": "Dielectrically-Modulated GANFET Biosensor for Label-Free Detection of DNA and Avian Influenza Virus: Proposal and Modeling",
+          "authors": [
+            "Shivani Yadav",
+            "Amit Das",
+            "Sonam Rewari"
+          ],
+          "year": 2024,
+          "venue": "ECS Journal of Solid State Science and Technology",
+          "doi": "10.1149/2162-8777/ad3364",
+          "arxiv_id": "",
+          "url": "https://www.semanticscholar.org/paper/45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "citation_count": 47
+        }
+      ],
+      "unsolved_assumptions": [
+        "Compare naive random-split vs grouped/external-site performance and invariance diagnostics.",
+        "Deconfounded grouped validation, adversarial batch invariance test, and subgroup equity audit."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "figshare:32771763",
+          "name": "Data and code related to the publication \"Recovering membrane interaction kinetics of single molecules from 3D tracking data\" by Lundin et al.",
+          "source": "figshare",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://figshare.scilifelab.se/articles/dataset/Data_and_code_related_to_the_publication_Recovering_membrane_interaction_kinetics_of_single_molecules_from_3D_tracking_data_by_Lundin_et_al_/32771763",
+          "description": "Figshare dataset published 2026-09-17T09:45:50Z.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-136858",
+          "name": "CISA KEV CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerabilit",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+          "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept buil",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-147577",
+          "name": "CISA KEV CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+          "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        }
+      ],
+      "proposed_method_concept": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+      "baselines_to_beat": [
+        "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+        "Grouped-split unadjusted SOTA model",
+        "Propensity / linear residual deconfounding baseline",
+        "Domain-adversarial baseline"
+      ],
+      "novelty_score": 0.91,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.907,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+      "estimated_compute_days": "5-10 days",
+      "signature": "5a4b165cce74971d"
+    },
+    {
+      "gap_id": "GAP-01",
+      "title": "Breaking Stationarity & Independence Assumptions in Biomolecules And Modeling via Stress-Tested Molecular Dynamics",
+      "gap_class": "ASSUMPTION_VIOLATION",
+      "niche": "ai_ml",
+      "problem_statement": "Across 23 retrieved studies in AI, Machine Learning & Data Science, dominant docking formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+      "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over docking reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+      "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched docking baselines under grouped OOD splits.",
+      "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives and suffer from: naive X+Y architectural mashup without isolating which inductive bias drives improvement.",
+      "supporting_papers": [
+        {
+          "uid": "cr:10.32469/10355/109488",
+          "bibtex_key": "morehead2026geometric",
+          "title": "Geometric deep learning and generative modeling of 3D biomolecules",
+          "authors": [
+            "Alex Morehead"
+          ],
+          "year": 2026,
+          "venue": "University of Missouri Libraries",
+          "doi": "10.32469/10355/109488",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.32469/10355/109488",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4407498886",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1868",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1868",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4407497920",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1798",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1798",
+          "citation_count": 0
+        },
+        {
+          "uid": "cr:10.3390/biom3010168",
+          "bibtex_key": "singh2013soybean",
+          "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+          "authors": [
+            "Ashutosh Singh",
+            "Valérie Orsat",
+            "Vijaya Raghavan"
+          ],
+          "year": 2013,
+          "venue": "Biomolecules",
+          "doi": "10.3390/biom3010168",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3390/biom3010168",
+          "citation_count": 97
+        },
+        {
+          "uid": "oa:W3016104548",
+          "bibtex_key": "giulini2020informationtheorybased",
+          "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+          "authors": [
+            "Marco Giulini",
+            "Roberto Menichetti",
+            "M. Scott Shell",
+            "Raffaello Potestio"
+          ],
+          "year": 2020,
+          "venue": "Journal of Chemical Theory and Computation",
+          "doi": "10.1021/acs.jctc.0c00676",
+          "arxiv_id": "2004.03988",
+          "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+          "citation_count": 81
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+        "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "figshare:32771763",
+          "name": "Data and code related to the publication \"Recovering membrane interaction kinetics of single molecules from 3D tracking data\" by Lundin et al.",
+          "source": "figshare",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://figshare.scilifelab.se/articles/dataset/Data_and_code_related_to_the_publication_Recovering_membrane_interaction_kinetics_of_single_molecules_from_3D_tracking_data_by_Lundin_et_al_/32771763",
+          "description": "Figshare dataset published 2026-09-17T09:45:50Z.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-136858",
+          "name": "CISA KEV CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerabilit",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+          "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept buil",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-147577",
+          "name": "CISA KEV CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+          "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        }
+      ],
+      "proposed_method_concept": "A dual-objective structural decomposition combining docking with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+      "baselines_to_beat": [
+        "Standard empirical risk / classical baseline (molecular dynamics)",
+        "Published SOTA docking baseline (reproduced with matched compute)",
+        "Domain-adapted / post-hoc temperature-scaled baseline",
+        "Ablated variant removing structural invariance penalty"
+      ],
+      "novelty_score": 0.9,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.903,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+      "estimated_compute_days": "6-10 days",
+      "signature": "e7995d30e200c1ab"
+    },
+    {
+      "gap_id": "GAP-02",
+      "title": "Resolving Unaddressed Generalization Bottlenecks in Biomolecules And Modeling: Cross-Cohort & Regime Extrapolation",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "niche": "ai_ml",
+      "problem_statement": "Empirical limitation mining across retrieved abstracts/full-texts explicitly surfaces unresolved constraints (e.g., Artificial neural network modeling on the polymer-electrolyte aqueous  (2022): \"To address this limitation, modelling studies on the binodal curve behavior of polymer-electrolyte ATPS and the partitioning of biomolecules in these aqueous electrolyte solutions are carried out in this work.\"). Existing works leave cross-regime transfer and tail failure modes unverified.",
+      "hypothesis": "A regime-aware adaptation protocol trained on big-open source corpora and stress-tested on disjoint niche cohorts reduces worst-subgroup degradation by >=20% compared to pooled empirical training.",
+      "null_hypothesis": "Regime-aware adaptation performs equivalently to standard pooled fine-tuning on worst-subgroup OOD metrics.",
+      "why_existing_methods_fail": "Pooled optimization overfits source cohort artifacts and risks: single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4313612144",
+          "bibtex_key": "mann2023dual",
+          "title": "Dual gate AlGaN/GaN MOS-HEMT biosensor for electrical detection of biomolecules-analytical model",
+          "authors": [
+            "Ruby Mann",
+            "Sonam Rewari",
+            "Sharma Shobha",
+            "R.S. Gupta"
+          ],
+          "year": 2023,
+          "venue": "Semiconductor Science and Technology",
+          "doi": "10.1088/1361-6641/acb0f3",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1088/1361-6641/acb0f3",
+          "citation_count": 36
+        },
+        {
+          "uid": "oa:W4407498886",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1868",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1868",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4407497920",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1798",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1798",
+          "citation_count": 0
+        },
+        {
+          "uid": "cr:10.3390/biom3010168",
+          "bibtex_key": "singh2013soybean",
+          "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+          "authors": [
+            "Ashutosh Singh",
+            "Valérie Orsat",
+            "Vijaya Raghavan"
+          ],
+          "year": 2013,
+          "venue": "Biomolecules",
+          "doi": "10.3390/biom3010168",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3390/biom3010168",
+          "citation_count": 97
+        },
+        {
+          "uid": "oa:W3016104548",
+          "bibtex_key": "giulini2020informationtheorybased",
+          "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+          "authors": [
+            "Marco Giulini",
+            "Roberto Menichetti",
+            "M. Scott Shell",
+            "Raffaello Potestio"
+          ],
+          "year": 2020,
+          "venue": "Journal of Chemical Theory and Computation",
+          "doi": "10.1021/acs.jctc.0c00676",
+          "arxiv_id": "2004.03988",
+          "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+          "citation_count": 81
+        }
+      ],
+      "unsolved_assumptions": [
+        "Contrast in-distribution benchmark metrics with unmeasured external-cohort/OOD shift regimes.",
+        "Leave-one-domain-out & progressive shift-intensity evaluation with calibration coverage."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "figshare:32771763",
+          "name": "Data and code related to the publication \"Recovering membrane interaction kinetics of single molecules from 3D tracking data\" by Lundin et al.",
+          "source": "figshare",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://figshare.scilifelab.se/articles/dataset/Data_and_code_related_to_the_publication_Recovering_membrane_interaction_kinetics_of_single_molecules_from_3D_tracking_data_by_Lundin_et_al_/32771763",
+          "description": "Figshare dataset published 2026-09-17T09:45:50Z.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-136858",
+          "name": "CISA KEV CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerabilit",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+          "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept buil",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-147577",
+          "name": "CISA KEV CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+          "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        }
+      ],
+      "proposed_method_concept": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+      "baselines_to_beat": [
+        "Classical statistical / domain heuristic baseline",
+        "Pooled SOTA backbone (standard split & ERM)",
+        "IRM / GroupDRO invariance baseline",
+        "Test-time adaptation without structural anchor"
+      ],
+      "novelty_score": 0.89,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.899,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+      "estimated_compute_days": "7-14 days",
+      "signature": "fffc8262c8d2789b"
+    },
+    {
+      "gap_id": "GAP-04",
+      "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Biomolecules And Modeling Under Compute/Operational Constraints",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "niche": "ai_ml",
+      "problem_statement": "Existing biomolecules and modeling pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.",
+      "hypothesis": "Directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost.",
+      "null_hypothesis": "Decision-aligned optimization achieves identical Pareto frontier and risk coverage as post-hoc thresholding.",
+      "why_existing_methods_fail": "Surrogate cross-entropy/MSE optimization ignores asymmetric error costs and budget constraints.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4313612144",
+          "bibtex_key": "mann2023dual",
+          "title": "Dual gate AlGaN/GaN MOS-HEMT biosensor for electrical detection of biomolecules-analytical model",
+          "authors": [
+            "Ruby Mann",
+            "Sonam Rewari",
+            "Sharma Shobha",
+            "R.S. Gupta"
+          ],
+          "year": 2023,
+          "venue": "Semiconductor Science and Technology",
+          "doi": "10.1088/1361-6641/acb0f3",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1088/1361-6641/acb0f3",
+          "citation_count": 36
+        },
+        {
+          "uid": "s2:caee0f2a069d4712b2d65e04b14f956f6dbafb72",
+          "bibtex_key": "umasekar2023advances",
+          "title": "Advances in modeling techniques for the production and purification of biomolecules: A comprehensive review.",
+          "authors": [
+            "Srimathi Umasekar",
+            "Nagajyothi Virivinti"
+          ],
+          "year": 2023,
+          "venue": "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences",
+          "doi": "10.1016/j.jchromb.2023.123945",
+          "arxiv_id": "",
+          "url": "https://www.semanticscholar.org/paper/caee0f2a069d4712b2d65e04b14f956f6dbafb72",
+          "citation_count": 2
+        },
+        {
+          "uid": "cr:10.3390/biom3010168",
+          "bibtex_key": "singh2013soybean",
+          "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+          "authors": [
+            "Ashutosh Singh",
+            "Valérie Orsat",
+            "Vijaya Raghavan"
+          ],
+          "year": 2013,
+          "venue": "Biomolecules",
+          "doi": "10.3390/biom3010168",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3390/biom3010168",
+          "citation_count": 97
+        },
+        {
+          "uid": "oa:W3016104548",
+          "bibtex_key": "giulini2020informationtheorybased",
+          "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+          "authors": [
+            "Marco Giulini",
+            "Roberto Menichetti",
+            "M. Scott Shell",
+            "Raffaello Potestio"
+          ],
+          "year": 2020,
+          "venue": "Journal of Chemical Theory and Computation",
+          "doi": "10.1021/acs.jctc.0c00676",
+          "arxiv_id": "2004.03988",
+          "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+          "citation_count": 81
+        },
+        {
+          "uid": "s2:45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "bibtex_key": "yadav2024dielectricallymodulated",
+          "title": "Dielectrically-Modulated GANFET Biosensor for Label-Free Detection of DNA and Avian Influenza Virus: Proposal and Modeling",
+          "authors": [
+            "Shivani Yadav",
+            "Amit Das",
+            "Sonam Rewari"
+          ],
+          "year": 2024,
+          "venue": "ECS Journal of Solid State Science and Technology",
+          "doi": "10.1149/2162-8777/ad3364",
+          "arxiv_id": "",
+          "url": "https://www.semanticscholar.org/paper/45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "citation_count": 47
+        }
+      ],
+      "unsolved_assumptions": [
+        "Show mismatch between reported proxy scores and operational/physical/clinical decision utility.",
+        "Decision-curve / conformal risk / physical conservation residual comparison against proxy-trained baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "figshare:32771763",
+          "name": "Data and code related to the publication \"Recovering membrane interaction kinetics of single molecules from 3D tracking data\" by Lundin et al.",
+          "source": "figshare",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://figshare.scilifelab.se/articles/dataset/Data_and_code_related_to_the_publication_Recovering_membrane_interaction_kinetics_of_single_molecules_from_3D_tracking_data_by_Lundin_et_al_/32771763",
+          "description": "Figshare dataset published 2026-09-17T09:45:50Z.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-136858",
+          "name": "CISA KEV CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerabilit",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+          "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept buil",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-147577",
+          "name": "CISA KEV CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+          "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        }
+      ],
+      "proposed_method_concept": "Risk-constrained Lagrangian training objective with finite-sample conformal wrappers and multi-fidelity budgeted inference.",
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "signature": "c2335b65fe91cf65"
+    },
+    {
+      "gap_id": "GAP-05",
+      "title": "Missing-Modality Resilient Cross-Source Synthesis for Biomolecules And Modeling Combining Popular & Niche Corpora",
+      "gap_class": "MULTIMODAL_CROSS_DOMAIN_SYNTHESIS",
+      "niche": "ai_ml",
+      "problem_statement": "Large open hubs and specialized niche scientific repositories capture complementary signals for biomolecules and modeling, yet current pipelines assume complete aligned modalities and break when niche modalities are sparse.",
+      "hypothesis": "Cross-modal contrastive alignment with reliability-gated fusion maintains calibrated predictions even under 50% missing niche modality dropout.",
+      "null_hypothesis": "Reliability-gated fusion provides no gain over imputation + late fusion under modality dropout.",
+      "why_existing_methods_fail": "Naive early/late fusion degrades below unimodal baselines when one modality is noisy or partially missing.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4407498886",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1868",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1868",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4407497920",
+          "bibtex_key": "chin2025bps2025",
+          "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+          "authors": [
+            "Che-Lun Chin",
+            "Chia-En Chang",
+            "Ling Chao"
+          ],
+          "year": 2025,
+          "venue": "Biophysical Journal",
+          "doi": "10.1016/j.bpj.2024.11.1798",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.bpj.2024.11.1798",
+          "citation_count": 0
+        },
+        {
+          "uid": "cr:10.3390/biom3010168",
+          "bibtex_key": "singh2013soybean",
+          "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+          "authors": [
+            "Ashutosh Singh",
+            "Valérie Orsat",
+            "Vijaya Raghavan"
+          ],
+          "year": 2013,
+          "venue": "Biomolecules",
+          "doi": "10.3390/biom3010168",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3390/biom3010168",
+          "citation_count": 97
+        },
+        {
+          "uid": "oa:W3016104548",
+          "bibtex_key": "giulini2020informationtheorybased",
+          "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+          "authors": [
+            "Marco Giulini",
+            "Roberto Menichetti",
+            "M. Scott Shell",
+            "Raffaello Potestio"
+          ],
+          "year": 2020,
+          "venue": "Journal of Chemical Theory and Computation",
+          "doi": "10.1021/acs.jctc.0c00676",
+          "arxiv_id": "2004.03988",
+          "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+          "citation_count": 81
+        },
+        {
+          "uid": "s2:45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "bibtex_key": "yadav2024dielectricallymodulated",
+          "title": "Dielectrically-Modulated GANFET Biosensor for Label-Free Detection of DNA and Avian Influenza Virus: Proposal and Modeling",
+          "authors": [
+            "Shivani Yadav",
+            "Amit Das",
+            "Sonam Rewari"
+          ],
+          "year": 2024,
+          "venue": "ECS Journal of Solid State Science and Technology",
+          "doi": "10.1149/2162-8777/ad3364",
+          "arxiv_id": "",
+          "url": "https://www.semanticscholar.org/paper/45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+          "citation_count": 47
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify separate big-open and niche corpora never integrated under missing-modality stress tests.",
+        "Modality-dropout robustness sweep + uncertainty-weighted fusion vs unimodal/naive fusion baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "figshare:32771763",
+          "name": "Data and code related to the publication \"Recovering membrane interaction kinetics of single molecules from 3D tracking data\" by Lundin et al.",
+          "source": "figshare",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://figshare.scilifelab.se/articles/dataset/Data_and_code_related_to_the_publication_Recovering_membrane_interaction_kinetics_of_single_molecules_from_3D_tracking_data_by_Lundin_et_al_/32771763",
+          "description": "Figshare dataset published 2026-09-17T09:45:50Z.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-136858",
+          "name": "CISA KEV CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerabilit",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+          "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept buil",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-147577",
+          "name": "CISA KEV CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+          "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.333
+        }
+      ],
+      "proposed_method_concept": "Dual-tier pretraining on big-open benchmarks followed by reliability-weighted cross-attention fine-tuning on niche/request-access corpora with explicit missingness masks.",
+      "baselines_to_beat": [
+        "Best unimodal baseline (big-open only / niche only)",
+        "Mean/kNN imputation + concatenation fusion",
+        "Standard cross-attention without reliability gating"
+      ],
+      "novelty_score": 0.87,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.873,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Requires progressive modality-dropout sweeps (0% to 75%) and unimodal upper/lower bound verification.",
+      "estimated_compute_days": "8-14 days",
+      "signature": "48510d7114e60ac1"
+    }
+  ],
+  "audits": [
+    {
+      "gap_id": "GAP-03",
+      "niche": "ai_ml",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ]
+    },
+    {
+      "gap_id": "GAP-01",
+      "niche": "ai_ml",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "niche": "ai_ml",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "niche": "ai_ml",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "niche": "ai_ml",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ]
+    }
+  ]
+}

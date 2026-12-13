@@ -1,0 +1,1196 @@
+{
+  "query": "adversarial robustness in edge robotics",
+  "niche": "systems_sec_robotics",
+  "total_raw": 24,
+  "total_unique": 23,
+  "sources": {
+    "dblp": {
+      "count": 0,
+      "ok": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "openalex": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "crossref": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "arxiv": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "semanticscholar": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 429: "
+    }
+  },
+  "landscape": {
+    "niche": "systems_sec_robotics",
+    "paper_count": 23,
+    "year_range": [
+      2020,
+      2026
+    ],
+    "top_venues": [
+      [
+        "arXiv",
+        6
+      ],
+      [
+        "Adversarial Robustness for Machine Learning",
+        2
+      ],
+      [
+        "IEEE/CVF International Conference on Computer Vision (ICCV)",
+        1
+      ],
+      [
+        "Neurocomputing",
+        1
+      ],
+      [
+        "Elsevier BV",
+        1
+      ],
+      [
+        "neural information processing systems",
+        1
+      ],
+      [
+        "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+        1
+      ],
+      [
+        "International Conference on Learning Representations",
+        1
+      ],
+      [
+        "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+        1
+      ],
+      [
+        "Robotics: Science and Systems XX",
+        1
+      ]
+    ],
+    "top_concepts": [
+      [
+        "Computer science",
+        8
+      ],
+      [
+        "Artificial intelligence",
+        8
+      ],
+      [
+        "cs.RO",
+        6
+      ],
+      [
+        "Adversarial system",
+        6
+      ],
+      [
+        "Robustness (evolution)",
+        5
+      ],
+      [
+        "cs.CV",
+        4
+      ],
+      [
+        "Robot",
+        3
+      ],
+      [
+        "Robotics",
+        2
+      ],
+      [
+        "cs.LG",
+        2
+      ],
+      [
+        "cs.AI",
+        2
+      ],
+      [
+        "Neuromorphic engineering",
+        1
+      ],
+      [
+        "Benchmarking",
+        1
+      ]
+    ],
+    "rising_concepts": [
+      {
+        "concept": "cs.RO",
+        "recent": 5,
+        "older": 1,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Robotics",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "cs.AI",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "cs.CV",
+        "recent": 3,
+        "older": 1,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Neuromorphic engineering",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Benchmarking",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Energy consumption",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "Benchmark (surveying)",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "cs.NE",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      },
+      {
+        "concept": "cs.AR",
+        "recent": 1,
+        "older": 0,
+        "momentum": 2.0
+      }
+    ],
+    "top_methods": [
+      [
+        "reinforcement learning",
+        2
+      ],
+      [
+        "foundation model",
+        2
+      ],
+      [
+        "multi-agent",
+        1
+      ],
+      [
+        "fuzzing",
+        1
+      ],
+      [
+        "contrastive learning",
+        1
+      ],
+      [
+        "distillation",
+        1
+      ]
+    ],
+    "top_datasets": [],
+    "sparse_method_dataset_pairs": [],
+    "limitations_bank": [
+      {
+        "text": "Traditional evaluation pipelines, which rely on fixed test suites or stochastic environment sampling, often fail to expose latent vulnerabilities because they lack the capacity to systematically generate both realistic and challenging edge cases.",
+        "paper_uid": "cr:10.2139/ssrn.7346520",
+        "title": "Using Adversarial Self-Play to Generate Challenging, Realistic Edge Cases for Stress-Testing Agent Robustness",
+        "year": 2026,
+        "doi": "10.2139/ssrn.7346520",
+        "url": "https://doi.org/10.2139/ssrn.7346520",
+        "citations": 0
+      }
+    ]
+  },
+  "papers": [
+    {
+      "uid": "oa:W7138061442",
+      "title": "Benchmarking the Energy Cost of Assurance in Neuromorphic Edge Robotics",
+      "authors": [
+        "Sylvester Kaczmarek"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2603.13880",
+      "arxiv_id": "2603.13880",
+      "pmid": "",
+      "pmcid": "",
+      "url": "http://arxiv.org/abs/2603.13880",
+      "pdf_url": "https://arxiv.org/pdf/2603.13880",
+      "abstract": "Deploying trustworthy artificial intelligence on edge robotics imposes a difficult trade-off between high-assurance robustness and energy sustainability. Traditional defense mechanisms against adversarial attacks typically incur significant computational overhead, threatening the viability of power-constrained platforms in environments such as cislunar space. This paper quantifies the energy cost of assurance in event-driven neuromorphic systems. We benchmark the Hierarchical Temporal Defense (HTD) framework on the BrainChip Akida AKD1000 processor against a suite of adversarial temporal attacks. We demonstrate that unlike traditional deep learning defenses which often degrade efficiency significantly with increased robustness, the event-driven nature of the proposed architecture achieves a superior trade-off. The system reduces gradient-based adversarial success rates from 82.1% to 18.7% and temporal jitter success rates from 75.8% to 25.1%, while maintaining an energy consumption of approximately 45 microjoules per inference. We report a counter-intuitive reduction in dynamic power consumption in the fully defended configuration, attributed to volatility-gated plasticity mechanisms that induce higher network sparsity. These results provide empirical evidence that neuromorphic sparsity enables sustainable and high-assurance edge autonomy.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 18,
+      "concepts": [
+        "Neuromorphic engineering",
+        "Benchmarking",
+        "Computer science",
+        "Artificial intelligence",
+        "Robustness (evolution)",
+        "Energy consumption",
+        "Robotics",
+        "Benchmark (surveying)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7138061442",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7138061442"
+      }
+    },
+    {
+      "uid": "arxiv:2603.13880",
+      "title": "Benchmarking the Energy Cost of Assurance in Neuromorphic Edge Robotics",
+      "authors": [
+        "Sylvester Kaczmarek"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2603.13880v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2603.13880v1",
+      "pdf_url": "https://arxiv.org/pdf/2603.13880v1.pdf",
+      "abstract": "Deploying trustworthy artificial intelligence on edge robotics imposes a difficult trade-off between high-assurance robustness and energy sustainability. Traditional defense mechanisms against adversarial attacks typically incur significant computational overhead, threatening the viability of power-constrained platforms in environments such as cislunar space. This paper quantifies the energy cost of assurance in event-driven neuromorphic systems. We benchmark the Hierarchical Temporal Defense (HTD) framework on the BrainChip Akida AKD1000 processor against a suite of adversarial temporal attacks. We demonstrate that unlike traditional deep learning defenses which often degrade efficiency significantly with increased robustness, the event-driven nature of the proposed architecture achieves a superior trade-off. The system reduces gradient-based adversarial success rates from 82.1% to 18.7% and temporal jitter success rates from 75.8% to 25.1%, while maintaining an energy consumption of approximately 45 microjoules per inference. We report a counter-intuitive reduction in dynamic power consumption in the fully defended configuration, attributed to volatility-gated plasticity mechanisms that induce higher network sparsity. These results provide empirical evidence that neuromorphic sparsity enables sustainable and high-assurance edge autonomy.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.NE",
+        "cs.AR",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2603.13880v1"
+      }
+    },
+    {
+      "uid": "oa:W4404649934",
+      "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+      "authors": [
+        "Taowen Wang",
+        "Cheng Han",
+        "James Liang",
+        "Wenhao Yang",
+        "Dongfang Liu",
+        "Luna Xinyu Zhang",
+        "Qifan Wang",
+        "Jiebo Luo",
+        "Ruixiang Tang"
+      ],
+      "year": 2025,
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "source": "openalex",
+      "doi": "10.1109/iccv51701.2025.00653",
+      "arxiv_id": "2411.13587",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/iccv51701.2025.00653",
+      "pdf_url": "https://arxiv.org/pdf/2411.13587",
+      "abstract": "Recently in robotics, Vision-Language-Action (VLA) models have emerged as a transformative approach, enabling robots to execute complex tasks by integrating visual and linguistic inputs within an end-to-end learning framework. Despite their significant capabilities, VLA models introduce new attack surfaces. This paper systematically evaluates their robustness. Recognizing the unique demands of robotic execution, our attack objectives target the inherent spatial and functional characteristics of robotic systems. In particular, we introduce two untargeted attack objectives that leverage spatial foundations to destabilize robotic actions, and a targeted attack objective that manipulates the robotic trajectory. Additionally, we design an adversarial patch generation approach that places a small, colorful patch within the camera's view, effectively executing the attack in both digital and physical environments. Our evaluation reveals a marked degradation in task success rates, with up to a 100 % reduction across a suite of simulated robotic tasks, highlighting critical security gaps in current VLA architectures. By unveiling these vulnerabilities and proposing actionable evaluation metrics, we advance both the understanding and enhancement of safety for VLA-based robotic systems, underscoring the necessity for continuously developing robust defense strategies prior to physical-world deployments11Project homepage..",
+      "tldr": "",
+      "citation_count": 140,
+      "influential_citation_count": 0,
+      "reference_count": 80,
+      "concepts": [
+        "Adversarial system",
+        "Artificial intelligence",
+        "Action (physics)",
+        "Robotics",
+        "Computer science",
+        "Cognitive science",
+        "Natural language processing",
+        "Robot"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4404649934",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4404649934"
+      }
+    },
+    {
+      "uid": "cr:10.1016/j.neucom.2022.10.059",
+      "title": "Edge enhancement improves adversarial robustness in image classification",
+      "authors": [
+        "Lirong He",
+        "Qingzhong Ai",
+        "Yuqing Lei",
+        "Lili Pan",
+        "Yazhou Ren",
+        "Zenglin Xu"
+      ],
+      "year": 2023,
+      "venue": "Neurocomputing",
+      "source": "crossref",
+      "doi": "10.1016/j.neucom.2022.10.059",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.neucom.2022.10.059",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 9,
+      "influential_citation_count": 0,
+      "reference_count": 67,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "518",
+        "issue": "",
+        "pages": "122-132",
+        "publisher": "Elsevier BV",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.2139/ssrn.7346520",
+      "title": "Using Adversarial Self-Play to Generate Challenging, Realistic Edge Cases for Stress-Testing Agent Robustness",
+      "authors": [
+        "Vikash Kumar"
+      ],
+      "year": 2026,
+      "venue": "Elsevier BV",
+      "source": "crossref",
+      "doi": "10.2139/ssrn.7346520",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.2139/ssrn.7346520",
+      "pdf_url": "",
+      "abstract": "The deployment of autonomous agents in safety-critical environments demands robust performance not only under expected conditions but also when confronted with rare, worstcase scenarios. Traditional evaluation pipelines, which rely on fixed test suites or stochastic environment sampling, often fail to expose latent vulnerabilities because they lack the capacity to systematically generate both realistic and challenging edge cases. In this work, we introduce a novel stress-testing framework based on adversarial self-play, wherein two competing agents-a protagonist and an adversary-are co-evolved in a shared environment. The adversary is trained to induce failures in the protagonist by discovering and exploiting its policy weaknesses, while the protagonist simultaneously adapts to improve its resilience. Crucially, we incorporate a realism constraint into the adversary's objective, regularizing its generated scenarios to remain within the bounds of physically plausible and semantically meaningful world dynamics. Through extensive experiments in continuous control and multi-agent navigation domains, we demonstrate that our approach produces a significantly higher density of failure-inducing states than random sampling or prior adversarial methods, while preserving scenario plausibility. Moreover, we show that agents trained against our adversarial self-play regime exhibit markedly improved robustness when deployed on unseen test distributions, without sacrificing nominal performance. Our framework offers a principled path toward automated, adaptive, and realistic stress-testing, bridging the gap between laboratory evaluation and real-world deployment demands.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [
+        "multi-agent"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "Traditional evaluation pipelines, which rely on fixed test suites or stochastic environment sampling, often fail to expose latent vulnerabilities because they lack the capacity to systematically generate both realistic and challenging edge cases."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Elsevier BV",
+        "type": "posted-content"
+      }
+    },
+    {
+      "uid": "oa:W7133239785",
+      "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+      "authors": [
+        "Yunqing Zhao",
+        "Tianyu Pang",
+        "Chao Du",
+        "Xiao Yang",
+        "Chongxuan Li",
+        "Ngai Man Cheung",
+        "Min Lin"
+      ],
+      "year": 2023,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.52202/075280-2355",
+      "arxiv_id": "2305.16934",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.52202/075280-2355",
+      "pdf_url": "https://doi.org/10.52202/075280-2355",
+      "abstract": "Large vision-language models (VLMs) such as GPT-4 have achieved unprecedented performance in response generation, especially with visual inputs, enabling more creative and adaptable interaction than large language models such as ChatGPT. Nonetheless, multimodal generation exacerbates safety concerns, since adversaries may successfully evade the entire system by subtly manipulating the most vulnerable modality (e.g., vision). To this end, we propose evaluating the robustness of open-source large VLMs in the most realistic and high-risk setting, where adversaries have only black-box system access and seek to deceive the model into returning the targeted responses. In particular, we first craft targeted adversarial examples against pretrained models such as CLIP and BLIP, and then transfer these adversarial examples to other VLMs such as MiniGPT-4, LLaVA, UniDiffuser, BLIP-2, and Img2Prompt. In addition, we observe that black-box queries on these VLMs can further improve the effectiveness of targeted evasion, resulting in a surprisingly high success rate for generating targeted responses. Our findings provide a quantitative understanding regarding the adversarial vulnerability of large VLMs and call for a more thorough examination of their potential security flaws before deployment in practice. Code is at https://github.com/yunqing-me/AttackVLM.",
+      "tldr": "",
+      "citation_count": 614,
+      "influential_citation_count": 0,
+      "reference_count": 98,
+      "concepts": [
+        "Adversarial system",
+        "Robustness (evolution)",
+        "Computer science",
+        "Artificial intelligence",
+        "Algorithm",
+        "Identification (biology)",
+        "Key (lock)",
+        "Mathematics"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7133239785",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7133239785"
+      }
+    },
+    {
+      "uid": "oa:W4221156702",
+      "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+      "authors": [
+        "Qingzhao Zhang",
+        "Shengtuo Hu",
+        "Jiachen Sun",
+        "Qi Alfred Chen",
+        "Z. Morley Mao"
+      ],
+      "year": 2022,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "source": "openalex",
+      "doi": "10.1109/cvpr52688.2022.01473",
+      "arxiv_id": "2201.05057",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+      "pdf_url": "https://arxiv.org/pdf/2201.05057",
+      "abstract": "Trajectory prediction is a critical component for autonomous vehicles (AVs) to perform safe planning and navigation. However, few studies have analyzed the adversarial robustness of trajectory prediction or investigated whether the worst-case prediction can still lead to safe planning. To bridge this gap, we study the adversarial robustness of trajectory prediction models by proposing a new adversarial attack that perturbs normal vehicle trajectories to maximize the prediction error. Our experiments on three models and three datasets show that the adversarial prediction increases the prediction error by more than 150%. Our case studies show that if an adversary drives a vehicle close to the target AV following the adversarial trajectory, the AV may make an inaccurate prediction and even make unsafe driving decisions. We also explore possible mitigation techniques via data augmentation and trajectory smoothing.",
+      "tldr": "",
+      "citation_count": 253,
+      "influential_citation_count": 0,
+      "reference_count": 40,
+      "concepts": [
+        "Adversarial system",
+        "Robustness (evolution)",
+        "Computer science",
+        "Trajectory",
+        "Adversary",
+        "Mean squared prediction error",
+        "Smoothing",
+        "Artificial intelligence"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4221156702",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4221156702"
+      }
+    },
+    {
+      "uid": "oa:W4399838044",
+      "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+      "authors": [
+        "Chen Henry Wu",
+        "Shah, Rishi",
+        "Jing Yu Koh",
+        "Ruslan Salakhutdinov",
+        "Daniel Fried",
+        "Aditi Raghunathan"
+      ],
+      "year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2406.12814",
+      "arxiv_id": "2406.12814",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/460a1d8eac34125dad453b28d6d64446-Paper-Conference.pdf",
+      "abstract": "As language models (LMs) are used to build autonomous agents in real environments, ensuring their adversarial robustness becomes a critical challenge. Unlike chatbots, agents are compound systems with multiple components taking actions, which existing LMs safety evaluations do not adequately address. To bridge this gap, we manually create 200 targeted adversarial tasks and evaluation scripts in a realistic threat model on top of VisualWebArena, a real environment for web agents. To systematically examine the robustness of agents, we propose the Agent Robustness Evaluation (ARE) framework. ARE views the agent as a graph showing the flow of intermediate outputs between components and decomposes robustness as the flow of adversarial information on the graph. We find that we can successfully break latest agents that use black-box frontier LMs, including those that perform reflection and tree search. With imperceptible perturbations to a single image (less than 5% of total web page pixels), an attacker can hijack these agents to execute targeted adversarial goals with success rates up to 67%. We also use ARE to rigorously evaluate how the robustness changes as new components are added. We find that inference-time compute that typically improves benign performance can open up new vulnerabilities and harm robustness. An attacker can compromise the evaluator used by the reflexion agent and the value function of the tree search agent, which increases the attack success relatively by 15% and 20%. Our data and code for attacks, defenses, and evaluation are at https://github.com/ChenWu98/agent-attack",
+      "tldr": "",
+      "citation_count": 195,
+      "influential_citation_count": 0,
+      "reference_count": 64,
+      "concepts": [
+        "Adversarial system",
+        "Computer science",
+        "Computer security",
+        "Artificial intelligence"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4399838044",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4399838044"
+      }
+    },
+    {
+      "uid": "oa:W3130354627",
+      "title": "RobOT: Robustness-Oriented Testing for Deep Learning Systems",
+      "authors": [
+        "Jingyi Wang",
+        "Jialuo Chen",
+        "Youcheng Sun",
+        "Xingjun Ma",
+        "Dongxia Wang",
+        "Jun Sun",
+        "Peng Cheng"
+      ],
+      "year": 2021,
+      "venue": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+      "source": "openalex",
+      "doi": "10.1109/icse43902.2021.00038",
+      "arxiv_id": "2102.05913",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/icse43902.2021.00038",
+      "pdf_url": "https://arxiv.org/pdf/2102.05913",
+      "abstract": "Recently, there has been a significant growth of interest in applying software engineering techniques for the quality assurance of deep learning (DL) systems. One popular direction is deep learning testing, where adversarial examples (a.k.a.~bugs) of DL systems are found either by fuzzing or guided search with the help of certain testing metrics. However, recent studies have revealed that the commonly used neuron coverage metrics by existing DL testing approaches are not correlated to model robustness. It is also not an effective measurement on the confidence of the model robustness after testing. In this work, we address this gap by proposing a novel testing framework called Robustness-Oriented Testing (RobOT). A key part of RobOT is a quantitative measurement on 1) the value of each test case in improving model robustness (often via retraining), and 2) the convergence quality of the model robustness improvement. RobOT utilizes the proposed metric to automatically generate test cases valuable for improving model robustness. The proposed metric is also a strong indicator on how well robustness improvement has converged through testing. Experiments on multiple benchmark datasets confirm the effectiveness and efficiency of RobOT in improving DL model robustness, with 67.02% increase on the adversarial robustness that is 50.65% higher than the state-of-the-art work DeepGini.",
+      "tldr": "",
+      "citation_count": 106,
+      "influential_citation_count": 0,
+      "reference_count": 54,
+      "concepts": [
+        "Robustness (evolution)",
+        "Computer science",
+        "Robot",
+        "Artificial intelligence",
+        "Robustness testing",
+        "Biochemistry",
+        "Chemistry",
+        "Fuzzy logic"
+      ],
+      "methods_detected": [
+        "fuzzing"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3130354627",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3130354627"
+      }
+    },
+    {
+      "uid": "cr:10.15607/rss.2024.xx.057",
+      "title": "Rethinking Robustness Assessment: Adversarial Attacks on Learning-based Quadrupedal Locomotion Controllers",
+      "authors": [
+        "Fan Shi",
+        "Chong Zhang",
+        "Takahiro Miki",
+        "Joonho Lee",
+        "Marco Hutter",
+        "Stelian Coros"
+      ],
+      "year": 2024,
+      "venue": "Robotics: Science and Systems XX",
+      "source": "crossref",
+      "doi": "10.15607/rss.2024.xx.057",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.15607/rss.2024.xx.057",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 23,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Robotics: Science and Systems Foundation",
+        "type": "proceedings-article"
+      }
+    },
+    {
+      "uid": "cr:10.1016/b978-0-12-824020-5.00027-2",
+      "title": "Adversarial robustness of beyond neural network models",
+      "authors": [
+        "Pin-Yu Chen",
+        "Cho-Jui Hsieh"
+      ],
+      "year": 2023,
+      "venue": "Adversarial Robustness for Machine Learning",
+      "source": "crossref",
+      "doi": "10.1016/b978-0-12-824020-5.00027-2",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/b978-0-12-824020-5.00027-2",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 2,
+      "influential_citation_count": 0,
+      "reference_count": 19,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "157-181",
+        "publisher": "Elsevier",
+        "type": "book-chapter"
+      }
+    },
+    {
+      "uid": "cr:10.1016/b978-0-12-824020-5.00028-4",
+      "title": "Adversarial robustness in meta-learning and contrastive learning",
+      "authors": [
+        "Pin-Yu Chen",
+        "Cho-Jui Hsieh"
+      ],
+      "year": 2023,
+      "venue": "Adversarial Robustness for Machine Learning",
+      "source": "crossref",
+      "doi": "10.1016/b978-0-12-824020-5.00028-4",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/b978-0-12-824020-5.00028-4",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 1,
+      "influential_citation_count": 0,
+      "reference_count": 45,
+      "concepts": [],
+      "methods_detected": [
+        "contrastive learning"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "183-198",
+        "publisher": "Elsevier",
+        "type": "book-chapter"
+      }
+    },
+    {
+      "uid": "cr:10.83842/adversarial_robustness",
+      "title": "African Journal of Adversarial Robustness",
+      "authors": [],
+      "year": 2026,
+      "venue": "Peer Reviewed Academic Research Journals Iinternational - SMC LIMITED",
+      "source": "crossref",
+      "doi": "10.83842/adversarial_robustness",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.83842/adversarial_robustness",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Peer Reviewed Academic Research Journals Iinternational - SMC LIMITED",
+        "type": "journal"
+      }
+    },
+    {
+      "uid": "cr:10.1145/3831600.3831620",
+      "title": "Benchmarking Adversarial Robustness of Graph Neural Networks Under Structural Poisoning Attacks",
+      "authors": [
+        "Nijat Mammadov",
+        "László Gulyás"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the Intelligent Robotics FAIR 2026",
+      "source": "crossref",
+      "doi": "10.1145/3831600.3831620",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1145/3831600.3831620",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 34,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "158-168",
+        "publisher": "ACM",
+        "type": "proceedings-article"
+      }
+    },
+    {
+      "uid": "arxiv:2606.14270",
+      "title": "Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning",
+      "authors": [
+        "Haidong Hou",
+        "Zhangguo Yu",
+        "Tao Han",
+        "Hengbo Qi",
+        "Khaleel Ghazal",
+        "Yu Zhang",
+        "Yidong Du",
+        "Xuechao Chen",
+        "Fei Meng"
+      ],
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters, 2026",
+      "source": "arxiv",
+      "doi": "10.1109/LRA.2026.3701481",
+      "arxiv_id": "2606.14270v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2606.14270v1",
+      "pdf_url": "https://arxiv.org/pdf/2606.14270v1.pdf",
+      "abstract": "Fall recovery is critical for autonomous legged locomotion. Existing methods have demonstrated that some legged robots, such as humanoids and quadrupeds, are capable of fall recovery from diverse postures by utilizing arms or coordinating multi-legs to generate support forces. Without arms or other legs to provide supportive assistance, a bipedal-wheeled robot must rely solely on the actuation of its legs, making recovery particularly difficult. To address this, we introduce FTSR (Force-guided Teacher-student framework with Stage-wise Rewards). The force-guided method constructs an external auxiliary force during simulation training that correlates directly with the robot's real-time height, explicitly formulating this force as an optimizable constraint. Through constrained reinforcement learning, the policy is guided toward reducing force dependency gradually and increasing the body height, developing internal recovery strategies despite having no arms for support. Height-progressive stage-Wise rewards progressively structure posture stabilization during recovery and transition to sustained locomotion, integrated with teacher-student architecture distilling privileged knowledge of force effects and recovery dynamics. After simulation training, the policy is deployed on a physical armless bipedal-wheeled robot and extensively evaluated. Experiments confirm robust and reliable fall recovery under diverse challenging conditions, demonstrating strong environmental adaptability and motion robustness, while maintaining full post-recovery motion capability. The framework also generalizes effectively to a high-DOF humanoid, confirming its practical generalizability. The project page is available at https://2350575870.github.io/force-guided.github.io/",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "methods_detected": [
+        "reinforcement learning"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2606.14270v1"
+      }
+    },
+    {
+      "uid": "cr:10.1109/ricai64321.2024.10911655",
+      "title": "Boosting Adversarial Robustness through Channel Adversarial Distillation",
+      "authors": [
+        "Xiaolong Li",
+        "Yanming Guo",
+        "Chengsi Du",
+        "Dengjin Li",
+        "Jie Jiang",
+        "Mingrui Lao"
+      ],
+      "year": 2024,
+      "venue": "2024 6th International Conference on Robotics, Intelligent Control and Artificial Intelligence (RICAI)",
+      "source": "crossref",
+      "doi": "10.1109/ricai64321.2024.10911655",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/ricai64321.2024.10911655",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 23,
+      "concepts": [],
+      "methods_detected": [
+        "distillation"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "255-259",
+        "publisher": "IEEE",
+        "type": "proceedings-article"
+      }
+    },
+    {
+      "uid": "arxiv:2409.19617",
+      "title": "LiRA: Light-Robust Adversary for Model-based Reinforcement Learning in Real World",
+      "authors": [
+        "Taisuke Kobayashi"
+      ],
+      "year": 2024,
+      "venue": "Robotics and Autonomous Systems, 2025",
+      "source": "arxiv",
+      "doi": "10.1016/j.robot.2025.105057",
+      "arxiv_id": "2409.19617v2",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2409.19617v2",
+      "pdf_url": "https://arxiv.org/pdf/2409.19617v2.pdf",
+      "abstract": "Model-based reinforcement learning has attracted much attention due to its high sample efficiency and is expected to be applied to real-world robotic applications. In the real world, as unobservable disturbances can lead to unexpected situations, robot policies should be taken to improve not only control performance but also robustness. Adversarial learning is an effective way to improve robustness, but excessive adversary would increase the risk of malfunction, and make the control performance too conservative. Therefore, this study addresses a new adversarial learning framework to make reinforcement learning robust moderately and not conservative too much. To this end, the adversarial learning is first rederived with variational inference. In addition, \\textit{light robustness}, which allows for maximizing robustness within an acceptable performance degradation, is utilized as a constraint. As a result, the proposed framework, so-called LiRA, can automatically adjust adversary level, balancing robustness and conservativeness. The expected behaviors of LiRA are confirmed in numerical simulations. In addition, LiRA succeeds in learning a force-reactive gait control of a quadrupedal robot only with real-world data collected less than two hours.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.RO"
+      ],
+      "methods_detected": [
+        "reinforcement learning"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2409.19617v2"
+      }
+    },
+    {
+      "uid": "oa:W7240444042",
+      "title": "Adversarial robustness and generalization",
+      "authors": [
+        "Duygu Serbes"
+      ],
+      "year": 2023,
+      "venue": "Boğaziçi University - AVESIS",
+      "source": "openalex",
+      "doi": "",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://avesis.bogazici.edu.tr/advisingTheses/details/40e5b31f-3cf2-4cfd-bb8c-accea5718e58/oai",
+      "pdf_url": "https://avesis.bogazici.edu.tr/file?id=2d1d4ddb-0fcd-4abe-ae3a-4314c4612a32",
+      "abstract": "Derin öğrenme ağlarının hasmane ataklara karşı hassas ve kırılgan olduğuna dair bulgular derin öğrenmede bu ataklara karşı güçlü modellere ihtiyacı ortaya koymuştur. Hasmane eğitim, bu tür saldırılara karşı savunmada en etkili yaklaşımlardan biri olarak kabul edilir. Ancak, dayanıklılık ve genelleme arasında bir denge sağlamak, hasmane eğitimin temel bir zorluğudur. Ayrıca hasmane eğitiminde genelleme yeteneği, atakların belirli örüntülere ezberlemesine sebep olabileceğinden kullanılan atakların çeşitliliğinden etkilenir. Öte yandan daha güçlü saldırılar sağlamlığı arttırsa da, temiz görüntülerin sınıflandırılmasında performans düşüşüne neden olabilir. Bu tezde hasmane eğitiminin başarısını etkileyen faktörler incelenerek bu faktörleri destekleyecek çözümler önerilir. Bu bağlamda atak yönünü birden fazla yönde çoğaltan ve fazladan geri yayılım operasyonu gerektirmeyen bir hasmane eğitim yöntemi önermekteyiz. Bu hasmane eğitim yaklaşımı, öz nitelik saçılma olarak bilinen hasmane eğitimden esinlenilerek, atak yönü eğitim kümesindeki atağa uğramış örnekler arasındaki mesafeye dayanarak belirlenir. Ana hasmane yönden maksimum 45 derece olacak şekilde yeni hasmane yönleri elde edilir. Çeşitli popüler veri kümelerinde yapılan deneysel sonuçlar, bu yöntemin doğal doğruluğu kaybetmeden hasmane dayanıklılık doğruluğunu tutarlı bir şekilde artırdığını göstermektedir. Ayrıca, bu tezde litarütürde genelleşme konusunda başarı sağlamış yöntemler hasmane eğitim yönteminin geliştirilmesi amacıyla incelenmiştir. Bu bağlamda, mixup ve kaydırmaya dayanıklılık yaklaşımlarının önerilen hasmane eğitim yöntemi ile birleştirilmesi önerilmektedir. Önerilerimiz, hasmane eğitimde veri temsilinin kalitesini arttırmayı ve modelleri küçük kaydırmalara karşı duyarsız hale getirerek genelleme performansının yanı sıra hasmane dayanıklılığını da art- trmayı amaçlamaktadır. Önerilerimizin etkinliği beyaz kutu saldırılarına karşı değerlendirilmiştir.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 54,
+      "concepts": [
+        "Robustness (evolution)",
+        "Adversarial system",
+        "Humanities",
+        "Computer science",
+        "Artificial intelligence",
+        "Generalization",
+        "Art",
+        "Philosophy"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7240444042",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7240444042"
+      }
+    },
+    {
+      "uid": "arxiv:2007.08428",
+      "title": "On Adversarial Robustness: A Neural Architecture Search perspective",
+      "authors": [
+        "Chaitanya Devaguptapu",
+        "Devansh Agarwal",
+        "Gaurav Mittal",
+        "Pulkit Gopalani",
+        "Vineeth N Balasubramanian"
+      ],
+      "year": 2020,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2007.08428v4",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2007.08428v4",
+      "pdf_url": "https://arxiv.org/pdf/2007.08428v4.pdf",
+      "abstract": "Adversarial robustness of deep learning models has gained much traction in the last few years. Various attacks and defenses are proposed to improve the adversarial robustness of modern-day deep learning architectures. While all these approaches help improve the robustness, one promising direction for improving adversarial robustness is unexplored, i.e., the complex topology of the neural network architecture. In this work, we address the following question: Can the complex topology of a neural network give adversarial robustness without any form of adversarial training?. We answer this empirically by experimenting with different hand-crafted and NAS-based architectures. Our findings show that, for small-scale attacks, NAS-based architectures are more robust for small-scale datasets and simple tasks than hand-crafted architectures. However, as the size of the dataset or the complexity of task increases, hand-crafted architectures are more robust than NAS-based architectures. Our work is the first large-scale study to understand adversarial robustness purely from an architectural perspective. Our study shows that random sampling in the search space of DARTS (a popular NAS method) with simple ensembling can improve the robustness to PGD attack by nearly~12\\%. We show that NAS, which is popular for achieving SoTA accuracy, can provide adversarial accuracy as a free add-on without any form of adversarial training. Our results show that leveraging the search space of NAS methods with methods like ensembles can be an excellent way to achieve adversarial robustness without any form of adversarial training. We also introduce a metric that can be used to calculate the trade-off between clean accuracy and adversarial robustness. Code and pre-trained models will be made available at \\url{https://github.com/tdchaitanya/nas-robustness}",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.LG",
+        "cs.CR",
+        "cs.CV",
+        "stat.ML"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2007.08428v4"
+      }
+    },
+    {
+      "uid": "oa:W3156846220",
+      "title": "Multi-robot Coordination and Planning in Uncertain and Adversarial Environments",
+      "authors": [
+        "Lifeng Zhou",
+        "Pratap Tokekar"
+      ],
+      "year": 2021,
+      "venue": "Current Robotics Reports",
+      "source": "openalex",
+      "doi": "10.1007/s43154-021-00046-5",
+      "arxiv_id": "2105.00389",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1007/s43154-021-00046-5",
+      "pdf_url": "https://arxiv.org/pdf/2105.00389",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 81,
+      "influential_citation_count": 0,
+      "reference_count": 116,
+      "concepts": [
+        "Adversarial system",
+        "Computer science",
+        "Robot",
+        "Task (project management)",
+        "Coordination game",
+        "Artificial intelligence",
+        "Scale (ratio)",
+        "Risk analysis (engineering)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3156846220",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3156846220"
+      }
+    },
+    {
+      "uid": "arxiv:2611.18359",
+      "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+      "authors": [
+        "Grid Robotics",
+        ":",
+        "Qingfeng Lan",
+        "Duo Li",
+        "Siyao Li",
+        "Yiheng Lyu",
+        "Shijian Lu",
+        "Zhenghao Qi",
+        "Shizun Wang",
+        "Xinchao Wang",
+        "Ming Yang",
+        "Zhiqin Yang",
+        "Zuhao Yang",
+        "Tao Yu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2611.18359v2",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2611.18359v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.18359v2.pdf",
+      "abstract": "The release of GPT-6 Astra marks the emergence of a new paradigm in robotics: agentic robotics. Within weeks, frontier models with agentic harnesses matched or exceeded task-specific policies on many embodied benchmarks. Instead of training a dedicated policy for each family of tasks, an agentic robotic system applies a foundation model to open-world embodied tasks. It operates in a closed loop: observing the environment, interpreting user intent, reasoning about the task, invoking skills and tools, verifying outcomes, and adapting its strategy. Despite these advances, the community has yet to converge on a shared definition, a reliable evaluation framework, or a research roadmap. We argue that Embodied System 2, realized by a foundation model together with an embodied harness, forms the decision-making core of agentic robotics. Its central challenge is to translate general-purpose reasoning into effective and verifiable actions under physical constraints such as limited reaction time, mechanical limits, unpredictable environment changes, and irreversible consequences. Motivated by this perspective, we propose an evaluation framework that measures both model capabilities and closed-loop system performance. Furthermore, we identify the principles that carry over from digital to physical agents and the challenges that must be addressed to achieve reliable physical autonomy. On top of the Embodied System 2 and the evaluation framework, we envision a research roadmap toward sustained autonomy: the ability to perform work safely and reliably with progressively broader responsibility, from executing individual primitives to fulfilling standing roles.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "methods_detected": [
+        "foundation model"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2611.18359v2"
+      }
+    },
+    {
+      "uid": "arxiv:2607.15330",
+      "title": "Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories",
+      "authors": [
+        "Xiaomi Robotics Team",
+        "Jun Guo",
+        "Piaopiao Jin",
+        "Jason Li",
+        "Peiyan Li",
+        "Yingyan Li",
+        "Futeng Liu",
+        "Wanli Peng",
+        "Optimus Qin",
+        "Yifei Su",
+        "Nan Sun",
+        "Qiao Sun",
+        "Runze Suo",
+        "Heyun Wang",
+        "Yunhong Wang",
+        "Rujie Wu",
+        "Caoyu Xia",
+        "Lina Zhang",
+        "Jack Zhao",
+        "Guoliang Chen",
+        "Wenlong Chen",
+        "Xinze He",
+        "Bin Li",
+        "Qing Li",
+        "Zhuorong Li",
+        "Heng Qu",
+        "Wenxuan Song",
+        "Diyun Xiang",
+        "Yifan Xie",
+        "Peiran Xu",
+        "Hangjun Ye",
+        "Wen Ye",
+        "Han Zhao",
+        "Quanyun Zhou"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2607.15330v2",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2607.15330v2",
+      "pdf_url": "https://arxiv.org/pdf/2607.15330v2.pdf",
+      "abstract": "We present Xiaomi-Robotics-1, a foundational vision-language-action (VLA) model capable of (1) following diverse language instructions to perform a wide range of mobile manipulation tasks in unseen environments out-of-the-box, and (2) efficiently adapting to novel downstream tasks with minimal fine-tuning data. We propose a two-stage training recipe consisting of pre-training and post-training. During pre-training, we imbue the model with broad and generalizable action-generation capabilities by training on over 100k hours of real-world manipulation trajectories collected via UMI devices. Crucially, we develop a scalable auto-labeling pipeline that annotates trajectory clips with natural languages describing scene state transitions, providing rich and precise conditioning for action learning. During post-training, we aim to align these capabilities with robot embodiments and imperative instructions that humans naturally use to prompt robots. Extensive experiments demonstrate strong scaling behavior. Xiaomi-Robotics-1 consistently improves with increased data scales and model sizes during pre-training. This scaling behavior directly transfers to post-training, where a stronger pre-training model yields better out-of-the-box real-robot performance in unseen environments. Furthermore, Xiaomi-Robotics-1 serves as a strong robot foundation policy that can be efficiently fine-tuned on complex, dexterous tasks with high data efficiency. Across multiple simulation benchmarks, Xiaomi-Robotics-1 outperforms state-of-the-art methods. Notably, it establishes a new state-of-the-art with a 57.4% success rate on RoboCasa365, surpassing the previous best of 46.6%. Furthermore, it achieves an average score of 20.07 on RoboDojo, significantly outperforming the prior state-of-the-art (13.07). Code and model checkpoints will be released. Project page: https://robotics.xiaomi.com/xiaomi-robotics-1.html",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2607.15330v2"
+      }
+    },
+    {
+      "uid": "arxiv:2611.08577",
+      "title": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
+      "authors": [
+        "Meituan Robotics Team",
+        "Caicheng Wang",
+        "Chen Zhao",
+        "Chengpeng Jin",
+        "Duo Xu",
+        "Fengjiao Chen",
+        "Guanglu Wan",
+        "Heqing Yang",
+        "Jia Wang",
+        "Jiacong Zhou",
+        "Jie Hu",
+        "Jiyuan Ru",
+        "Lingfeng Zhang",
+        "Linjiang Huang",
+        "Manyuan Zhang",
+        "Ningchu Liu",
+        "Shijie Zhou",
+        "Si Liu",
+        "Shuo Li",
+        "Tianyi Zhang",
+        "Xi Zhang",
+        "Xin Chen",
+        "Xuezhi Cao",
+        "Xunliang Cai",
+        "Yanbin Zeng",
+        "Yang Yang",
+        "Yang Yi",
+        "Yanli Tan",
+        "Yifu Xu",
+        "Yimeng Jia",
+        "Yuchen Tang",
+        "Yuchen Xie",
+        "Yuxiang Zheng",
+        "Zerwei Chng",
+        "Zilong Huang",
+        "Zipeng Ye",
+        "Ziyuan Qin",
+        "Ziqin Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2611.08577v3",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2611.08577v3",
+      "pdf_url": "https://arxiv.org/pdf/2611.08577v3.pdf",
+      "abstract": "We present Meituan-Robotics-0 (MR0), a vision-language-action foundation model and embodied-agent system for stationary-base desktop manipulation. MR0 combines 147 million vision-language samples with 15,060 hours of curated robot trajectories spanning 12 embodiments. A three-stage training recipe aligns multimodal representations with robot behavior through discrete action-token pre-training, transfers these priors to continuous cross-embodiment control through flow-matching mid-training, and adapts the policy through real-world post-training. We introduce Rollback, which pairs replaced policy segments with human corrections to provide positive and negative supervision for CFG-DAgger without value learning or advantage labeling. A unified end-effector interface supports heterogeneous embodiments, while asynchronous action-chunk merging maintains smooth execution under variable inference latency. An event-driven agent maintains persistent task events and reassesses plans when progress or feasibility changes, enabling cross-task retrieval and conditional task resumption. MR0 achieves 93.6% success on RoboTwin 2.0 and ranks fifth in the RoboDojo VLA track. Under matched HG-DAgger post-training, MR0 achieves higher average success rate and progress score than $π_{0.5}$ across three real-robot tasks. On Ethernet insertion, CFG-DAgger trained with Rollback data reaches 70% success and a progress score of 0.90. Qualitative agent deployments demonstrate cross-task event retrieval and recovery from temporarily unsatisfied task conditions.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "methods_detected": [
+        "foundation model"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2611.08577v3"
+      }
+    }
+  ]
+}

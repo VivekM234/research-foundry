@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m research_foundry *)",
+      "Bash(python projects/*/experiments/*)",
+      "Bash(python -m pytest *)",
+      "Bash(tectonic *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Bash(rm -rf *)"
+    ]
+  }
+}

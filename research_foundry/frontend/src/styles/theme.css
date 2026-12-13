@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  /* Single-Hue Cool Midnight Slate-Navy System (222deg) */
+  --rf-white: #ffffff;
+  --rf-ice: hsl(222 45% 97%);
+  --rf-sky-soft: hsl(222 58% 92%);
+  --rf-sky-mid: hsl(222 46% 81%);
+  --rf-sky-top: hsl(222 42% 68%);
+  --rf-ink: hsl(222 48% 9%);
+  --rf-ink-hover: hsl(222 36% 20%);
+  --rf-ink-2: hsl(222 24% 28%);
+  --rf-muted: hsl(222 14% 46%);
+  --rf-navy: hsl(222 46% 12%);
+  --rf-navy-elevated: hsl(222 42% 17%);
+  --rf-navy-deep: hsl(222 52% 8%);
+  --rf-cobalt: hsl(222 68% 42%);
+  --rf-cobalt-bright: hsl(222 76% 52%);
+  --rf-cobalt-soft: hsl(222 85% 93%);
+  --rf-rule: hsl(222 22% 89%);
+
+  /* Hue-tinted shadows */
+  --shadow-sky: 0 20px 48px -14px hsla(222, 55%, 24%, 0.16);
+  --shadow-navy: 0 24px 56px -12px hsla(222, 70%, 5%, 0.52);
+  --shadow-cobalt: 0 18px 42px -10px hsla(222, 75%, 22%, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100svh;
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--rf-white);
+  color: var(--rf-ink);
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Never remove the focus ring */
+:focus-visible {
+  outline: 2.5px solid var(--rf-cobalt-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Reserve display font for headings; keep small text in Plus Jakarta Sans */
+.font-display {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Slash zeros in code and numeric readouts */
+.font-mono-tech,
+code,
+pre,
+.num {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1, "tnum" 1;
+}
+
+/* Never let button text wrap */
+button,
+.hyer-pill-dark,
+.hyer-pill-outline,
+.hyer-pill-white-outline {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Multi-stop cubic-eased sky gradients (no banding) */
+.hyer-hero-sky {
+  background: linear-gradient(
+    180deg,
+    hsl(222, 42%, 69%) 0%,
+    hsl(222, 44%, 74%) 14%,
+    hsl(222, 48%, 81%) 28%,
+    hsl(222, 52%, 88%) 44%,
+    hsl(222, 54%, 94%) 62%,
+    hsl(222, 50%, 97.5%) 78%,
+    hsl(222, 45%, 99%) 90%,
+    #ffffff 100%
+  );
+}
+
+.hyer-cta-sky {
+  background: linear-gradient(
+    0deg,
+    hsl(222, 58%, 90%) 0%,
+    hsl(222, 56%, 93%) 22%,
+    hsl(222, 52%, 96%) 46%,
+    hsl(222, 48%, 98.5%) 72%,
+    #ffffff 100%
+  );
+}
+
+/* Architectural Bottom-Right Corner Card (fewer alignment lines, soft surface contrast) */
+.hyer-corner-card {
+  position: relative;
+  border-radius: 16px;
+  border-bottom-right-radius: 28px;
+  background: var(--rf-ice);
+  border: 1px solid hsla(222, 30%, 86%, 0.7);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.hyer-corner-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: var(--rf-sky-top);
+  box-shadow: var(--shadow-sky);
+}
+
+.hyer-corner-card.active {
+  background: #ffffff;
+  border-color: var(--rf-cobalt);
+  box-shadow: var(--shadow-sky);
+}
+
+/* Highlights stick out past the text */
+.hyer-highlight {
+  display: inline-block;
+  margin-inline: -0.45em;
+  padding: 0.14em 0.45em;
+  border-radius: 0.45em;
+  background: var(--rf-cobalt-soft);
+  color: var(--rf-cobalt);
+}
+
+.hyer-highlight-dark {
+  display: inline-block;
+  margin-inline: -0.45em;
+  padding: 0.14em 0.45em;
+  border-radius: 0.45em;
+  background: hsla(222, 76%, 62%, 0.2);
+  color: hsl(222, 85%, 86%);
+}
+
+/* Hang quote marks outside the text */
+.hanging-quote {
+  position: relative;
+  hanging-punctuation: first last;
+}
+
+.hanging-quote::before {
+  content: "“";
+  position: absolute;
+  left: -0.62em;
+  top: -0.14em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.7em;
+  line-height: 1;
+  color: var(--rf-cobalt);
+  pointer-events: none;
+}
+
+/* Fade overlapping things as one composited group */
+.fade-group {
+  isolation: isolate;
+}
+
+/* Nav link underline (GPU transform) */
+.hyer-nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.hyer-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rf-cobalt);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hyer-nav-link:hover::after,
+.hyer-nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Full-Pill Buttons */
+.hyer-pill-dark {
+  background: var(--rf-ink);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hyer-pill-dark:hover {
+  background: var(--rf-cobalt);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sky);
+}
+
+.hyer-pill-outline {
+  background: #ffffff;
+  color: var(--rf-ink);
+  border: 1.5px solid var(--rf-rule);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.hyer-pill-outline:hover {
+  border-color: var(--rf-ink);
+  background: var(--rf-ice);
+  transform: translateY(-1px);
+}
+
+.hyer-pill-white-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid hsla(222, 60%, 88%, 0.45);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.hyer-pill-white-outline:hover {
+  background: #ffffff;
+  color: var(--rf-ink);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Native <dialog> modal rules per modern-web-guidance */
+dialog.hyer-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rf-rule);
+  border-radius: 28px;
+  background: #ffffff;
+  color: var(--rf-ink);
+  max-height: 90svh;
+  box-shadow: var(--shadow-navy);
+}
+
+dialog.hyer-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.hyer-dialog::backdrop {
+  background: hsla(222, 52%, 8%, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+body.modal-open iframe.pdf-frame {
+  visibility: hidden;
+}

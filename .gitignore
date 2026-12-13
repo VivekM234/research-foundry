@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.tmp/
+
+# Node / Frontend
+research_foundry/frontend/node_modules/
+research_foundry/web/dist/
+
+# Secrets & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db

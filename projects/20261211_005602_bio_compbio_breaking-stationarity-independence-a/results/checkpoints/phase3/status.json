@@ -1,0 +1,34 @@
+{
+  "phase_id": "PHASE-3",
+  "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+  "status": "completed",
+  "gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+  "updated_at": "2026-12-13T00:20:13Z",
+  "stress_curve": [
+    {
+      "shift_alpha": 0.0,
+      "sota_erm_mean": 0.8157,
+      "proposed_mean": 0.8464
+    },
+    {
+      "shift_alpha": 0.25,
+      "sota_erm_mean": 0.8121,
+      "proposed_mean": 0.8367
+    },
+    {
+      "shift_alpha": 0.5,
+      "sota_erm_mean": 0.7936,
+      "proposed_mean": 0.8337
+    },
+    {
+      "shift_alpha": 0.75,
+      "sota_erm_mean": 0.7685,
+      "proposed_mean": 0.8292
+    },
+    {
+      "shift_alpha": 1.0,
+      "sota_erm_mean": 0.744,
+      "proposed_mean": 0.8244
+    }
+  ]
+}

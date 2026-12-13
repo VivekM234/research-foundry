@@ -1,0 +1,681 @@
+{
+  "project_slug": "20261206_014905_ai_ml_cross-cohort-out-of-distribution-gen",
+  "title": "Cross-Cohort & Out-of-Distribution Generalization Beyond 'Adaptive Conformal Inference Under Distributio...' Using Niche & Credentialed Benchmarks",
+  "niche": "ai_ml",
+  "venue": "neurips",
+  "compute_horizon": "7-14 days",
+  "gap": {
+    "gap_id": "SEED-GAP-02",
+    "title": "Cross-Cohort & Out-of-Distribution Generalization Beyond 'Adaptive Conformal Inference Under Distributio...' Using Niche & Credentialed Benchmarks",
+    "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+    "niche": "ai_ml",
+    "problem_statement": "The seed paper relies on assumption/scope constraint: \"we assume that at each time we are given a fitted score function and corresponding quantile function .\". Neither the seed paper nor its top citing works validate calibration, subgroup fairness, or tail behavior on external niche / request-access datasets.",
+    "hypothesis": "Replacing the seed paper's rigid assumption with distributionally robust / shift-calibrated adaptation reduces external-cohort performance drop by >=30% across unseen niche datasets.",
+    "null_hypothesis": "External-cohort adaptation yields equal OOD degradation to unadapted seed weights.",
+    "why_existing_methods_fail": "Seed representations capture benchmark-specific confounders that fail to transfer across independent sites or sensors.",
+    "supporting_papers": [
+      {
+        "uid": "arxiv:2106.00170",
+        "bibtex_key": "gibbs2021adaptive",
+        "title": "Adaptive Conformal Inference Under Distribution Shift",
+        "authors": [
+          "Isaac Gibbs",
+          "Emmanuel Candès"
+        ],
+        "year": 2021,
+        "venue": "arXiv",
+        "doi": "10.48550/arxiv.2106.00170",
+        "arxiv_id": "2106.00170v3",
+        "url": "https://arxiv.org/abs/2106.00170v3",
+        "citation_count": 959
+      },
+      {
+        "uid": "oa:W4361012985",
+        "bibtex_key": "angelopoulos2023conformal",
+        "title": "Conformal Prediction: A Gentle Introduction",
+        "authors": [
+          "Anastasios N. Angelopoulos",
+          "Stephen Bates"
+        ],
+        "year": 2023,
+        "venue": "Foundations and Trends® in Machine Learning",
+        "doi": "10.1561/2200000101",
+        "arxiv_id": "2107.07511",
+        "url": "https://doi.org/10.1561/2200000101",
+        "citation_count": 3917
+      },
+      {
+        "uid": "oa:W4380490520",
+        "bibtex_key": "barber2023conformal",
+        "title": "Conformal prediction beyond exchangeability",
+        "authors": [
+          "Rina Foygel Barber",
+          "Emmanuel J. Candès",
+          "Aaditya Ramdas",
+          "Ryan J. Tibshirani"
+        ],
+        "year": 2023,
+        "venue": "The Annals of Statistics",
+        "doi": "10.1214/23-aos2276",
+        "arxiv_id": "2202.13415",
+        "url": "https://doi.org/10.1214/23-aos2276",
+        "citation_count": 1183
+      },
+      {
+        "uid": "oa:W4410803261",
+        "bibtex_key": "angelopoulos2025learn",
+        "title": "Learn then test: Calibrating predictive algorithms to achieve risk control",
+        "authors": [
+          "Anastasios N. Angelopoulos",
+          "Stephen Bates",
+          "Emmanuel J. Candès",
+          "Michael I. Jordan"
+        ],
+        "year": 2025,
+        "venue": "The Annals of Applied Statistics",
+        "doi": "10.1214/24-aoas1998",
+        "arxiv_id": "2110.01052",
+        "url": "https://doi.org/10.1214/24-aoas1998",
+        "citation_count": 560
+      },
+      {
+        "uid": "oa:W1999996900",
+        "bibtex_key": "bollerslev1986generalized",
+        "title": "Generalized autoregressive conditional heteroskedasticity",
+        "authors": [
+          "Tim Bollerslev"
+        ],
+        "year": 1986,
+        "venue": "Journal of Econometrics",
+        "doi": "10.1016/0304-4076(86)90063-1",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1016/0304-4076(86)90063-1",
+        "citation_count": 29424
+      },
+      {
+        "uid": "oa:W1553101044",
+        "bibtex_key": "vovk2005algorithmic",
+        "title": "Algorithmic Learning in a Random World",
+        "authors": [
+          "Vladimir Vovk",
+          "Alex Gammerman",
+          "Glenn Shafer"
+        ],
+        "year": 2005,
+        "venue": "Springer eBooks",
+        "doi": "10.1007/b106715",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1007/b106715",
+        "citation_count": 4254
+      }
+    ],
+    "unsolved_assumptions": [
+      "we assume that at each time we are given a fitted score function and corresponding quantile function ."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "github:imxinchengyou/CacheVerifier",
+        "name": "imxinchengyou/CacheVerifier",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/imxinchengyou/CacheVerifier",
+        "description": "Research behind CacheVerifier (cacheverifier.com): verifier gating for semantic cache hits vs. static and adaptive thresholds, on ~210k requests across three public benchmarks plus real Twitter support traffic (4 datasets). Fine-tuning vs. off-the-shelf, label noise, drift, conformal risk control under shift, online AC (stars=4)",
+        "domains": [],
+        "license_name": "Apache-2.0",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/imxinchengyou/CacheVerifier.git",
+        "relevance_score": 0.444
+      },
+      {
+        "uid": "catalog:openneuro",
+        "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://openneuro.org/",
+        "description": "Markiewicz et al., eLife (2021)",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "Self-contained open archive.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:nist_nvd_cisa_kev",
+        "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://nvd.nist.gov/developers/vulnerabilities",
+        "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+        "download_command": "",
+        "relevance_score": 0.25
+      }
+    ],
+    "proposed_method_concept": "Dual-stage transfer protocol: (1) seed representation pretraining on big-open benchmarks, (2) group-robust + conformal calibration across niche/request-access external cohorts.",
+    "baselines_to_beat": [
+      "Frozen/fine-tuned Seed Paper (gibbs2021adaptive)",
+      "GroupDRO / Domain-adversarial baseline",
+      "Post-hoc temperature scaling / Platt calibration"
+    ],
+    "novelty_score": 0.88,
+    "feasibility_score": 0.84,
+    "rigor_score": 0.89,
+    "overall_score": 0.871,
+    "cliche_flags": [
+      "Grounded in forward-citation closure audit"
+    ],
+    "anti_replication_mitigation": "Strictly enforces disjoint external validation cohorts and reports subgroup worst-case + calibration coverage.",
+    "estimated_compute_days": "6-12 days",
+    "signature": "82809f6313e79b4b"
+  },
+  "seed_paper": {
+    "uid": "arxiv:2106.00170",
+    "title": "Adaptive Conformal Inference Under Distribution Shift",
+    "authors": [
+      "Isaac Gibbs",
+      "Emmanuel Candès"
+    ],
+    "year": 2021,
+    "venue": "arXiv",
+    "source": "arxiv+openalex+semanticscholar",
+    "doi": "10.48550/arxiv.2106.00170",
+    "arxiv_id": "2106.00170v3",
+    "pmid": "",
+    "pmcid": "",
+    "url": "https://arxiv.org/abs/2106.00170v3",
+    "pdf_url": "https://arxiv.org/pdf/2106.00170v3.pdf",
+    "abstract": "We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference, on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+    "tldr": "This work develops methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion and achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process.",
+    "citation_count": 959,
+    "influential_citation_count": 151,
+    "reference_count": 34,
+    "concepts": [
+      "Algorithm",
+      "Computer Science",
+      "Computer science",
+      "Conformal map",
+      "Distribution (mathematics)",
+      "Inference",
+      "Mathematics",
+      "Point (geometry)",
+      "Quantile",
+      "cs.LG",
+      "stat.ME",
+      "stat.ML"
+    ],
+    "methods_detected": [
+      "conformal prediction",
+      "survival analysis"
+    ],
+    "datasets_detected": [],
+    "limitations_extracted": [
+      "While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process."
+    ],
+    "full_text_sections": {
+      "Adaptive Conformal Inference Under Distribution Shift": "Isaac Gibbs Affiliation: Department of Statistics Affiliation: Stanford University Email: igibbs@stanford.edu Emmanuel J. Candès Affiliation: Department of Statistics Affiliation: Department of Mathematics Affiliation: Stanford University Email: candes@stanford.edu Abstract We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference , on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+      "1 Introduction": "Machine learning algorithms are increasingly being employed in high stakes decision making processes. For instance, deep neural networks are currently being used in self-driving cars to detect nearby objects [ 2 ] and parole decisions are being made with the assistance of complex models that combine over a hundred features [ 1 ] . As the popularity of black box methods and the cost of making wrong decisions grow it is crucial that we develop tools to quantify the uncertainty of their predictions. In this paper we develop methods for constructing prediction sets that are guaranteed to contain the target label with high probability. We focus specifically on an online learning setting in which we observe covariate-response pairs in a sequential fashion. At each time step we are tasked with using the previously observed data along with the new covariates, , to form a prediction set for . Then, given a target coverage level our generic goal is to guarantee that belongs to at least % of the time. Perhaps the most powerful and flexible tools for solving this problem come from conformal inference [ 34 , 16 , 32 , 22 , 31 , 15 , 3 , see e.g.] . This framework provides a generic methodology for transforming the outputs of any black box prediction algorithm into a prediction set. The generality of this approach has facilitated the development of a large suite of conformal methods, each specialized to a specific prediction problem of interest [ 30 , 11 , 23 , 8 , 24 , 21 , e.g.] . With only minor exceptions all of these algorithms share the same common guarantee that if the training and test data are exchangeable, then the prediction set has valid marginal coverage . While exchangeability is a common assumption, there are many real-world applications in which we do not expect the marginal distribution of to be stationary. For example, in finance and economics market behaviour can shift drastically in response to new legislation or major world events. Alternatively, the distribution of may change as we deploy our prediction model in new environments. This paper develops adaptive conformal inference (ACI), a method for forming prediction sets that are robust to changes in the marginal distribution of the data. Our approach is both simple, in that it requires only the tracking of a single parameter that models the shift, and general as it can be combined with any modern machine learning algorithm that produces point predictions or estimated quantiles for the response. We show that over long time intervals ACI achieves the target coverage frequency without any assumptions on the data-generating distribution. Moreover, when the distribution shift is small and the prediction algorithm takes a certain simple form we show that ACI will additionally obtain approximate marginal coverage at most time steps.",
+      "1.1 Conformal inference": "Suppose we are given a fitted regression model for predicting the value of from . Let be a candidate value for . To determine if is a reasonable estimate of , we define a conformity score that measures how well the value conforms with the predictions of our fitted model. For example, if our regression model produces point predictions then we could use a conformity score that measures the distance between and . One such example is Alternatively, suppose our regression model outputs estimates of the th quantile of the distribution of . Then, we could use the method of conformal quantile regression (CQR) [ 28 ] , which examines the signed distance between and fitted upper and lower quantiles through the score Regardless of what conformity score is chosen the key issue is to determine how small should be in order to accept as a reasonable prediction for . Assume we have a calibration set that is different from the data that was used to fit the regression model. Using this calibration set we define the fitted quantiles of the conformity scores to be (1) and say that is a reasonable prediction for if . The crucial observation is that if the data are exchangeable and we break ties uniformly at random then the rank of amongst the points will be uniform. Therefore, Thus, defining our prediction set to be gives the marginal coverage guarantee By introducing additional randomization this generic procedure can be altered slightly to produce a set that satisfies the exact marginal coverage guarantee [ 34 ] . For the purposes of this paper this adjustment is not critical and so we omit the details here. Additionally, we remark that the method outlined above is often referred to as split or inductive conformal inference [ 27 , 34 , 26 ] . This refers to the fact that we have split the observed data between a training set used to fit the regression model and a withheld calibration set. The adaptive conformal inference method developed in this article can also be easily adjusted to work with full conformal inference in which data splitting is avoided at the cost of greater computational resources [ 34 ] .",
+      "2 Adapting conformal inference to distribution shifts": "Up until this point we have been working with a single score function and quantile function . In the general case where the distribution of the data is shifting over time both these functions should be regularly re-estimated to align with the most recent observations. Therefore, we assume that at each time we are given a fitted score function and corresponding quantile function . We define the realized miscoverage rate of the prediction set as where the probability is over the test point as well as the data used to fit and . Now, since the distribution generating the data is non-stationary we do not expect to be equal, or even close to, . Even so, we can still postulate that if the conformity scores used to fit cover the bulk of the distribution of then there may be an alternative value such that . More rigorously, assume that with probability one, is continuous, non-decreasing and such that and . This does not hold for the split conformal quantile functions defined in ( 1 ), but in the case where there are no ties amongst the conformity scores we can adjust our definition to guarantee this by smoothing over the jump discontinuities in . Then, will be non-decreasing on with and and so we may define Moreover, if we additionally assume that then we will have that . So, in particular we find that by correctly calibrating the argument to we can achieve either approximate or exact marginal coverage. To perform this calibration we will use a simple online update. This update proceeds by examining the empirical miscoverage frequency of the previous prediction sets and then decreasing (resp. increasing) our estimate of if the prediction sets were historically under-covering (resp. over-covering) . In particular, let denote our initial estimate (in our experiments we will choose ). Recursively define the sequence of miscoverage events Then, fixing a step size parameter we consider the simple online update (2) We refer to this algorithm as adaptive conformal inference . Here, plays the role of our estimate of the historical miscoverage frequency. A natural alternative to this is the update (3) where is a sequence of increasing weights with . This update has the appeal of more directly evaluating the recent empirical miscoverage frequency when deciding whether or not to lower or raise . In practice, we find that ( 2 ) and ( 3 ) produce almost identical results. For example, in Section A.3 in the Appendix we show some sample trajectories for obtained using the update ( 3 ) with We find that these trajectories are very similar to those produced by ( 2 ). The main difference is that the trajectories obtained with ( 3 ) are smoother with less local variation in . In the remainder of this article we will focus on ( 2 ) for simplicity.",
+      "2.1 Choosing the step size": "The choice of gives a tradeoff between adaptability and stability. While raising the value of will make the method more adaptive to observed distribution shifts, it will also induce greater volatility in the value of . In practice, large fluctuations in may be undesirable as it allows the method to oscillate between outputting small conservative and large anti-conservative prediction sets. In Theorem 4.2 we give an upper bound on that is optimized by choosing proportional to . While not directly applicable in practice, this result supports the intuition that in environments with greater distributional shift the algorithm needs to be more adapatable and thus should be chosen to be larger. In our experiments we will take . This value was chosen because it was found to give relatively stable trajectories for while still being sufficiently large as to allow to adapt to observed shifts. In agreement with the general principles outlined above we found that larger values of also successfully protect against distribution shifts, while taking to be too small causes adaptive conformal inference to perform similar to non-adaptive methods that hold constant across time.",
+      "2.2 Real data example: predicting market volatility": "We apply ACI to the prediction of market volatility. Let denote a sequence of daily open prices for a stock. For all , define the return and realized volatility . Our goal is to use the previously observed returns to form prediction sets for . More sophisticated financial models might augment with additional market covariates (available to the analyst at time ). As the primary purpose of this section is to illustrate adaptive conformal inference we work with only a simple prediction method. We start off by forming point predictions using a GARCH(1,1) model [ 4 ] . This method assumes that with taken to be i.i.d. and satisfying the recursive update This is a common approach used for forecasting volatility in economics. In practice, shifting market dynamics can cause the predictions of this model to become inaccurate over large time periods. Thus, when forming point predictions we fit the model using only the last 1250 trading days (i.e. approximately 5 years) of market data. More precisely, for all times we fit the coefficients as well as the sequence of variances using only the data . Then, our point prediction for the realized volatility at time is To form prediction intervals we define the sequence of conformity scores and the corresponding quantile function Then, our prediction set at time is where is initialized with and then updated recursively as in ( 2 ). We compare this algorithm to a non-adaptive alternative that takes fixed. To measure the performance of these methods across time we examine their local coverage frequencies defined as the average coverage rate over the most recent two years, i.e. (4) If the methods perform well then we expect the local coverage frequency to stay near the target value across all time points. Figure 1: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of stock market volatility. The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of . Daily open prices were obtained from publicly available datasets published by The Wall Street Journal . The realized local coverage frequencies for the non-adaptive and adaptive conformal methods on four different stocks are shown in Figure 1 . These stocks were selected out of a total of 12 stocks that we examined because they showed a clear failure of the non-adaptive method. Adaptive conformal inference was found to perform well in all cases (see Figure 9 in the appendix). As a visual comparator, the grey curves show the moving average for sequences that are i.i.d. Bernoulli(0.1). We see that the local coverage frequencies obtained by adaptive conformal inference (blue lines) always stay within the variation that would be expected from an i.i.d. Bernoulli sequence. On the other hand, the non-adaptive method undergoes large excursions away from the target level of (red lines). For example, in the bottom right panel we can see that the non-adaptive method fails to cover the realized volatility of Fannie Mae during the 2008 financial crisis, while the adaptive method is robust to this event (see Figure 4 in the Appendix for a plot of the price of Fannie Mae over this time period).",
+      "3 Related Work": "Prior work on conformal inference has considered two different types of distribution shift [ 33 , 10 ] . In both cases the focus was on environments in which the calibration data is drawn i.i.d. from a single distribution , while the test point comes from a second distribution . In this setting Tibshirani et al. [33] showed that valid prediction sets can be obtained by re-weighting the calibration data using the likelihood ratio between and . However, this requires the conditional distribution of to be constant between training and testing and the likelihood ratio to be either known or very accurately estimated. On the other hand, Cauchois et al. [10] develop methods for forming prediction sets that are valid whenever and are close in -divergence. Similar to our work, they show that if then there exists a conservative value such that The difference between our approach and theirs is twofold. First, while they fix a single conservative value our methods aim to estimate the optimal choice satisfying . This is not possible in the setting of [ 10 ] as they do not observe any data from which the size of the distribution shift can be estimated. Second, while they consider only one training and one testing distribution we work in a fully online setting in which the distribution is allowed to shift continuously over time.",
+      "4.1 Distribution-free results": "In this section we outline the theoretical coverage guarantees of adaptive conformal inference. We will assume throughout that with probability one and is non-decreasing with for all and for all . Our first result shows that over long time intervals adaptive conformal inference obtains the correct coverage frequency irrespective of any assumptions on the data-generating distribution. Lemma 4.1 With probability one we have that , . Proof: Assume by contradiction that with positive probability is such that (the case where is identical). Note that . Thus, with positive probability we may find such that and . However, and thus . We have reached a contradiction. Proposition 4.1 With probability one we have that for all , (5) In particular, Proof: By expanding the recursion defined in ( 2 ) and applying Lemma 4.1 we find that Rearranging this gives the result. Proposition 4.1 puts no constraints on the data generating distribution. One may immediately ask whether these results can be improved by making mild assumptions on the distribution shifts. We argue that without assumptions on the quality of the initialization the answer to this question is negative. To understand this, consider a setting in which there is a single fixed optimal target and assume that Suppose additionally that . 1 1 1 This last assumption is in general only true if and are fit independently of one another. In order to simplify the calculations consider the noiseless update . Intuitively, the noiseless update can be viewed as the average case behaviour of ( 2 ). Now, for any initialization and any there exists a constant such that for all , . So, we have that Repeating this calculation recursively gives that and thus, The comparison of this bound to ( 5 ) is self-evident. The main difference is that we have replaced with . This arises from the fact that is arbitrary and thus is the best possible upper bound on . So, we view Proposition 4.1 as both an agnostic guarantee that shows that our method gives the correct long-term empirical coverage frequency irrespective of the true data generating process, and as an approximately tight bound on the worst-case behaviour immediately after initialization.",
+      "4.2 Performance in a hidden Markov model": "Although we believe Proposition 4.1 is an approximately tight characterization of the behaviour after initialization, we can still ask whether better bounds can be obtained for large time steps. In this section we answer this question positively by showing that if is initialized appropriately and the distribution shift is small, then tighter coverage guarantees can be given. In order to obtain useful results we will make some simplifying assumptions about the data generating process. While we do not expect these assumptions to hold exactly in any real-world setting, we do consider our results to be representative of the true behaviour of adaptive conformal inference and we expect similar results to hold under alternative models. 4.2.1 Setting We model the data as coming from a hidden Markov model. In particular, we let denote the underlying Markov chain for the environment and we assume that conditional on , is an independent sequence with for some collection of distributions . In order to simplify our calculations, we assume additionally that the estimated quantile function and score function do not depend on and we denote them by and . This occurs for example in the split conformal setting with fixed training and calibration sets. In this setting, forms a Markov chain on . We assume that this chain has a unique stationary distribution and that . This implies that is a stationary process and thus will greatly simplify our characterization of the behaviour of . While there is little doubt that the theory can be extended, recall our that main goal is to get useful and simple results. That said, what we really have in mind here is that is sufficiently well-behaved to guarantee that has a limiting stationary distribution. In Section A.5 we give an example where this is indeed provably the case. Lastly, the assumption that is essentially equivalent to assuming that we have been running the algorithm for long enough to exit the initialization phase described in Section 4.1 . 4.2.2 Large deviation bound for the errors Our first observation is that has the correct average value. More precisely, by Proposition 4.1 we have that and since is stationary it follows that . Thus, to understand the deviation of from we simply need to characterize the dependence structure of . We accomplish this in Theorem 4.1 , which gives a large deviation bound on . The idea behind this result is to decompose the dependence in into two parts. First, there is dependence due to the fact that is a function of . In Section A.7 in the Appendix we argue that this dependence induces a negative correlation and thus the errors concentrate around their expectation at a rate no slower than that of an i.i.d. Bernoulli sequence. This gives rise to the first term in ( 6 ), which is what would be obtained by applying Hoeffding’s inequality to an i.i.d. sequence. Second, there is dependence due to the fact that depends on . More specifically, consider a setting in which the distribution of has more variability in some states than others. The goal of adaptive conformal inference is to adapt to the level of variability and thus return larger prediction sets in states where the distribution of is more spread. However, this algorithm is not perfect and as a result there may be some states in which is biased away from . Furthermore, if the environment tends to spend long stretches of time in more variable (or less variable) states this will induce a positive dependence in the errors and cause to deviate from . To control this dependence we use a Bernstein inequality for Markov chains to bound . This gives rise to the second term in ( 6 ). Theorem 4.1 Assume that has non-zero absolute spectral gap . Let Then, (6) A formal proof of this result can be found in Section A.7 . The quality of this concentration inequality will depend critically on the size of the bias terms and . Before proceeding, it is important that we emphasize that the definitions of and are independent of the choice of owing to the fact that is assumed stationary. Now, to understand these quantities, let denote the realized miscoverage level in state obtained by the quantile . Assume that is continuous. This will happen for example when is continuous and is continuously distributed. Then, there exists an optimal value such that . Lemma A.4 in the Appendix shows that if in addition admits a second order Taylor expansion, then Here, the constant will depend on how much differs from the ideal case in which is the true quantile function for . In this case we would have that is the linear function , and . We remark that the term can be seen as a quantitative measurement of the size of the distribution shift in terms of the change in the critical value . Thus, we interpret these results as showing that if the distribution shift is small and , gives reasonable coverage of the distribution of , then will concentrate well around . 4.2.3 Achieving approximate marginal coverage Theorem 4.1 bounds the distance between the average miscoverage rate and the target level over long stretches of time. On the other hand, it provides no information about the marginal coverage frequency at a single time step. The following result shows that if the distribution shift is small, the realized marginal coverage rate will be close to on average. Theorem 4.2 Assume that there exists a constant such that for all and all , Assume additionally that for all there exists such that . Then, (7) Once again we emphasize that ( 7 ) holds for any choice of owing to the fact that is assumed stationary and thus the quantities appearing in the bound are invariant across . Proof of this result can be found in Section A.8 of the Appendix. We remark that the right-hand side of ( 7 ) is minimized by choosing , which gives the inequality As above we have that in the ideal case is a perfect estimate of the quantiles of and thus and . Moreover, we once again have the interpretation that is a quantitative measurement of ",
+      "5 Impact of on the performance": "The performance of all conformal inference methods depends heavily on the design of the conformity score. Previous work has shown how carefully chosen scores or even explicit optimization of the interval width can be used to obtain smaller prediction sets [ 28 , 29 , 20 , 12 , e.g.] . Adaptive conformal inference can work with any conformity score and quantile function and thus can be directly combined with other improvements in conformal inference to obtain shorter intervals. One important caveat here is that the lengths of conformal prediction sets depend directly on the quality of the fitted regression model. Thus, to obtain smaller intervals one should re-fit the model at each time step using the most recent data to build the most accurate predictions. This is exactly what we have done in our experiments in Sections 2.2 and 6 . In addition to this, the choice of can also have a direct effect on the coverage properties of adaptive conformal inference. Theorems 4.1 and 4.2 show that the performance of adaptive conformal inference is controlled by the size of the shift in the optimal parameter across time. Moreover, itself is in one-to-one correspondence with the quantile of . Thus, the coverage properties of adaptive conformal inference depend on how close is to being stationary. For a simple example illustrating the impact of this dependence, note that in Section 2.2 we formed prediction sets using the conformity score An a priori reasonable alternative to this is the unnormalized score However, after a more careful examination it becomes unsurprising that normalization by is critical for obtaining an approximately stationary conformity score and thus leads to much worse coverage properties. Figure 2 shows the local coverage frequency (see ( 4 )) of adaptive conformal inference using . In comparison to Figure 1 the coverage now undergoes much wider swings away from the target level of 0.9. This issue can be partially mitigated by choosing a larger value of that gives greater adaptivity to the algorithm. Figure 2: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of stock market volatility with conformity score . The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of .",
+      "6 Real data example: election night predictions": "During the 2020 US presidential election The Washington Post used conformalized quantile regression (CQR) (see ( 1 ) and Section 1.1 ) to produce county level predictions of the vote total on election night [ 13 ] . Here we replicate the core elements of this method using both fixed and adaptive quantiles. To make the setting precise, let denote the number of votes cast for presidential candidate Joe Biden in the 2020 election in each of approximately counties in the United States. Let denote a set of demographic covariates associated to the th county. In our experiment will include information on the make-up of the county population by ethnicity, age, sex, median income and education (see Section A.6.1 for details). On election night county vote totals were observed as soon as the vote count was completed. If the order in which vote counts completed was uniformly random would be an exchangeable sequence on which we could run standard conformal inference methods. In reality, larger urban counties tend to report results later than smaller rural counties and counties on the east coast of the US report earlier than those on the west coast. Thus, the distribution of can be viewed as drifting throughout election night. Figure 3: Local coverage frequencies of adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for county-level election predictions. Coloured dotted lines show the average coverage across all time points, while the black line indicates the target coverage level of . We apply CQR to predict the county-level vote totals (see Section A.6.2 for details). To replicate the east to west coast bias observed on election night we order the counties by their time zone with eastern time counties appearing first and Hawaiian counties appearing last. Within each time zone counties are ordered uniformly at random. Figure 3 shows the realized local coverage frequency over the most recent 300 counties (see ( 4 )) for the non-adaptive and adaptive conformal methods. We find that the non-adaptive method fails to maintain the desired coverage level, incurring large troughs in its coverage frequency during time zone changes. On the other hand, the adaptive method maintains approximate coverage across all time points with deviations in its local coverage level comparable to what is observed in Bernoulli sequences.",
+      "7 Discussion": "There are still many open problems in this area. The methods we develop are specific to cases where is revealed at each time point. However, there are many settings in which we receive the response in a delayed fashion or in large batches. In addition, our theoretical results in Section 4.2 are limited to a single model for the data generating distribution and the special case where the quantile function is fixed across time. It would be interesting to determine if similar results can be obtained in settings where is fit in an online fashion on the most recent data. Another potential area for improvement is in the choice of the step size . In Section 2.1 we give some heuristic guidelines for choosing based on the size of the distribution shift in the environment. Ideally however we would like to be able to determine adaptively without prior knowledge. Finally, our experimental results are limited to just two domains. Additional work is needed to determine if our methods can successfully protect against a wider variety of real-world distribution shifts.",
+      "8 Acknowledgements": "E.C. was supported by Office of Naval Research grant N00014-20-12157, by the National Science Foundation grants OAC 1934578 and DMS 2032014, by the Army Research Office (ARO) under grant W911NF-17-1-0304, and by the Simons Foundation under award 814641. We thank John Cherian for valuable discussions related to Presidential Election Night 2020 and Lihua Lei for helpful comments on the relationship to online learning.",
+      "References": "[1] Julia Angwin, Jeff Larson, Surya Mattu, and Lauren Kirchner. Machine bias: There’s software used across the country to predict future criminals. and it’s biased against blacks, 2016. URL https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing . [2] Claudine Badue, Rânik Guidolini, Raphael Vivacqua Carneiro, Pedro Azevedo, Vinicius B. Cardoso, Avelino Forechi, Luan Jesus, Rodrigo Berriel, Thiago M. Paixão, Filipe Mutz, Lucas de Paula Veronese, Thiago Oliveira-Santos, and Alberto F. De Souza. Self-driving cars: A survey. Expert Systems with Applications , 165:113816, 2021. ISSN 0957-4174. doi: https://doi.org/10.1016/j.eswa.2020.113816 . URL https://www.sciencedirect.com/science/article/pii/S095741742030628X . [3] Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, and Ryan J. Tibshirani. Predictive inference with the jackknife+. The Annals of Statistics , 49(1):486 – 507, 2021. doi: 10.1214/20-AOS1965 . URL https://doi.org/10.1214/20-AOS1965 . [4] Tim Bollerslev. Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics , 31(3):307–327, 1986. ISSN 0304-4076. doi: https://doi.org/10.1016/0304-4076(86)90063-1 . URL https://www.sciencedirect.com/science/article/pii/0304407686900631 . [5] United States Census Bureau. County characteristics resident population estimates, 2019a. data retrieved from https://www.census.gov/data/tables/time-series/demo/popest/2010s-counties-detail.html . [6] United States Census Bureau. 2015-2019 american community survey 5-year average county-level estimates, 2019b. data retrieved from https://www.ers.usda.gov/data-products/county-level-data-sets/download-data/ . [7] United States Census Bureau. Small area income and poverty estimates: 2019, 2019c. data retrieved from https://www.ers.usda.gov/data-products/county-level-data-sets/download-data/ . [8] Emmanuel J. Candès, Lihua Lei, and Zhimei Ren. Conformalized survival analysis. arXiv preprint , 2021. arXiv:2103.09763. [9] X. Cao, J. Zhang, and H. V. Poor. On the time-varying distributions of online stochastic optimization. In 2019 American Control Conference (ACC) , pages 1494–1500, 2019. doi: 10.23919/ACC.2019.8814889 . [10] Maxime Cauchois, Suyash Gupta, Alnur Ali, and John C. Duchi. Robust validation: Confident predictions even when distributions shift. arXiv preprint , 2020. arXiv:2008.04267. [11] Maxime Cauchois, Suyash Gupta, and John C. Duchi. Knowing what you know: valid and validated confidence sets in multiclass and multilabel prediction. Journal of Machine Learning Research , 22(81):1–42, 2021. URL http://jmlr.org/papers/v22/20-753.html . [12] Haoxian Chen, Ziyi Huang, Henry Lam, Huajie Qian, and Haofeng Zhang. Learning prediction intervals for regression: Generalization and calibration. In Proceedings of The 24th International Conference on Artificial Intelligence and Statistics , volume 130 of Proceedings of Machine Learning Research , pages 820–828. PMLR, 13–15 Apr 2021. [13] John Cherian and Lenny Bronner. How the washington post estimates outstanding votes for the 2020 presidential election. https://elex-models-prod.s3.amazonaws.com/2020-general/write-up/election_model_writeup.pdf , 2020. [14] MIT Election Data and Science Lab. County Presidential Election Returns 2000-2016, 2018. URL https://doi.org/10.7910/DVN/VOQCHQ . [15] Rina Foygel Barber, Emmanuel J Candès, Aaditya Ramdas, and Ryan J Tibshirani. The limits of distribution-free conditional predictive inference. Information and Inference: A Journal of the IMA , 08 2020. ISSN 2049-8772. doi: 10.1093/imaiai/iaaa017 . URL https://doi.org/10.1093/imaiai/iaaa017 . iaaa017. [16] Alexander Gammerman and Vladimir Vovk. Hedging predictions in machine learning. The Computer Journal , 50(2):151–163, 2007. doi: 10.1093/comjnl/bxl065 . [17] Elad Hazan. Introduction to online convex optimization. arXiv preprint , 2019. arXiv:1909.05207. [18] Wassily Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association , 58(301):13–30, 1963. doi: 10.1080/01621459.1963.10500830 . [19] Bai Jiang, Qiang Sun, and Jianqing Fan. Bernstein’s inequality for general markov chains. arXiv preprint , 2020. arXiv:1805.10721. [20] Danijel Kivaranovic, Kory D. Johnson, and Hannes Leeb. Adaptive, distribution-free prediction intervals for deep networks. In Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics , volume 108 of Proceedings of Machine Learning Research , pages 4346–4356. PMLR, 26–28 Aug 2020a. [21] Danijel Kivaranovic, Robin Ristl, Martin Posch, and Hannes Leeb. Conformal prediction intervals for the individual treatment effect. arXiv preprint , 2020b. arXiv:2006.01474. [22] Jing Lei and Larry Wasserman. Distribution-free prediction bands for non-parametric regression. Journal of the Royal Statistical Society: Series B (Statistical Methodology) , 76, 01 2014. doi: 10.1111/rssb.12021 . [23] Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. Distribution-free predictive inference for regression. Journal of the American Statistical Association , 113(523):1094–1111, 2018. doi: 10.1080/01621459.2017.1307116 . URL https://doi.org/10.1080/01621459.2017.1307116 . [24] Lihua Lei and Emmanuel J. Candès. Conformal inference of counterfactuals and individual treatment effects. arXiv preprint , 2021. arXiv:2006.06138. [25] David Leip. Dave leip’s atlas of u.s. presidential elections., 2020. http://uselectionatlas.org . [26] Harris Papadopoulos. Inductive conformal prediction: Theory and application to neural networks. In Tools in Artificial Intelligence, , pages 315–330, 2008. [27] Harris Papadopoulos, Kostas Proedrou, Volodya Vovk, and Alex Gammerman. Inductive confidence machines for regression. In Tapio Elomaa, Heikki Mannila, and Hannu Toivonen, editors, Machine Learning: ECML 2002 , pages 345–356, Berlin, Heidelberg, 2002. Springer Berlin Heidelberg. ISBN 978-3-540-36755-0. [28",
+      "A.1 Connection to online learning": "In Section 2 we motivated the update ( 2 ) as a way to adjust the size of our prediction sets in response to the realized historical miscoverage frequency. Alternatively, one could also derive ( 2 ) as an online gradient descent algorithm with respect to the pinball loss. To be more precise let where we remark that can be thought of as the smallest prediction set containing . Additionally, define the pinball loss and consider the loss . Then, one directly computes that Because the pinball loss is convex, this gradient descent update falls within a well understood class of algorithms that have been extensively studied in the online learning literature (see e.g. [ 17 ] ). A standard analysis may then be to bound the regret of defined as Unfortunately, this notion of regret fails to capture our intuition that is adaptively tracking the moving target . Thus, we make the connection to online gradient descent only in passing and develop alternative theoretical tools in Section 4 .",
+      "A.2 Stock prices": "Figure 4 shows daily open prices for the four stocks considered in Section 2.2 . Figure 4: Daily open prices for the four stocks considered in Section 2.2 .",
+      "A.3 Trajectories of": "In this section we show the realized trajectories of obtained in our experiments from Sections 2.2 and 6 . Figure 5: Realized trajectories of for predicting stock market volatility as outlined in Section 2.2 using update ( 2 ). Figure 6: Realized trajectories of for predicting stock market volatility as outlined in Section 2.2 using update ( 3 ) with . Figure 7: Realized trajectory of for election night forecasting as outlined in Section 6 using update ( 2 ). Figure 8: Realized trajectory of for election night forecasting as outlined in Section 6 using update ( 3 ) with .",
+      "A.4 Coverage for additional stocks": "Figure 9 shows the local coverage level of adaptive and non-adaptive conformal inference for the prediction of market volatility (see Section 2.2 ) for 8 additional stocks/indices. Figure 9: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of market volatility. The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of .",
+      "A.5 Existence of a stationary distribution for": "In this section we give one simple example in which the Markov chain will have a unique stationary distribution. The setting considered here is the same as the one described in Section 4.2 . Let be initialized with . Assume that is finite. Let be the transition matrix of and assume that for all , . Assume that satisfies . This will hold for common choices of such as and . Finally, assume that for all and all , . This will occur for example when is supported on and is finite valued for all . We claim that in this case has a unique stationary distribution. To prove this it is sufficient to show that this chain is irreducible and has a finite state space. To check that it has a finite state space it is sufficient to show that has a finite state space. We claim that with probability one we have that for all , . To prove this we proceed by induction. The base case is given by our choice of . For the inductive step note that Since is also bounded (see Lemma 4.1 ) this implies that has a finite state space. Finally, the fact that is irreducible follows easily from our assumptions on , , and .",
+      "A.6 Additional information for Section 6": "A.6.1 Dataset description The county-level demographic characteristics used for prediction were the proportion of the total population that fell into each of the following race categories (either alone or in combination): black or African American, American Indian or Alaska Native, Asian, Native Hawaiian or other Pacific islander. In addition to this, we also used the proportion of the total population that was male, of Hispanic origin, and that fell within each of the age ranges 20-29, 30-44, 45-64, and 65+. Demographic information was obtained from 2019 estimates published by the United States Census Bureau and available at [ 5 ] . To supplement these demographic features we also used the median household income and the percentage of individuals with a bachelors degree or higher as covariates. Data on county-level median household incomes was based on 2019 estimates obtained from [ 7 ] . The percentage of individuals with a bachelors degree or higher was computed based on data collected during the years 2015-2019 and published at [ 6 ] . As an aside, we remark that we used 2019 estimates because this was the most recent year for which data was available. Vote counts for the 2016 election were obtained from [ 14 ] , while 2020 election data was taken from [ 25 ] . In total, matching covariate and election vote count data were obtained for 3111 counties. A.6.2 Detailed prediction algorithm Algorithm 1 below outlines the core conformal inference method used to predict election results. An R implementation of this algorithm as well as the core method outlined in Section 2.2 can be found at https://github.com/isgibbs/AdaptiveConformal . Algorithm 1 CQR method for election night prediction Data: Observed sequence of county-level votes counts and covariates and vote counts for the democratic candidate in the previous election . for do Compute the residual for do // We start making predictions once 500 counties have been observed. Randomly split the data into a training set and a calibration set with ; Fit a linear quantile regression model on ; for do Compute the conformity score ; Define the quantile function ; Return the prediction set ;",
+      "A.7 Large deviation bounds for the error sequence": "In this section we prove Theorem 4.1 . So, throughout we define the sequences , , and as in Section 4.2 and we assume that is a stationary Markov chain from which it follows immediately that is also stationary. Additionally, we assume that and are fixed functions such that is non-decreasing with for all and for all . The proof of Theorem 4.1 will rely on the following lemmas. Lemma A.1 Let and be bounded functions such that either 1. is non-increasing and is non-decreasing, 2. or is non-decreasing and is non-increasing. Then, for any random variable The proof of this result is straightforward and can be found in Section A.10 . Lemma A.2 For any and we have that (8) Proof: By conditioning on and on both the left and right-hand side of ( 8 ) we may view these quantities as fixed. Thus, while for readability we do not denote this conditioning explicitly, the following calculations should be read as conditional on and . Then, Recall that is a deterministic function of and . So, we may define the functions and where we emphasize that on the last line and should be viewed as fixed quantities. Now, since is monotonically decreasing in it should be clear that if then is non-increasing (resp. non-decreasing for ) and is non-decreasing (resp. non-increasing for ). So, by Lemma A.1 we have that where the last inequality follows by Hoeffding’s lemma (see Lemma A.5 ). The final result we will need in order to prove Theorem 4.1 is a large deviation bound for Markov chains. Definition A.1 Let be a Markov chain with transition kernel and stationary distribution . Define the inner product space with inner product For any , let Then, we say that has non-zero absolute spectral gap if Theorem A.1 (Theorem 1 in [ 19 ] ) Let be a stationary Markov chain with invariant distribution and non-zero absolute spectral gap . Let be a sequence of functions with and define . Then, for , Finally, we are ready to prove Theorem 4.1 . Proof: [Proof of Theorem 4.1 .] Write (9) (10) By applying lemma A.2 inductively we have that for all , with an identical bound on the left tail. Choosing gives the bound On the other hand, the second term in ( 10 ) can be bounded directly using Theorem A.1 .",
+      "A.8 Approximate marginal coverage": "In this section we prove Theorem 4.2 . Proof: [Proof of Theorem 4.2 ] Our proof follows similar steps to those presented in previous works on stochastic gradient descent under distribution shift [ 9 , 35 ] . First, note that Now recalling that , we find that Thus it follows that where the last inequality follows from Lemma 4.1 . So, re-arranging we get the inequality Finally, since is stationary we may let to get that as claimed.",
+      "A.9 Bounds on and": "In this section we bound the constants and appearing in the statement of Theorem 4.1 . Let and Then, our main result is Lemma A.4 which shows that (11) where the constant depends on how close is to the ideal linear function . Plugging ( 11 ) into Theorem 4.1 gives a concentration inequality for . In particular, suppose we use an optimal stepsize of . Then, combining ( 11 ) with Theorem 4.1 roughly tells us that (12) As a comparison it may be instructive to note that the more naive bound given in Proposition 4.1 can be written as (13) A sharp reader may notice that the naive bound given in ( 13 ) actually goes to 0 faster in than the HMM-based bound shown in ( 12 ). While this is true, the bound ( 13 ) has the highly undesirable property of increasing in , i.e. the bound increases as the size of the distribution shift decreases. On the other hand, the HMM-based bound has the more intuitive property of decreasing with the distribution shift. The only remaining issue is to determine the size of . To provide some insight into this quantity note that there are two main regimes in which we expect to be small: 1. Environments in which the state changes frequently, but is always small. In this case it is reasonable to expect to not be too small and so we anticipate that ( 12 ) will give a reasonable bound. 2. Environments in which the state changes very infrequently. In this case will mix slowly and so we expect to be quite small. Additionally, we also have that a large proportion of the time and thus will also be small. As a result, it is not immediately clear what ( 12 ) tells us about . Below we give one simple example that demonstrates that ( 12 ) can also be a reasonable bound in this instance. Example A.1 Let be the Markov chain with states and transition matrix where is taken to be very close to 1. Let . Then, we have that . Moreover, note that this chain has spectral gap . Thus, ( 12 ) simplifies to (14) In particular, for we find that the error sequence concentrates at a rate of , which is consistent with the behaviour of an i.i.d. Bernoulli sequence. Finally, to understand this restriction on note that given a starting state we expect to contract towards at a rate of and therefore to have that where here we assumed that . Thus, the second term in the maximum in ( 14 ) can be seen as accounting for the rate of covergence of to during the time that the Markov chain is in state and given that starts at some , . We now derive ( 11 ). Lemma A.3 Assume that such that for all and all , Then, for all , , and Furthermore, if we assume that and , then we find that Proof: Fix any . Since is stationary we have that Now note that where on the last line we have applied Lemma 4.1 . The first term above can be bounded as where we additionally have that Whence, and plugging this into our first inequality yields Repeating this argument inductively gives The final part of the lemma follows by sending . Lemma A.4 Assume that for all and , admits the second order Taylor expansion where and . Then, for all and , Furthermore, suppose the assumptions of Lemma A.3 hold and that and , Then , Proof: Fix any . Since is stationary we have that Then, by Taylor expanding we find that The first term above can be further bounded as The desired result follows by repeating this process inductively. Finally, the last part of the Lemma follows by sending and applying the result of Lemma A.3 . As a final aside we remark that in the main text we claimed that in the ideal case where for all this bound can be replaced by This can be justified by using the fact that in this case we have that for all with . The desired result then follows by repeating the argument of Lemma A.4 ."
+    },
+    "raw_ids": {
+      "arxiv_id": "2106.00170v3",
+      "openalex_id": "W3172668605",
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3172668605",
+      "s2_id": "445596c40dc421efe2354a340085b43181bea2be"
+    }
+  },
+  "formal_model": {
+    "summary": "Dual-stage transfer protocol: (1) seed representation pretraining on big-open benchmarks, (2) group-robust + conformal calibration across niche/request-access external cohorts.",
+    "seed_anchoring": "Directly anchors and generalizes the formulation of seed paper 'Adaptive Conformal Inference Under Distribution Shift'.",
+    "objective_latex": "\\min_{\\theta, \\phi, \\psi} \\; \\mathbb{E}_{e \\in \\mathcal{E}_{\\text{train}}} [\\mathcal{L}_{\\text{task}}(f_\\theta(g_\\phi(x)), y)] + \\lambda_{\\text{inv}} \\,\\mathcal{D}_{\\text{inv}}(\\{P_e(g_\\phi(X)|Y)\\}) + \\lambda_{\\text{risk}} \\,\\mathcal{L}_{\\text{cal}}(h_\\psi(g_\\phi(x)), y)",
+    "notation": [
+      {
+        "symbol": "(x_i, y_i) \\sim P_e",
+        "meaning": "Input-target pair sampled from environment/regime e \\in \\mathcal{E}"
+      },
+      {
+        "symbol": "z_i = g_\\phi(x_i)",
+        "meaning": "Deconfounded structural latent representation capturing causal/invariant features"
+      },
+      {
+        "symbol": "u_i = h_\\psi(z_i)",
+        "meaning": "Predictive uncertainty & conformal nonconformity score"
+      },
+      {
+        "symbol": "\\mathcal{E}_{\\text{test}} \\cap \\mathcal{E}_{\\text{train}} = \\emptyset",
+        "meaning": "Disjoint external/OOD validation regimes (unseen shifts, sites, or parameters)"
+      },
+      {
+        "symbol": "\\mathcal{C}_{1-\\alpha}(x)",
+        "meaning": "Distribution-free finite-sample prediction set with target coverage 1 - \\alpha"
+      }
+    ],
+    "pseudocode": [
+      "Input: Big-open pretraining corpus D_open, niche/external corpus D_niche, grouped split map G, seeds S={1..5}.",
+      "Step 1 (Leakage Gate): Verify hash(G_train) disjoint from hash(G_val) and hash(G_test); abort if non-empty.",
+      "Step 2 (Representation Anchor): Train deconfounded encoder g_phi + task head f_theta under regime-invariance penalty.",
+      "Step 3 (Adaptive Calibration): Fit finite-sample conformal/temperature calibrator h_psi on held-out calibration split.",
+      "Step 4 (Stress & Perturbation Sweep): Evaluate across shift intensity alpha in [0.0, 0.25, 0.5, 0.75, 1.0] and missingness/adversarial budget.",
+      "Step 5 (Statistical Audit): Compute 5-seed mean, stratified bootstrap 95% CI, paired Wilcoxon p-value vs compute-matched baselines, and Holm-Bonferroni correction."
+    ]
+  },
+  "data_governance_plan": {
+    "datasets_selected": [
+      {
+        "uid": "github:imxinchengyou/CacheVerifier",
+        "name": "imxinchengyou/CacheVerifier",
+        "source": "github",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://github.com/imxinchengyou/CacheVerifier",
+        "description": "Research behind CacheVerifier (cacheverifier.com): verifier gating for semantic cache hits vs. static and adaptive thresholds, on ~210k requests across three public benchmarks plus real Twitter support traffic (4 datasets). Fine-tuning vs. off-the-shelf, label noise, drift, conformal risk control under shift, online AC (stars=4)",
+        "domains": [],
+        "license_name": "Apache-2.0",
+        "size_hint": "",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "git clone https://github.com/imxinchengyou/CacheVerifier.git",
+        "relevance_score": 0.444
+      },
+      {
+        "uid": "catalog:openneuro",
+        "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "instant_download",
+        "url": "https://openneuro.org/",
+        "description": "Markiewicz et al., eLife (2021)",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "Self-contained open archive.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:physionet_mimic_iv",
+        "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "source": "curated_registry",
+        "tier": "request_access",
+        "access_model": "credentialed_dua",
+        "url": "https://physionet.org/content/mimiciv/",
+        "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+        "domains": [
+          "bio_compbio",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "typical_approval_time": "3-10 business days",
+        "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+        "download_command": "",
+        "relevance_score": 0.25
+      },
+      {
+        "uid": "catalog:nist_nvd_cisa_kev",
+        "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+        "source": "curated_registry",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://nvd.nist.gov/developers/vulnerabilities",
+        "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+        "domains": [
+          "systems_sec_robotics",
+          "ai_ml"
+        ],
+        "license_name": "",
+        "size_hint": "",
+        "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+        "typical_approval_time": "Instant",
+        "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+        "download_command": "",
+        "relevance_score": 0.25
+      }
+    ],
+    "open_dataset_count": 3,
+    "request_access_count": 1,
+    "dua_and_request_protocol": [
+      {
+        "dataset": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+        "url": "https://physionet.org/content/mimiciv/",
+        "access_model": "credentialed_dua",
+        "procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+        "approval_time": "3-10 business days",
+        "open_proxy": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification."
+      }
+    ],
+    "leakage_guards": [
+      "Group-aware train/val/test partitioning by patient/entity/site/cluster/temporal boundary (never uniform random row split).",
+      "Automated pre-run SHA-256 fingerprint intersection check asserting zero entity/sequence overlap across splits.",
+      "Fit all scalers, imputers, PCA/batch-correction transforms, and conformal thresholds strictly on training/calibration folds only.",
+      "Mandatory negative-control label/confounder permutation test verifying model drops to chance when true signal is permuted."
+    ],
+    "niche_rigor_rules": [
+      "Minimum 5 random seeds with 95% stratified bootstrap confidence intervals and paired Wilcoxon signed-rank tests",
+      "Compute-matched and parameter-matched baseline protocol",
+      "Mandatory OOD/distribution-shift stress sweep + targeted negative control / failure-mode characterization",
+      "Component-wise ablation isolating every added loss term, module, or data curation step"
+    ]
+  },
+  "baseline_matrix": [
+    {
+      "baseline_id": "BASE-01",
+      "name": "Frozen/fine-tuned Seed Paper (gibbs2021adaptive)",
+      "role": "Primary Literature Anchor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-02",
+      "name": "GroupDRO / Domain-adversarial baseline",
+      "role": "Compute-Matched SOTA Competitor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-03",
+      "name": "Post-hoc temperature scaling / Platt calibration",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    }
+  ],
+  "ablation_matrix": [
+    {
+      "ablation_id": "ABL-01",
+      "variant": "Full Proposed Method",
+      "removed_or_altered": "None (reference configuration)",
+      "hypothesis_tested": "Full joint mechanism achieves target primary + calibration + OOD gains"
+    },
+    {
+      "ablation_id": "ABL-02",
+      "variant": "w/o Structural Invariance Penalty (lambda_inv = 0)",
+      "removed_or_altered": "Removes deconfounding / environment invariance regularizer",
+      "hypothesis_tested": "Isolates causal invariance contribution vs raw backbone capacity under OOD/cross-cohort shift"
+    },
+    {
+      "ablation_id": "ABL-03",
+      "variant": "w/o Uncertainty / Conformal Calibration Head",
+      "removed_or_altered": "Replaces calibrated uncertainty wrapper with uncalibrated point logits",
+      "hypothesis_tested": "Quantifies ECE, Brier, and decision-curve utility gains"
+    },
+    {
+      "ablation_id": "ABL-04",
+      "variant": "w/o Niche External/Multi-Tier Training Data (Big-Open Only)",
+      "removed_or_altered": "Restricts training strictly to big-open corpus",
+      "hypothesis_tested": "Measures marginal value of niche/request-access domain grounding"
+    },
+    {
+      "ablation_id": "ABL-05",
+      "variant": "Negative Control (Permuted Primary Targets / Confounder-Only)",
+      "removed_or_altered": "Retains confounder covariates while permuting true signal",
+      "hypothesis_tested": "Falsifies shortcut learning or split leakage (must collapse near random baseline)"
+    }
+  ],
+  "statistical_plan": {
+    "random_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "confidence_interval_method": "Stratified non-parametric bootstrap (B = 2,000 resamples, 95% two-sided CI)",
+    "hypothesis_tests": [
+      "Two-sided paired Wilcoxon signed-rank test across paired folds/seeds (proposed vs strongest baseline)",
+      "Holm-Bonferroni step-down correction across all pairwise baseline & dataset comparisons (family-wise alpha = 0.05)",
+      "Effect size reporting: Cliff's delta + relative error reduction (%) alongside raw p-values"
+    ],
+    "primary_and_secondary_metrics": [
+      "Primary Task Metric (AUROC/F1/Accuracy/RMSE)",
+      "Calibration (ECE, Brier Score)",
+      "OOD / Shift Degradation",
+      "Compute Cost (FLOPs / Wall-Clock GPU-hrs)",
+      "Variance Across >=5 Seeds"
+    ],
+    "failure_and_null_result_protocol": "If null hypothesis H0 is not rejected (corrected p >= 0.05) on external/niche regimes, report exact failure regimes, diagnostic error buckets, and boundary conditions transparently rather than cherry-picking subsets."
+  },
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (imxinchengyou/CacheVerifier, OpenNeuro (BIDS Brain & Neurophysiology Archi, PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Frozen/fine-tuned Seed Paper (gibbs2021a, GroupDRO / Domain-adversarial baseline, Post-hoc temperature scaling / Platt cal on identical grouped splits and matched hyperparameter budgets across all 5 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 5 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed CROSS_REGIME_TRANSFER_FAILURE architecture (Dual-stage transfer protocol: (1) seed representation pretraining on big-open benchmarks, (2) group-...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 5-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ],
+  "risks_and_controls": [
+    {
+      "risk": "Implicit data or entity leakage inflates baseline/proposed scores",
+      "severity": "Critical",
+      "mitigation": "Enforce Phase-0 SHA-256 group overlap assertions and ABL-05 negative-control permutation probe."
+    },
+    {
+      "risk": "Request-access (DUA/IRB) dataset approval delays execution timeline",
+      "severity": "High",
+      "mitigation": "Dual-tier design: submit DUA in Phase 0 while developing/validating full pipeline on open proxy cohorts."
+    },
+    {
+      "risk": "Unfair hyperparameter tuning favoring proposed method over baselines",
+      "severity": "High",
+      "mitigation": "Lock identical max HPO trial count and validation-only selection criteria across all models."
+    },
+    {
+      "risk": "Null result where H0 cannot be rejected under strict OOD shift",
+      "severity": "Medium",
+      "mitigation": "Pre-registered failure analysis protocol converts negative results into rigorous boundary-characterization findings."
+    }
+  ],
+  "novelty_audit": {
+    "project_slug": "20261206_014905_ai_ml_cross-cohort-out-of-distribution-gen",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 3,
+    "ablation_count": 5
+  }
+}

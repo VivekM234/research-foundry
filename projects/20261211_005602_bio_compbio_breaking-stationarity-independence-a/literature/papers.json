@@ -1,0 +1,814 @@
+{
+  "query": "biomolecules",
+  "niche": "bio_compbio",
+  "total_raw": 24,
+  "total_unique": 20,
+  "sources": {
+    "openalex": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "crossref": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "pubmed": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "semanticscholar": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 429: "
+    },
+    "biorxiv": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 503: "
+    },
+    "europepmc": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 503: "
+    }
+  },
+  "landscape": {
+    "niche": "bio_compbio",
+    "paper_count": 20,
+    "year_range": [
+      2013,
+      2026
+    ],
+    "top_venues": [
+      [
+        "Biomolecules",
+        7
+      ],
+      [
+        "Photochemistry and Photobiology",
+        1
+      ],
+      [
+        "Journal of Pharmaceutical Innovation",
+        1
+      ],
+      [
+        "Journal of Materials Chemistry B",
+        1
+      ],
+      [
+        "Current Opinion in Structural Biology",
+        1
+      ],
+      [
+        "Chembiochem : a European journal of chemical biology",
+        1
+      ],
+      [
+        "Advanced materials (Deerfield Beach, Fla.)",
+        1
+      ],
+      [
+        "Foods (Basel, Switzerland)",
+        1
+      ],
+      [
+        "Journal of materials chemistry. B",
+        1
+      ],
+      [
+        "Comprehensive reviews in food science and food safety",
+        1
+      ]
+    ],
+    "top_concepts": [
+      [
+        "Biomolecule",
+        5
+      ],
+      [
+        "Nanotechnology",
+        5
+      ],
+      [
+        "Chemistry",
+        3
+      ],
+      [
+        "Nucleic acid",
+        2
+      ],
+      [
+        "Biology",
+        2
+      ],
+      [
+        "Materials science",
+        2
+      ],
+      [
+        "Biochemistry",
+        1
+      ],
+      [
+        "Biophysics",
+        1
+      ],
+      [
+        "Transdermal",
+        1
+      ],
+      [
+        "Nanocarriers",
+        1
+      ],
+      [
+        "Drug delivery",
+        1
+      ],
+      [
+        "Pharmacology",
+        1
+      ]
+    ],
+    "rising_concepts": [],
+    "top_methods": [],
+    "top_datasets": [
+      [
+        "pdb",
+        1
+      ]
+    ],
+    "sparse_method_dataset_pairs": [],
+    "limitations_bank": []
+  },
+  "papers": [
+    {
+      "uid": "oa:W3167623480",
+      "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+      "authors": [
+        "Maurício S. Baptista",
+        "Jean Cadet",
+        "Alexander Greer",
+        "Andrés H. Thomas"
+      ],
+      "year": 2021,
+      "venue": "Photochemistry and Photobiology",
+      "source": "openalex",
+      "doi": "10.1111/php.13470",
+      "arxiv_id": "",
+      "pmid": "34133762",
+      "pmcid": "",
+      "url": "https://doi.org/10.1111/php.13470",
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/php.13470",
+      "abstract": "Photosensitization reactions have been demonstrated to be largely responsible for the deleterious biological effects of UV and visible radiation, as well as for the curative actions of photomedicine. A large number of endogenous and exogenous photosensitizers, biological targets and mechanisms have been reported in the past few decades. Evolving from the original definitions of the type I and type II photosensitized oxidations, we now provide physicochemical frameworks, classifications and key examples of these mechanisms in order to organize, interpret and understand the vast information available in the literature and the new reports, which are in vigorous growth. This review surveys in an extended manner all identified photosensitization mechanisms of the major biomolecule groups such as nucleic acids, proteins, lipids bridging the gap with the subsequent biological processes. Also described are the effects of photosensitization in cells in which UVA and UVB irradiation triggers enzyme activation with the subsequent delayed generation of superoxide anion radical and nitric oxide. Definitions of photosensitized reactions are identified in biomolecules with key insights into cells and tissues.",
+      "tldr": "",
+      "citation_count": 233,
+      "influential_citation_count": 0,
+      "reference_count": 328,
+      "concepts": [
+        "Biomolecule",
+        "Nucleic acid",
+        "Chemistry",
+        "Biochemistry",
+        "Nanotechnology",
+        "Biophysics",
+        "Biology",
+        "Materials science"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3167623480",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3167623480"
+      }
+    },
+    {
+      "uid": "oa:W3119955246",
+      "title": "Transdermal Delivery Systems for Biomolecules",
+      "authors": [
+        "Ma. Concepción Peña‐Juárez",
+        "Omar Rodrigo Guadarrama-Escobar",
+        "José Juan Escobar‐Chávez"
+      ],
+      "year": 2021,
+      "venue": "Journal of Pharmaceutical Innovation",
+      "source": "openalex",
+      "doi": "10.1007/s12247-020-09525-2",
+      "arxiv_id": "",
+      "pmid": "33425065",
+      "pmcid": "7786146",
+      "url": "https://doi.org/10.1007/s12247-020-09525-2",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7786146/pdf/",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 116,
+      "influential_citation_count": 0,
+      "reference_count": 110,
+      "concepts": [
+        "Transdermal",
+        "Nanocarriers",
+        "Drug delivery",
+        "Biomolecule",
+        "Nanotechnology",
+        "Pharmacology",
+        "Drug",
+        "Medicine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3119955246",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3119955246"
+      }
+    },
+    {
+      "uid": "oa:W3045586750",
+      "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+      "authors": [
+        "Nicholas G. Fischer",
+        "Eliseu Aldrighi Münchow",
+        "Candan Tamerler",
+        "Marco C. Bottino",
+        "Conrado Aparicio"
+      ],
+      "year": 2020,
+      "venue": "Journal of Materials Chemistry B",
+      "source": "openalex+pubmed",
+      "doi": "10.1039/d0tb01456g",
+      "arxiv_id": "",
+      "pmid": "32747882",
+      "pmcid": "7544669",
+      "url": "https://doi.org/10.1039/d0tb01456g",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7544669/",
+      "abstract": "Dental clinicians have relied for centuries on traditional dental materials (polymers, ceramics, metals, and composites) to restore oral health and function to patients. Clinical outcomes for many crucial dental therapies remain poor despite many decades of intense research on these materials. Recent attention has been paid to biomolecules as a chassis for engineered preventive, restorative, and regenerative approaches in dentistry. Indeed, biomolecules represent a uniquely versatile and precise tool to enable the design and development of bioinspired multifunctional dental materials to spur advancements in dentistry. In this review, we survey the range of biomolecules that have been used across dental biomaterials. Our particular focus is on the key biological activity imparted by each biomolecule toward prevention of dental and oral diseases as well as restoration of oral health. Additional emphasis is placed on the structure-function relationships between biomolecules and their biological activity, the unique challenges of each clinical condition, limitations of conventional therapies, and the advantages of each class of biomolecule for said challenge. Biomaterials for bone regeneration are not reviewed as numerous existing reviews on the topic have been recently published. We conclude our narrative review with an outlook on the future of biomolecules in dental biomaterials and potential avenues of innovation for biomaterial-based patient oral care.",
+      "tldr": "",
+      "citation_count": 70,
+      "influential_citation_count": 0,
+      "reference_count": 606,
+      "concepts": [
+        "Biomimetic materials",
+        "Biomolecule",
+        "Materials science",
+        "Nanotechnology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3045586750",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3045586750"
+      }
+    },
+    {
+      "uid": "oa:W3206866461",
+      "title": "Fragment molecular orbital calculations for biomolecules",
+      "authors": [
+        "Kaori Fukuzawa",
+        "Shigenori Tanaka"
+      ],
+      "year": 2021,
+      "venue": "Current Opinion in Structural Biology",
+      "source": "openalex",
+      "doi": "10.1016/j.sbi.2021.08.010",
+      "arxiv_id": "",
+      "pmid": "34656048",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+      "pdf_url": "https://www.sciencedirect.com/science/article/am/pii/S0959440X21001329",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 68,
+      "influential_citation_count": 0,
+      "reference_count": 49,
+      "concepts": [
+        "Biomolecule",
+        "Intramolecular force",
+        "Fragment molecular orbital",
+        "Intermolecular force",
+        "Molecule",
+        "Molecular orbital",
+        "Chemistry",
+        "Nanotechnology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3206866461",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3206866461"
+      }
+    },
+    {
+      "uid": "pmid:42415666",
+      "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+      "authors": [
+        "Chelsea Dack",
+        "Bingkun Li",
+        "Charlie Newell",
+        "Michael J Booth"
+      ],
+      "year": 2026,
+      "venue": "Chembiochem : a European journal of chemical biology",
+      "source": "pubmed",
+      "doi": "10.1002/cbic.70450",
+      "arxiv_id": "",
+      "pmid": "42415666",
+      "pmcid": "PMC13343215",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+      "pdf_url": "",
+      "abstract": "Membrane-associated biomolecules, primarily proteins, are key enablers of communication, responsiveness, and complexity in natural living cells. Aiming to mimic these capabilities, there is growing interest in equipping bottom-up synthetic cells with membrane-associated biomolecular components. In this review, we focus on how proteins and nucleic acids have been associated with synthetic cell membranes, particularly lipid vesicles, to enable the transmission of signals across the membrane. We discuss strategies for anchoring these biomolecules into lipid bilayers and review how they can enable essential signalling mechanisms in synthetic cells, including cell tethering, the generation and fusion of vesicles, and signal transmission and transduction. We highlight how proteins offer native biological functionality, while nucleic acids may bring more modularity and control. Advancing this area will be essential for realising synthetic systems capable of studying natural communication mechanisms and unlocking applications in biosensing, therapeutics, and synthetic tissue engineering.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "pmid:39663732",
+      "title": "Isolation of Biomolecules Using MXenes.",
+      "authors": [
+        "Hossein Vojoudi",
+        "Masoud Soroush"
+      ],
+      "year": 2025,
+      "venue": "Advanced materials (Deerfield Beach, Fla.)",
+      "source": "pubmed",
+      "doi": "10.1002/adma.202415160",
+      "arxiv_id": "",
+      "pmid": "39663732",
+      "pmcid": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39663732/",
+      "pdf_url": "",
+      "abstract": "Biomolecule isolation is a crucial process in diverse biomedical and biochemical applications, including diagnostics, therapeutics, research, and manufacturing. Recently, MXenes, a novel class of two-dimensional nanomaterials, have emerged as promising adsorbents for this purpose due to their unique physicochemical properties. These biocompatible and antibacterial nanomaterials feature a high aspect ratio, excellent conductivity, and versatile surface chemistry. This timely review explores the potential of MXenes for isolating a wide range of biomolecules, such as proteins, nucleic acids, and small molecules, while highlighting key future research trends and innovative applications poised to transform the field. This review provides an in-depth discussion of various synthesis methods and functionalization techniques that enhance the specificity and efficiency of MXenes in biomolecule isolation. In addition, the mechanisms by which MXenes interact with biomolecules are elucidated, offering insights into their selective adsorption and customized separation capabilities. This review also addresses recent advancements, identifies existing challenges, and examines emerging trends that may drive the next wave of innovation in this rapidly evolving area.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "pmid:39941933",
+      "title": "Extraction of Biomolecules from Coffee and Cocoa Agroindustry Byproducts Using Alternative Solvents.",
+      "authors": [
+        "José Pedro Zanetti Prado",
+        "Rodrigo Corrêa Basso",
+        "Christianne Elisabete da Costa Rodrigues"
+      ],
+      "year": 2025,
+      "venue": "Foods (Basel, Switzerland)",
+      "source": "pubmed",
+      "doi": "10.3390/foods14030342",
+      "arxiv_id": "",
+      "pmid": "39941933",
+      "pmcid": "PMC11817325",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39941933/",
+      "pdf_url": "",
+      "abstract": "Coffee and cocoa agribusinesses generate large volumes of byproducts, including coffee husk, coffee pulp, parchment skin, silver skin, and cocoa bean shell. Despite the rich composition of these materials, studies on biomolecule extraction with green solvents are still scarce, and further research is needed. Extraction methods using alternative solvents to obtain biomolecules must be developed to enhance the byproducts' value and align with biorefinery concepts. This article reviews the compositions of coffee and cocoa byproducts, their potential applications, and biomolecule extraction methods, focusing on alternative solvents. The extraction methods currently studied include microwave-assisted, ultrasound-assisted, pulsed electric field-assisted, supercritical fluid, and pressurized liquid extraction. At the same time, the alternative solvents encompass the biobased ones, supercritical fluids, supramolecular, ionic liquids, and eutectic solvents. Considering the biomolecule caffeine, using alternative solvents such as pressurized ethanol, supercritical carbon dioxide, ionic liquids, and supramolecular solvents resulted in extraction yields of 2.5 to 3.3, 4.7, 5.1, and 1.1 times higher than conventional solvents. Similarly, natural deep eutectic solvents led to a chlorogenic acid extraction yield 84 times higher than water. The results of this research provide a basis for the development of environmentally friendly and efficient biomolecule extraction methods, improving the utilization of agricultural waste.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "pmid:38345783",
+      "title": "Lignocellulosic-biomolecules conjugated systems: green-engineered complexes modified by covalent linkers.",
+      "authors": [
+        "Pedro Henrique Correia de Lima",
+        "Renato Márcio Ribeiro-Viana",
+        "André Mathias Souza Plath",
+        "Renato Grillo"
+      ],
+      "year": 2024,
+      "venue": "Journal of materials chemistry. B",
+      "source": "pubmed",
+      "doi": "10.1039/d3tb02581k",
+      "arxiv_id": "",
+      "pmid": "38345783",
+      "pmcid": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38345783/",
+      "pdf_url": "",
+      "abstract": "Lignocellulosic biomass represents an abundant and eco-friendly material widely explored in recent years. The main lignocellulosic fractions include cellulose, hemicellulose, and lignin. Nonetheless, the heterogeneity and complexity of these components pose challenges in achieving the desired properties. Conversely, their attractive functional groups can covalently link with other biomolecules, facilitating the creation and enhancement of material properties. Lignocellulosic molecules can form different linkages with other biomolecules through classic and modern methods. Bioconjugation has emerged as a suitable alternative to create new nuances, empowering the linkage between lignocellulosic materials and biomolecules through linkers. These conjugates (lignocellulosic-linkers-biomolecules) attract attention from stakeholders in medicine, chemistry, biology, and agriculture. The plural formations of these biocomplexes highlight the significance of these arrangements. Therefore, this review provides an overview of the progress of lignocellulosic-biomolecule complexes and discusses different types of covalent bioconjugated systems, considering the formation of linkers, applicability, toxicity, and future challenges.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "pmid:38284579",
+      "title": "Noncovalent interactions between biomolecules facilitated their application in food emulsions' construction: A review.",
+      "authors": [
+        "Yi Yuan",
+        "Congrong Chen",
+        "Xinyi Guo",
+        "Bing Li",
+        "Ni He",
+        "Shaoyun Wang"
+      ],
+      "year": 2024,
+      "venue": "Comprehensive reviews in food science and food safety",
+      "source": "pubmed",
+      "doi": "10.1111/1541-4337.13285",
+      "arxiv_id": "",
+      "pmid": "38284579",
+      "pmcid": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38284579/",
+      "pdf_url": "",
+      "abstract": "The use of biomolecules, such as proteins, polysaccharides, saponins, and phospholipids, instead of synthetic emulsifiers in food emulsion creation has generated significant interest among food scientists due to their advantages of being nontoxic, harmless, edible, and biocompatible. However, using a single biomolecule may not always meet practical needs for food emulsion applications. Therefore, biomolecules often require modification to achieve ideal interfacial properties. Among them, noncovalent interactions between biomolecules represent a promising physical modification method to modulate their interfacial properties without causing the health risks associated with forming new chemical bonds. Electrostatic interactions, hydrophobic interactions, and hydrogen bonding are examples of noncovalent interactions that facilitate biomolecules' effective applications in food emulsions. These interactions positively impact the physical stability, oxidative stability, digestibility, delivery characteristics, response sensitivity, and printability of biomolecule-based food emulsions. Nevertheless, using noncovalent interactions between biomolecules to facilitate their application in food emulsions still has limitations that need further improvement. This review introduced common biomolecule emulsifiers, the promotion effect of noncovalent interactions between biomolecules on the construction of emulsions with different biomolecules, their positive impact on the performance of emulsions, as well as their limitations and prospects in the construction of biomolecule-based emulsions. In conclusion, the future design and development of food emulsions will increasingly rely on noncovalent interactions between biomolecules. However, further improvements are necessary to fully exploit these interactions for constructing biomolecule-based emulsions.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "oa:W7224009234",
+      "title": "Biomolecules",
+      "authors": [
+        "Mrs. Shweta Sachin Varade"
+      ],
+      "year": 2023,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "source": "openalex",
+      "doi": "10.5281/zenodo.23686375",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.5281/zenodo.23686375",
+      "pdf_url": "https://doi.org/10.5281/zenodo.23686375",
+      "abstract": "Biomolecule, also called biological molecule, is a loosely used term for molecules present in organisms thatare essentially to one or more typically biological process such as cell division, morphogenesis ordevelopment. They have a wide range of sizes and structures and perform a vast array of functions. The fourmajor types of biomolecules are carbohydrates, lipids, nucleic acids, and proteins. Biology and its subfields of biochemistry and molecular biology study biomolecules and their reactions. Mostbiomolecules are organic compounds, and just four elements—oxygen, carbon, hydrogen, and nitrogen—make up 96% of the human body`s mass.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "Biomolecule",
+        "Nucleic acid",
+        "Chemistry",
+        "Biological organism",
+        "Nanotechnology",
+        "Computational biology",
+        "Biology",
+        "Process (computing)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7224009234",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7224009234"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom13020199",
+      "title": "Acknowledgment to the Reviewers of Biomolecules in 2022",
+      "authors": [],
+      "year": 2023,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom13020199",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom13020199",
+      "pdf_url": "",
+      "abstract": "High-quality academic publishing is built on rigorous peer review [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "13",
+        "issue": "2",
+        "pages": "199",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom12020296",
+      "title": "Acknowledgment to Reviewers of Biomolecules in 2021",
+      "authors": [],
+      "year": 2022,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom12020296",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom12020296",
+      "pdf_url": "",
+      "abstract": "Rigorous peer-reviews are the basis of high-quality academic publishing [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "12",
+        "issue": "2",
+        "pages": "296",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom11020151",
+      "title": "Acknowledgment to Reviewers of Biomolecules in 2020",
+      "authors": [],
+      "year": 2021,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom11020151",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom11020151",
+      "pdf_url": "",
+      "abstract": "Peer review is the driving force of journal development, and reviewers are gatekeepers who ensure that Biomolecules maintains its standards for the high quality of its published papers [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "11",
+        "issue": "2",
+        "pages": "151",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom10010145",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2019",
+      "authors": [
+        "Biomolecules Editorial Office"
+      ],
+      "year": 2020,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom10010145",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom10010145",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "10",
+        "issue": "1",
+        "pages": "145",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "pmid:31584078",
+      "title": "Genus for biomolecules.",
+      "authors": [
+        "Paweł Rubach",
+        "Sebastian Zajac",
+        "Borys Jastrzebski",
+        "Joanna I Sulkowska",
+        "Piotr Sułkowski"
+      ],
+      "year": 2020,
+      "venue": "Nucleic acids research",
+      "source": "pubmed",
+      "doi": "10.1093/nar/gkz845",
+      "arxiv_id": "",
+      "pmid": "31584078",
+      "pmcid": "PMC6943057",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31584078/",
+      "pdf_url": "",
+      "abstract": "The 'Genus for biomolecules' database (http://genus.fuw.edu.pl) collects information about topological structure and complexity of proteins and RNA chains, which is captured by the genus of a given chain and its subchains. For each biomolecule, this information is shown in the form of a genus trace plot, as well as a genus matrix diagram. We assemble such information for all and RNA structures deposited in the Protein Data Bank (PDB). This database presents also various statistics and extensive information about the biological function of the analyzed biomolecules. The database is regularly self-updating, once new structures are deposited in the PDB. Moreover, users can analyze their own structures.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [
+        "pdb"
+      ],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "cr:10.3390/biom9010036",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2018",
+      "authors": [],
+      "year": 2019,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom9010036",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom9010036",
+      "pdf_url": "",
+      "abstract": "Rigorous peer-review is the cornerstone of high-quality academic publishing [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "9",
+        "issue": "1",
+        "pages": "36",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "pmid:28640560",
+      "title": "Integration of Biomolecules with Metal-Organic Frameworks.",
+      "authors": [
+        "Jia Zhuang",
+        "Allison P Young",
+        "Chia-Kuang Tsung"
+      ],
+      "year": 2017,
+      "venue": "Small (Weinheim an der Bergstrasse, Germany)",
+      "source": "pubmed",
+      "doi": "10.1002/smll.201700880",
+      "arxiv_id": "",
+      "pmid": "28640560",
+      "pmcid": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28640560/",
+      "pdf_url": "",
+      "abstract": "Owing to the progressive development of metal-organic-frameworks (MOFs) synthetic processes and considerable potential applications in last decade, integrating biomolecules into MOFs has recently gain considerable attention. Biomolecules, including lipids, oligopeptides, nucleic acids, and proteins have been readily incorporated into MOF systems via versatile formulation methods. The formed biomolecule-MOF hybrid structures have shown promising prospects in various fields, such as antitumor treatment, gene delivery, biomolecular sensing, and nanomotor device. By optimizing biomolecule integration methods while overcoming existing challenges, biomolecule-integrated MOF platforms are very promising to generate more practical applications.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {}
+    },
+    {
+      "uid": "cr:10.3390/biom6010013",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2015",
+      "authors": [],
+      "year": 2016,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom6010013",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom6010013",
+      "pdf_url": "",
+      "abstract": "The editors of Biomolecules would like to express their sincere gratitude to the following reviewers for assessing manuscripts in 2015. [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "6",
+        "issue": "1",
+        "pages": "13",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom4010289",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2013",
+      "authors": [
+        "Biomolecules Editorial Office"
+      ],
+      "year": 2014,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom4010289",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom4010289",
+      "pdf_url": "",
+      "abstract": "The editors of Biomolecules would like to express their sincere gratitude to the following reviewers for assessing manuscripts in 2013. [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "4",
+        "issue": "1",
+        "pages": "289-290",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biomolecules",
+      "title": "Biomolecules",
+      "authors": [],
+      "year": 2013,
+      "venue": "MDPI AG",
+      "source": "crossref",
+      "doi": "10.3390/biomolecules",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biomolecules",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "MDPI AG",
+        "type": "journal"
+      }
+    }
+  ]
+}

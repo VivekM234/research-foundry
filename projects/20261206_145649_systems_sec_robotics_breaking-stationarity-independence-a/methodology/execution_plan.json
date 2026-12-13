@@ -1,0 +1,153 @@
+{
+  "project_slug": "20261206_145649_systems_sec_robotics_breaking-stationarity-independence-a",
+  "title": "Breaking Stationarity & Independence Assumptions in Adversarial Robustness In Edge Robotics via Stress-Tested Foundation Model",
+  "niche": "systems_sec_robotics",
+  "venue": "ieee",
+  "compute_horizon": "7-14 days",
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (RobustBench/robustbench, NIST National Vulnerability Database (NVD) & , IEEE DataPort (Open & Request/Competition Dat), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Standard empirical risk / classical base, Published SOTA reinforcement learning ba, Domain-adapted / post-hoc temperature-sc on identical grouped splits and matched hyperparameter budgets across all 5 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 5 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed ASSUMPTION_VIOLATION architecture (A dual-objective structural decomposition combining reinforcement learning with residual confounder/...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 5-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ]
+}

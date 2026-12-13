@@ -1,0 +1,1708 @@
+{
+  "query": "2106.00170",
+  "niche": "ai_ml",
+  "total_unique": 39,
+  "papers": [
+    {
+      "uid": "arxiv:2106.00170",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel Candès"
+      ],
+      "year": 2021,
+      "venue": "arXiv",
+      "source": "arxiv+openalex+semanticscholar",
+      "doi": "10.48550/arxiv.2106.00170",
+      "arxiv_id": "2106.00170v3",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2106.00170v3",
+      "pdf_url": "https://arxiv.org/pdf/2106.00170v3.pdf",
+      "abstract": "We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference, on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+      "tldr": "This work develops methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion and achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process.",
+      "citation_count": 959,
+      "influential_citation_count": 151,
+      "reference_count": 34,
+      "concepts": [
+        "Algorithm",
+        "Computer Science",
+        "Computer science",
+        "Conformal map",
+        "Distribution (mathematics)",
+        "Inference",
+        "Mathematics",
+        "Point (geometry)",
+        "Quantile",
+        "cs.LG",
+        "stat.ME",
+        "stat.ML"
+      ],
+      "methods_detected": [
+        "conformal prediction",
+        "survival analysis"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process."
+      ],
+      "full_text_sections": {
+        "Adaptive Conformal Inference Under Distribution Shift": "Isaac Gibbs Affiliation: Department of Statistics Affiliation: Stanford University Email: igibbs@stanford.edu Emmanuel J. Candès Affiliation: Department of Statistics Affiliation: Department of Mathematics Affiliation: Stanford University Email: candes@stanford.edu Abstract We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference , on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+        "1 Introduction": "Machine learning algorithms are increasingly being employed in high stakes decision making processes. For instance, deep neural networks are currently being used in self-driving cars to detect nearby objects [ 2 ] and parole decisions are being made with the assistance of complex models that combine over a hundred features [ 1 ] . As the popularity of black box methods and the cost of making wrong decisions grow it is crucial that we develop tools to quantify the uncertainty of their predictions. In this paper we develop methods for constructing prediction sets that are guaranteed to contain the target label with high probability. We focus specifically on an online learning setting in which we observe covariate-response pairs in a sequential fashion. At each time step we are tasked with using the previously observed data along with the new covariates, , to form a prediction set for . Then, given a target coverage level our generic goal is to guarantee that belongs to at least % of the time. Perhaps the most powerful and flexible tools for solving this problem come from conformal inference [ 34 , 16 , 32 , 22 , 31 , 15 , 3 , see e.g.] . This framework provides a generic methodology for transforming the outputs of any black box prediction algorithm into a prediction set. The generality of this approach has facilitated the development of a large suite of conformal methods, each specialized to a specific prediction problem of interest [ 30 , 11 , 23 , 8 , 24 , 21 , e.g.] . With only minor exceptions all of these algorithms share the same common guarantee that if the training and test data are exchangeable, then the prediction set has valid marginal coverage . While exchangeability is a common assumption, there are many real-world applications in which we do not expect the marginal distribution of to be stationary. For example, in finance and economics market behaviour can shift drastically in response to new legislation or major world events. Alternatively, the distribution of may change as we deploy our prediction model in new environments. This paper develops adaptive conformal inference (ACI), a method for forming prediction sets that are robust to changes in the marginal distribution of the data. Our approach is both simple, in that it requires only the tracking of a single parameter that models the shift, and general as it can be combined with any modern machine learning algorithm that produces point predictions or estimated quantiles for the response. We show that over long time intervals ACI achieves the target coverage frequency without any assumptions on the data-generating distribution. Moreover, when the distribution shift is small and the prediction algorithm takes a certain simple form we show that ACI will additionally obtain approximate marginal coverage at most time steps.",
+        "1.1 Conformal inference": "Suppose we are given a fitted regression model for predicting the value of from . Let be a candidate value for . To determine if is a reasonable estimate of , we define a conformity score that measures how well the value conforms with the predictions of our fitted model. For example, if our regression model produces point predictions then we could use a conformity score that measures the distance between and . One such example is Alternatively, suppose our regression model outputs estimates of the th quantile of the distribution of . Then, we could use the method of conformal quantile regression (CQR) [ 28 ] , which examines the signed distance between and fitted upper and lower quantiles through the score Regardless of what conformity score is chosen the key issue is to determine how small should be in order to accept as a reasonable prediction for . Assume we have a calibration set that is different from the data that was used to fit the regression model. Using this calibration set we define the fitted quantiles of the conformity scores to be (1) and say that is a reasonable prediction for if . The crucial observation is that if the data are exchangeable and we break ties uniformly at random then the rank of amongst the points will be uniform. Therefore, Thus, defining our prediction set to be gives the marginal coverage guarantee By introducing additional randomization this generic procedure can be altered slightly to produce a set that satisfies the exact marginal coverage guarantee [ 34 ] . For the purposes of this paper this adjustment is not critical and so we omit the details here. Additionally, we remark that the method outlined above is often referred to as split or inductive conformal inference [ 27 , 34 , 26 ] . This refers to the fact that we have split the observed data between a training set used to fit the regression model and a withheld calibration set. The adaptive conformal inference method developed in this article can also be easily adjusted to work with full conformal inference in which data splitting is avoided at the cost of greater computational resources [ 34 ] .",
+        "2 Adapting conformal inference to distribution shifts": "Up until this point we have been working with a single score function and quantile function . In the general case where the distribution of the data is shifting over time both these functions should be regularly re-estimated to align with the most recent observations. Therefore, we assume that at each time we are given a fitted score function and corresponding quantile function . We define the realized miscoverage rate of the prediction set as where the probability is over the test point as well as the data used to fit and . Now, since the distribution generating the data is non-stationary we do not expect to be equal, or even close to, . Even so, we can still postulate that if the conformity scores used to fit cover the bulk of the distribution of then there may be an alternative value such that . More rigorously, assume that with probability one, is continuous, non-decreasing and such that and . This does not hold for the split conformal quantile functions defined in ( 1 ), but in the case where there are no ties amongst the conformity scores we can adjust our definition to guarantee this by smoothing over the jump discontinuities in . Then, will be non-decreasing on with and and so we may define Moreover, if we additionally assume that then we will have that . So, in particular we find that by correctly calibrating the argument to we can achieve either approximate or exact marginal coverage. To perform this calibration we will use a simple online update. This update proceeds by examining the empirical miscoverage frequency of the previous prediction sets and then decreasing (resp. increasing) our estimate of if the prediction sets were historically under-covering (resp. over-covering) . In particular, let denote our initial estimate (in our experiments we will choose ). Recursively define the sequence of miscoverage events Then, fixing a step size parameter we consider the simple online update (2) We refer to this algorithm as adaptive conformal inference . Here, plays the role of our estimate of the historical miscoverage frequency. A natural alternative to this is the update (3) where is a sequence of increasing weights with . This update has the appeal of more directly evaluating the recent empirical miscoverage frequency when deciding whether or not to lower or raise . In practice, we find that ( 2 ) and ( 3 ) produce almost identical results. For example, in Section A.3 in the Appendix we show some sample trajectories for obtained using the update ( 3 ) with We find that these trajectories are very similar to those produced by ( 2 ). The main difference is that the trajectories obtained with ( 3 ) are smoother with less local variation in . In the remainder of this article we will focus on ( 2 ) for simplicity.",
+        "2.1 Choosing the step size": "The choice of gives a tradeoff between adaptability and stability. While raising the value of will make the method more adaptive to observed distribution shifts, it will also induce greater volatility in the value of . In practice, large fluctuations in may be undesirable as it allows the method to oscillate between outputting small conservative and large anti-conservative prediction sets. In Theorem 4.2 we give an upper bound on that is optimized by choosing proportional to . While not directly applicable in practice, this result supports the intuition that in environments with greater distributional shift the algorithm needs to be more adapatable and thus should be chosen to be larger. In our experiments we will take . This value was chosen because it was found to give relatively stable trajectories for while still being sufficiently large as to allow to adapt to observed shifts. In agreement with the general principles outlined above we found that larger values of also successfully protect against distribution shifts, while taking to be too small causes adaptive conformal inference to perform similar to non-adaptive methods that hold constant across time.",
+        "2.2 Real data example: predicting market volatility": "We apply ACI to the prediction of market volatility. Let denote a sequence of daily open prices for a stock. For all , define the return and realized volatility . Our goal is to use the previously observed returns to form prediction sets for . More sophisticated financial models might augment with additional market covariates (available to the analyst at time ). As the primary purpose of this section is to illustrate adaptive conformal inference we work with only a simple prediction method. We start off by forming point predictions using a GARCH(1,1) model [ 4 ] . This method assumes that with taken to be i.i.d. and satisfying the recursive update This is a common approach used for forecasting volatility in economics. In practice, shifting market dynamics can cause the predictions of this model to become inaccurate over large time periods. Thus, when forming point predictions we fit the model using only the last 1250 trading days (i.e. approximately 5 years) of market data. More precisely, for all times we fit the coefficients as well as the sequence of variances using only the data . Then, our point prediction for the realized volatility at time is To form prediction intervals we define the sequence of conformity scores and the corresponding quantile function Then, our prediction set at time is where is initialized with and then updated recursively as in ( 2 ). We compare this algorithm to a non-adaptive alternative that takes fixed. To measure the performance of these methods across time we examine their local coverage frequencies defined as the average coverage rate over the most recent two years, i.e. (4) If the methods perform well then we expect the local coverage frequency to stay near the target value across all time points. Figure 1: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of stock market volatility. The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of . Daily open prices were obtained from publicly available datasets published by The Wall Street Journal . The realized local coverage frequencies for the non-adaptive and adaptive conformal methods on four different stocks are shown in Figure 1 . These stocks were selected out of a total of 12 stocks that we examined because they showed a clear failure of the non-adaptive method. Adaptive conformal inference was found to perform well in all cases (see Figure 9 in the appendix). As a visual comparator, the grey curves show the moving average for sequences that are i.i.d. Bernoulli(0.1). We see that the local coverage frequencies obtained by adaptive conformal inference (blue lines) always stay within the variation that would be expected from an i.i.d. Bernoulli sequence. On the other hand, the non-adaptive method undergoes large excursions away from the target level of (red lines). For example, in the bottom right panel we can see that the non-adaptive method fails to cover the realized volatility of Fannie Mae during the 2008 financial crisis, while the adaptive method is robust to this event (see Figure 4 in the Appendix for a plot of the price of Fannie Mae over this time period).",
+        "3 Related Work": "Prior work on conformal inference has considered two different types of distribution shift [ 33 , 10 ] . In both cases the focus was on environments in which the calibration data is drawn i.i.d. from a single distribution , while the test point comes from a second distribution . In this setting Tibshirani et al. [33] showed that valid prediction sets can be obtained by re-weighting the calibration data using the likelihood ratio between and . However, this requires the conditional distribution of to be constant between training and testing and the likelihood ratio to be either known or very accurately estimated. On the other hand, Cauchois et al. [10] develop methods for forming prediction sets that are valid whenever and are close in -divergence. Similar to our work, they show that if then there exists a conservative value such that The difference between our approach and theirs is twofold. First, while they fix a single conservative value our methods aim to estimate the optimal choice satisfying . This is not possible in the setting of [ 10 ] as they do not observe any data from which the size of the distribution shift can be estimated. Second, while they consider only one training and one testing distribution we work in a fully online setting in which the distribution is allowed to shift continuously over time.",
+        "4.1 Distribution-free results": "In this section we outline the theoretical coverage guarantees of adaptive conformal inference. We will assume throughout that with probability one and is non-decreasing with for all and for all . Our first result shows that over long time intervals adaptive conformal inference obtains the correct coverage frequency irrespective of any assumptions on the data-generating distribution. Lemma 4.1 With probability one we have that , . Proof: Assume by contradiction that with positive probability is such that (the case where is identical). Note that . Thus, with positive probability we may find such that and . However, and thus . We have reached a contradiction. Proposition 4.1 With probability one we have that for all , (5) In particular, Proof: By expanding the recursion defined in ( 2 ) and applying Lemma 4.1 we find that Rearranging this gives the result. Proposition 4.1 puts no constraints on the data generating distribution. One may immediately ask whether these results can be improved by making mild assumptions on the distribution shifts. We argue that without assumptions on the quality of the initialization the answer to this question is negative. To understand this, consider a setting in which there is a single fixed optimal target and assume that Suppose additionally that . 1 1 1 This last assumption is in general only true if and are fit independently of one another. In order to simplify the calculations consider the noiseless update . Intuitively, the noiseless update can be viewed as the average case behaviour of ( 2 ). Now, for any initialization and any there exists a constant such that for all , . So, we have that Repeating this calculation recursively gives that and thus, The comparison of this bound to ( 5 ) is self-evident. The main difference is that we have replaced with . This arises from the fact that is arbitrary and thus is the best possible upper bound on . So, we view Proposition 4.1 as both an agnostic guarantee that shows that our method gives the correct long-term empirical coverage frequency irrespective of the true data generating process, and as an approximately tight bound on the worst-case behaviour immediately after initialization.",
+        "4.2 Performance in a hidden Markov model": "Although we believe Proposition 4.1 is an approximately tight characterization of the behaviour after initialization, we can still ask whether better bounds can be obtained for large time steps. In this section we answer this question positively by showing that if is initialized appropriately and the distribution shift is small, then tighter coverage guarantees can be given. In order to obtain useful results we will make some simplifying assumptions about the data generating process. While we do not expect these assumptions to hold exactly in any real-world setting, we do consider our results to be representative of the true behaviour of adaptive conformal inference and we expect similar results to hold under alternative models. 4.2.1 Setting We model the data as coming from a hidden Markov model. In particular, we let denote the underlying Markov chain for the environment and we assume that conditional on , is an independent sequence with for some collection of distributions . In order to simplify our calculations, we assume additionally that the estimated quantile function and score function do not depend on and we denote them by and . This occurs for example in the split conformal setting with fixed training and calibration sets. In this setting, forms a Markov chain on . We assume that this chain has a unique stationary distribution and that . This implies that is a stationary process and thus will greatly simplify our characterization of the behaviour of . While there is little doubt that the theory can be extended, recall our that main goal is to get useful and simple results. That said, what we really have in mind here is that is sufficiently well-behaved to guarantee that has a limiting stationary distribution. In Section A.5 we give an example where this is indeed provably the case. Lastly, the assumption that is essentially equivalent to assuming that we have been running the algorithm for long enough to exit the initialization phase described in Section 4.1 . 4.2.2 Large deviation bound for the errors Our first observation is that has the correct average value. More precisely, by Proposition 4.1 we have that and since is stationary it follows that . Thus, to understand the deviation of from we simply need to characterize the dependence structure of . We accomplish this in Theorem 4.1 , which gives a large deviation bound on . The idea behind this result is to decompose the dependence in into two parts. First, there is dependence due to the fact that is a function of . In Section A.7 in the Appendix we argue that this dependence induces a negative correlation and thus the errors concentrate around their expectation at a rate no slower than that of an i.i.d. Bernoulli sequence. This gives rise to the first term in ( 6 ), which is what would be obtained by applying Hoeffding’s inequality to an i.i.d. sequence. Second, there is dependence due to the fact that depends on . More specifically, consider a setting in which the distribution of has more variability in some states than others. The goal of adaptive conformal inference is to adapt to the level of variability and thus return larger prediction sets in states where the distribution of is more spread. However, this algorithm is not perfect and as a result there may be some states in which is biased away from . Furthermore, if the environment tends to spend long stretches of time in more variable (or less variable) states this will induce a positive dependence in the errors and cause to deviate from . To control this dependence we use a Bernstein inequality for Markov chains to bound . This gives rise to the second term in ( 6 ). Theorem 4.1 Assume that has non-zero absolute spectral gap . Let Then, (6) A formal proof of this result can be found in Section A.7 . The quality of this concentration inequality will depend critically on the size of the bias terms and . Before proceeding, it is important that we emphasize that the definitions of and are independent of the choice of owing to the fact that is assumed stationary. Now, to understand these quantities, let denote the realized miscoverage level in state obtained by the quantile . Assume that is continuous. This will happen for example when is continuous and is continuously distributed. Then, there exists an optimal value such that . Lemma A.4 in the Appendix shows that if in addition admits a second order Taylor expansion, then Here, the constant will depend on how much differs from the ideal case in which is the true quantile function for . In this case we would have that is the linear function , and . We remark that the term can be seen as a quantitative measurement of the size of the distribution shift in terms of the change in the critical value . Thus, we interpret these results as showing that if the distribution shift is small and , gives reasonable coverage of the distribution of , then will concentrate well around . 4.2.3 Achieving approximate marginal coverage Theorem 4.1 bounds the distance between the average miscoverage rate and the target level over long stretches of time. On the other hand, it provides no information about the marginal coverage frequency at a single time step. The following result shows that if the distribution shift is small, the realized marginal coverage rate will be close to on average. Theorem 4.2 Assume that there exists a constant such that for all and all , Assume additionally that for all there exists such that . Then, (7) Once again we emphasize that ( 7 ) holds for any choice of owing to the fact that is assumed stationary and thus the quantities appearing in the bound are invariant across . Proof of this result can be found in Section A.8 of the Appendix. We remark that the right-hand side of ( 7 ) is minimized by choosing , which gives the inequality As above we have that in the ideal case is a perfect estimate of the quantiles of and thus and . Moreover, we once again have the interpretation that is a quantitative measurement of ",
+        "5 Impact of on the performance": "The performance of all conformal inference methods depends heavily on the design of the conformity score. Previous work has shown how carefully chosen scores or even explicit optimization of the interval width can be used to obtain smaller prediction sets [ 28 , 29 , 20 , 12 , e.g.] . Adaptive conformal inference can work with any conformity score and quantile function and thus can be directly combined with other improvements in conformal inference to obtain shorter intervals. One important caveat here is that the lengths of conformal prediction sets depend directly on the quality of the fitted regression model. Thus, to obtain smaller intervals one should re-fit the model at each time step using the most recent data to build the most accurate predictions. This is exactly what we have done in our experiments in Sections 2.2 and 6 . In addition to this, the choice of can also have a direct effect on the coverage properties of adaptive conformal inference. Theorems 4.1 and 4.2 show that the performance of adaptive conformal inference is controlled by the size of the shift in the optimal parameter across time. Moreover, itself is in one-to-one correspondence with the quantile of . Thus, the coverage properties of adaptive conformal inference depend on how close is to being stationary. For a simple example illustrating the impact of this dependence, note that in Section 2.2 we formed prediction sets using the conformity score An a priori reasonable alternative to this is the unnormalized score However, after a more careful examination it becomes unsurprising that normalization by is critical for obtaining an approximately stationary conformity score and thus leads to much worse coverage properties. Figure 2 shows the local coverage frequency (see ( 4 )) of adaptive conformal inference using . In comparison to Figure 1 the coverage now undergoes much wider swings away from the target level of 0.9. This issue can be partially mitigated by choosing a larger value of that gives greater adaptivity to the algorithm. Figure 2: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of stock market volatility with conformity score . The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of .",
+        "6 Real data example: election night predictions": "During the 2020 US presidential election The Washington Post used conformalized quantile regression (CQR) (see ( 1 ) and Section 1.1 ) to produce county level predictions of the vote total on election night [ 13 ] . Here we replicate the core elements of this method using both fixed and adaptive quantiles. To make the setting precise, let denote the number of votes cast for presidential candidate Joe Biden in the 2020 election in each of approximately counties in the United States. Let denote a set of demographic covariates associated to the th county. In our experiment will include information on the make-up of the county population by ethnicity, age, sex, median income and education (see Section A.6.1 for details). On election night county vote totals were observed as soon as the vote count was completed. If the order in which vote counts completed was uniformly random would be an exchangeable sequence on which we could run standard conformal inference methods. In reality, larger urban counties tend to report results later than smaller rural counties and counties on the east coast of the US report earlier than those on the west coast. Thus, the distribution of can be viewed as drifting throughout election night. Figure 3: Local coverage frequencies of adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for county-level election predictions. Coloured dotted lines show the average coverage across all time points, while the black line indicates the target coverage level of . We apply CQR to predict the county-level vote totals (see Section A.6.2 for details). To replicate the east to west coast bias observed on election night we order the counties by their time zone with eastern time counties appearing first and Hawaiian counties appearing last. Within each time zone counties are ordered uniformly at random. Figure 3 shows the realized local coverage frequency over the most recent 300 counties (see ( 4 )) for the non-adaptive and adaptive conformal methods. We find that the non-adaptive method fails to maintain the desired coverage level, incurring large troughs in its coverage frequency during time zone changes. On the other hand, the adaptive method maintains approximate coverage across all time points with deviations in its local coverage level comparable to what is observed in Bernoulli sequences.",
+        "7 Discussion": "There are still many open problems in this area. The methods we develop are specific to cases where is revealed at each time point. However, there are many settings in which we receive the response in a delayed fashion or in large batches. In addition, our theoretical results in Section 4.2 are limited to a single model for the data generating distribution and the special case where the quantile function is fixed across time. It would be interesting to determine if similar results can be obtained in settings where is fit in an online fashion on the most recent data. Another potential area for improvement is in the choice of the step size . In Section 2.1 we give some heuristic guidelines for choosing based on the size of the distribution shift in the environment. Ideally however we would like to be able to determine adaptively without prior knowledge. Finally, our experimental results are limited to just two domains. Additional work is needed to determine if our methods can successfully protect against a wider variety of real-world distribution shifts.",
+        "8 Acknowledgements": "E.C. was supported by Office of Naval Research grant N00014-20-12157, by the National Science Foundation grants OAC 1934578 and DMS 2032014, by the Army Research Office (ARO) under grant W911NF-17-1-0304, and by the Simons Foundation under award 814641. We thank John Cherian for valuable discussions related to Presidential Election Night 2020 and Lihua Lei for helpful comments on the relationship to online learning.",
+        "References": "[1] Julia Angwin, Jeff Larson, Surya Mattu, and Lauren Kirchner. Machine bias: There’s software used across the country to predict future criminals. and it’s biased against blacks, 2016. URL https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing . [2] Claudine Badue, Rânik Guidolini, Raphael Vivacqua Carneiro, Pedro Azevedo, Vinicius B. Cardoso, Avelino Forechi, Luan Jesus, Rodrigo Berriel, Thiago M. Paixão, Filipe Mutz, Lucas de Paula Veronese, Thiago Oliveira-Santos, and Alberto F. De Souza. Self-driving cars: A survey. Expert Systems with Applications , 165:113816, 2021. ISSN 0957-4174. doi: https://doi.org/10.1016/j.eswa.2020.113816 . URL https://www.sciencedirect.com/science/article/pii/S095741742030628X . [3] Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, and Ryan J. Tibshirani. Predictive inference with the jackknife+. The Annals of Statistics , 49(1):486 – 507, 2021. doi: 10.1214/20-AOS1965 . URL https://doi.org/10.1214/20-AOS1965 . [4] Tim Bollerslev. Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics , 31(3):307–327, 1986. ISSN 0304-4076. doi: https://doi.org/10.1016/0304-4076(86)90063-1 . URL https://www.sciencedirect.com/science/article/pii/0304407686900631 . [5] United States Census Bureau. County characteristics resident population estimates, 2019a. data retrieved from https://www.census.gov/data/tables/time-series/demo/popest/2010s-counties-detail.html . [6] United States Census Bureau. 2015-2019 american community survey 5-year average county-level estimates, 2019b. data retrieved from https://www.ers.usda.gov/data-products/county-level-data-sets/download-data/ . [7] United States Census Bureau. Small area income and poverty estimates: 2019, 2019c. data retrieved from https://www.ers.usda.gov/data-products/county-level-data-sets/download-data/ . [8] Emmanuel J. Candès, Lihua Lei, and Zhimei Ren. Conformalized survival analysis. arXiv preprint , 2021. arXiv:2103.09763. [9] X. Cao, J. Zhang, and H. V. Poor. On the time-varying distributions of online stochastic optimization. In 2019 American Control Conference (ACC) , pages 1494–1500, 2019. doi: 10.23919/ACC.2019.8814889 . [10] Maxime Cauchois, Suyash Gupta, Alnur Ali, and John C. Duchi. Robust validation: Confident predictions even when distributions shift. arXiv preprint , 2020. arXiv:2008.04267. [11] Maxime Cauchois, Suyash Gupta, and John C. Duchi. Knowing what you know: valid and validated confidence sets in multiclass and multilabel prediction. Journal of Machine Learning Research , 22(81):1–42, 2021. URL http://jmlr.org/papers/v22/20-753.html . [12] Haoxian Chen, Ziyi Huang, Henry Lam, Huajie Qian, and Haofeng Zhang. Learning prediction intervals for regression: Generalization and calibration. In Proceedings of The 24th International Conference on Artificial Intelligence and Statistics , volume 130 of Proceedings of Machine Learning Research , pages 820–828. PMLR, 13–15 Apr 2021. [13] John Cherian and Lenny Bronner. How the washington post estimates outstanding votes for the 2020 presidential election. https://elex-models-prod.s3.amazonaws.com/2020-general/write-up/election_model_writeup.pdf , 2020. [14] MIT Election Data and Science Lab. County Presidential Election Returns 2000-2016, 2018. URL https://doi.org/10.7910/DVN/VOQCHQ . [15] Rina Foygel Barber, Emmanuel J Candès, Aaditya Ramdas, and Ryan J Tibshirani. The limits of distribution-free conditional predictive inference. Information and Inference: A Journal of the IMA , 08 2020. ISSN 2049-8772. doi: 10.1093/imaiai/iaaa017 . URL https://doi.org/10.1093/imaiai/iaaa017 . iaaa017. [16] Alexander Gammerman and Vladimir Vovk. Hedging predictions in machine learning. The Computer Journal , 50(2):151–163, 2007. doi: 10.1093/comjnl/bxl065 . [17] Elad Hazan. Introduction to online convex optimization. arXiv preprint , 2019. arXiv:1909.05207. [18] Wassily Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association , 58(301):13–30, 1963. doi: 10.1080/01621459.1963.10500830 . [19] Bai Jiang, Qiang Sun, and Jianqing Fan. Bernstein’s inequality for general markov chains. arXiv preprint , 2020. arXiv:1805.10721. [20] Danijel Kivaranovic, Kory D. Johnson, and Hannes Leeb. Adaptive, distribution-free prediction intervals for deep networks. In Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics , volume 108 of Proceedings of Machine Learning Research , pages 4346–4356. PMLR, 26–28 Aug 2020a. [21] Danijel Kivaranovic, Robin Ristl, Martin Posch, and Hannes Leeb. Conformal prediction intervals for the individual treatment effect. arXiv preprint , 2020b. arXiv:2006.01474. [22] Jing Lei and Larry Wasserman. Distribution-free prediction bands for non-parametric regression. Journal of the Royal Statistical Society: Series B (Statistical Methodology) , 76, 01 2014. doi: 10.1111/rssb.12021 . [23] Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. Distribution-free predictive inference for regression. Journal of the American Statistical Association , 113(523):1094–1111, 2018. doi: 10.1080/01621459.2017.1307116 . URL https://doi.org/10.1080/01621459.2017.1307116 . [24] Lihua Lei and Emmanuel J. Candès. Conformal inference of counterfactuals and individual treatment effects. arXiv preprint , 2021. arXiv:2006.06138. [25] David Leip. Dave leip’s atlas of u.s. presidential elections., 2020. http://uselectionatlas.org . [26] Harris Papadopoulos. Inductive conformal prediction: Theory and application to neural networks. In Tools in Artificial Intelligence, , pages 315–330, 2008. [27] Harris Papadopoulos, Kostas Proedrou, Volodya Vovk, and Alex Gammerman. Inductive confidence machines for regression. In Tapio Elomaa, Heikki Mannila, and Hannu Toivonen, editors, Machine Learning: ECML 2002 , pages 345–356, Berlin, Heidelberg, 2002. Springer Berlin Heidelberg. ISBN 978-3-540-36755-0. [28",
+        "A.1 Connection to online learning": "In Section 2 we motivated the update ( 2 ) as a way to adjust the size of our prediction sets in response to the realized historical miscoverage frequency. Alternatively, one could also derive ( 2 ) as an online gradient descent algorithm with respect to the pinball loss. To be more precise let where we remark that can be thought of as the smallest prediction set containing . Additionally, define the pinball loss and consider the loss . Then, one directly computes that Because the pinball loss is convex, this gradient descent update falls within a well understood class of algorithms that have been extensively studied in the online learning literature (see e.g. [ 17 ] ). A standard analysis may then be to bound the regret of defined as Unfortunately, this notion of regret fails to capture our intuition that is adaptively tracking the moving target . Thus, we make the connection to online gradient descent only in passing and develop alternative theoretical tools in Section 4 .",
+        "A.2 Stock prices": "Figure 4 shows daily open prices for the four stocks considered in Section 2.2 . Figure 4: Daily open prices for the four stocks considered in Section 2.2 .",
+        "A.3 Trajectories of": "In this section we show the realized trajectories of obtained in our experiments from Sections 2.2 and 6 . Figure 5: Realized trajectories of for predicting stock market volatility as outlined in Section 2.2 using update ( 2 ). Figure 6: Realized trajectories of for predicting stock market volatility as outlined in Section 2.2 using update ( 3 ) with . Figure 7: Realized trajectory of for election night forecasting as outlined in Section 6 using update ( 2 ). Figure 8: Realized trajectory of for election night forecasting as outlined in Section 6 using update ( 3 ) with .",
+        "A.4 Coverage for additional stocks": "Figure 9 shows the local coverage level of adaptive and non-adaptive conformal inference for the prediction of market volatility (see Section 2.2 ) for 8 additional stocks/indices. Figure 9: Local coverage frequencies for adaptive conformal (blue), a non-adaptive method that holds fixed (red), and an i.i.d. Bernoulli(0.1) sequence (grey) for the prediction of market volatility. The coloured dotted lines mark the average coverage obtained across all time points, while the black line indicates the target level of .",
+        "A.5 Existence of a stationary distribution for": "In this section we give one simple example in which the Markov chain will have a unique stationary distribution. The setting considered here is the same as the one described in Section 4.2 . Let be initialized with . Assume that is finite. Let be the transition matrix of and assume that for all , . Assume that satisfies . This will hold for common choices of such as and . Finally, assume that for all and all , . This will occur for example when is supported on and is finite valued for all . We claim that in this case has a unique stationary distribution. To prove this it is sufficient to show that this chain is irreducible and has a finite state space. To check that it has a finite state space it is sufficient to show that has a finite state space. We claim that with probability one we have that for all , . To prove this we proceed by induction. The base case is given by our choice of . For the inductive step note that Since is also bounded (see Lemma 4.1 ) this implies that has a finite state space. Finally, the fact that is irreducible follows easily from our assumptions on , , and .",
+        "A.6 Additional information for Section 6": "A.6.1 Dataset description The county-level demographic characteristics used for prediction were the proportion of the total population that fell into each of the following race categories (either alone or in combination): black or African American, American Indian or Alaska Native, Asian, Native Hawaiian or other Pacific islander. In addition to this, we also used the proportion of the total population that was male, of Hispanic origin, and that fell within each of the age ranges 20-29, 30-44, 45-64, and 65+. Demographic information was obtained from 2019 estimates published by the United States Census Bureau and available at [ 5 ] . To supplement these demographic features we also used the median household income and the percentage of individuals with a bachelors degree or higher as covariates. Data on county-level median household incomes was based on 2019 estimates obtained from [ 7 ] . The percentage of individuals with a bachelors degree or higher was computed based on data collected during the years 2015-2019 and published at [ 6 ] . As an aside, we remark that we used 2019 estimates because this was the most recent year for which data was available. Vote counts for the 2016 election were obtained from [ 14 ] , while 2020 election data was taken from [ 25 ] . In total, matching covariate and election vote count data were obtained for 3111 counties. A.6.2 Detailed prediction algorithm Algorithm 1 below outlines the core conformal inference method used to predict election results. An R implementation of this algorithm as well as the core method outlined in Section 2.2 can be found at https://github.com/isgibbs/AdaptiveConformal . Algorithm 1 CQR method for election night prediction Data: Observed sequence of county-level votes counts and covariates and vote counts for the democratic candidate in the previous election . for do Compute the residual for do // We start making predictions once 500 counties have been observed. Randomly split the data into a training set and a calibration set with ; Fit a linear quantile regression model on ; for do Compute the conformity score ; Define the quantile function ; Return the prediction set ;",
+        "A.7 Large deviation bounds for the error sequence": "In this section we prove Theorem 4.1 . So, throughout we define the sequences , , and as in Section 4.2 and we assume that is a stationary Markov chain from which it follows immediately that is also stationary. Additionally, we assume that and are fixed functions such that is non-decreasing with for all and for all . The proof of Theorem 4.1 will rely on the following lemmas. Lemma A.1 Let and be bounded functions such that either 1. is non-increasing and is non-decreasing, 2. or is non-decreasing and is non-increasing. Then, for any random variable The proof of this result is straightforward and can be found in Section A.10 . Lemma A.2 For any and we have that (8) Proof: By conditioning on and on both the left and right-hand side of ( 8 ) we may view these quantities as fixed. Thus, while for readability we do not denote this conditioning explicitly, the following calculations should be read as conditional on and . Then, Recall that is a deterministic function of and . So, we may define the functions and where we emphasize that on the last line and should be viewed as fixed quantities. Now, since is monotonically decreasing in it should be clear that if then is non-increasing (resp. non-decreasing for ) and is non-decreasing (resp. non-increasing for ). So, by Lemma A.1 we have that where the last inequality follows by Hoeffding’s lemma (see Lemma A.5 ). The final result we will need in order to prove Theorem 4.1 is a large deviation bound for Markov chains. Definition A.1 Let be a Markov chain with transition kernel and stationary distribution . Define the inner product space with inner product For any , let Then, we say that has non-zero absolute spectral gap if Theorem A.1 (Theorem 1 in [ 19 ] ) Let be a stationary Markov chain with invariant distribution and non-zero absolute spectral gap . Let be a sequence of functions with and define . Then, for , Finally, we are ready to prove Theorem 4.1 . Proof: [Proof of Theorem 4.1 .] Write (9) (10) By applying lemma A.2 inductively we have that for all , with an identical bound on the left tail. Choosing gives the bound On the other hand, the second term in ( 10 ) can be bounded directly using Theorem A.1 .",
+        "A.8 Approximate marginal coverage": "In this section we prove Theorem 4.2 . Proof: [Proof of Theorem 4.2 ] Our proof follows similar steps to those presented in previous works on stochastic gradient descent under distribution shift [ 9 , 35 ] . First, note that Now recalling that , we find that Thus it follows that where the last inequality follows from Lemma 4.1 . So, re-arranging we get the inequality Finally, since is stationary we may let to get that as claimed.",
+        "A.9 Bounds on and": "In this section we bound the constants and appearing in the statement of Theorem 4.1 . Let and Then, our main result is Lemma A.4 which shows that (11) where the constant depends on how close is to the ideal linear function . Plugging ( 11 ) into Theorem 4.1 gives a concentration inequality for . In particular, suppose we use an optimal stepsize of . Then, combining ( 11 ) with Theorem 4.1 roughly tells us that (12) As a comparison it may be instructive to note that the more naive bound given in Proposition 4.1 can be written as (13) A sharp reader may notice that the naive bound given in ( 13 ) actually goes to 0 faster in than the HMM-based bound shown in ( 12 ). While this is true, the bound ( 13 ) has the highly undesirable property of increasing in , i.e. the bound increases as the size of the distribution shift decreases. On the other hand, the HMM-based bound has the more intuitive property of decreasing with the distribution shift. The only remaining issue is to determine the size of . To provide some insight into this quantity note that there are two main regimes in which we expect to be small: 1. Environments in which the state changes frequently, but is always small. In this case it is reasonable to expect to not be too small and so we anticipate that ( 12 ) will give a reasonable bound. 2. Environments in which the state changes very infrequently. In this case will mix slowly and so we expect to be quite small. Additionally, we also have that a large proportion of the time and thus will also be small. As a result, it is not immediately clear what ( 12 ) tells us about . Below we give one simple example that demonstrates that ( 12 ) can also be a reasonable bound in this instance. Example A.1 Let be the Markov chain with states and transition matrix where is taken to be very close to 1. Let . Then, we have that . Moreover, note that this chain has spectral gap . Thus, ( 12 ) simplifies to (14) In particular, for we find that the error sequence concentrates at a rate of , which is consistent with the behaviour of an i.i.d. Bernoulli sequence. Finally, to understand this restriction on note that given a starting state we expect to contract towards at a rate of and therefore to have that where here we assumed that . Thus, the second term in the maximum in ( 14 ) can be seen as accounting for the rate of covergence of to during the time that the Markov chain is in state and given that starts at some , . We now derive ( 11 ). Lemma A.3 Assume that such that for all and all , Then, for all , , and Furthermore, if we assume that and , then we find that Proof: Fix any . Since is stationary we have that Now note that where on the last line we have applied Lemma 4.1 . The first term above can be bounded as where we additionally have that Whence, and plugging this into our first inequality yields Repeating this argument inductively gives The final part of the lemma follows by sending . Lemma A.4 Assume that for all and , admits the second order Taylor expansion where and . Then, for all and , Furthermore, suppose the assumptions of Lemma A.3 hold and that and , Then , Proof: Fix any . Since is stationary we have that Then, by Taylor expanding we find that The first term above can be further bounded as The desired result follows by repeating this process inductively. Finally, the last part of the Lemma follows by sending and applying the result of Lemma A.3 . As a final aside we remark that in the main text we claimed that in the ideal case where for all this bound can be replaced by This can be justified by using the fact that in this case we have that for all with . The desired result then follows by repeating the argument of Lemma A.4 ."
+      },
+      "raw_ids": {
+        "arxiv_id": "2106.00170v3",
+        "openalex_id": "W3172668605",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3172668605",
+        "s2_id": "445596c40dc421efe2354a340085b43181bea2be"
+      }
+    },
+    {
+      "uid": "oa:W4361012985",
+      "title": "Conformal Prediction: A Gentle Introduction",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates"
+      ],
+      "year": 2023,
+      "venue": "Foundations and Trends® in Machine Learning",
+      "source": "openalex",
+      "doi": "10.1561/2200000101",
+      "arxiv_id": "2107.07511",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1561/2200000101",
+      "pdf_url": "https://arxiv.org/pdf/2107.07511",
+      "abstract": "Black-box machine learning models are now routinely used in high-risk settings, like medical diagnostics, which demand uncertainty quantification to avoid consequential model failures. Conformal prediction (a.k.a. conformal inference) is a user-friendly paradigm for creating statistically rigorous uncertainty sets/intervals for the predictions of such models. Critically, the sets are valid in a distribution-free sense: they possess explicit, non-asymptotic guarantees even without distributional assumptions or model assumptions. One can use conformal prediction with any pre-trained model, such as a neural network, to produce sets that are guaranteed to contain the ground truth with a user-specified probability, such as 90%. It is easy-to-understand, easy-to-use, and general, applying naturally to problems arising in the fields of computer vision, natural language processing, deep reinforcement learning, and so on. This hands-on introduction is aimed to provide the reader a working understanding of conformal prediction and related distribution-free uncertainty quantification techniques with one self-contained document. We lead the reader through practical theory for and examples of conformal prediction and describe its extensions to complex machine learning tasks involving structured outputs, distribution shift, timeseries, outliers, models that abstain, and more. Throughout, there are many explanatory illustrations, examples, and code samples in Python. With each code sample comes a Jupyter notebook implementing the method on a real-data example; the notebooks can be accessed and easily run by following the code footnotes.</>",
+      "tldr": "",
+      "citation_count": 3917,
+      "influential_citation_count": 0,
+      "reference_count": 125,
+      "concepts": [
+        "Conformal map",
+        "Psychology",
+        "Geology",
+        "Mathematics",
+        "Geometry"
+      ],
+      "methods_detected": [
+        "conformal prediction",
+        "reinforcement learning"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4361012985",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4361012985"
+      }
+    },
+    {
+      "uid": "oa:W4380490520",
+      "title": "Conformal prediction beyond exchangeability",
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "year": 2023,
+      "venue": "The Annals of Statistics",
+      "source": "openalex",
+      "doi": "10.1214/23-aos2276",
+      "arxiv_id": "2202.13415",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1214/23-aos2276",
+      "pdf_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-51/issue-2/Conformal-prediction-beyond-exchangeability/10.1214/23-AOS2276.pdf",
+      "abstract": "Conformal prediction is a popular, modern technique for providing valid predictive inference for arbitrary machine learning models. Its validity relies on the assumptions of exchangeability of the data, and symmetry of the given model fitting algorithm as a function of the data. However, exchangeability is often violated when predictive models are deployed in practice. For example, if the data distribution drifts over time, then the data points are no longer exchangeable; moreover, in such settings, we might want to use a nonsymmetric algorithm that treats recent observations as more relevant. This paper generalizes conformal prediction to deal with both aspects: we employ weighted quantiles to introduce robustness against distribution drift, and design a new randomization technique to allow for algorithms that do not treat data points symmetrically. Our new methods are provably robust, with substantially less loss of coverage when exchangeability is violated due to distribution drift or other challenging features of real data, while also achieving the same coverage guarantees as existing conformal prediction methods if the data points are in fact exchangeable. We demonstrate the practical utility of these new tools with simulations and real-data experiments on electricity and election forecasting.",
+      "tldr": "",
+      "citation_count": 1183,
+      "influential_citation_count": 0,
+      "reference_count": 39,
+      "concepts": [
+        "Robustness (evolution)",
+        "Conformal map",
+        "Quantile",
+        "Inference",
+        "Mathematics",
+        "Algorithm",
+        "Concept drift",
+        "Artificial intelligence"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4380490520",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4380490520"
+      }
+    },
+    {
+      "uid": "oa:W4410803261",
+      "title": "Learn then test: Calibrating predictive algorithms to achieve risk control",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates",
+        "Emmanuel J. Candès",
+        "Michael I. Jordan",
+        "Lihua Lei"
+      ],
+      "year": 2025,
+      "venue": "The Annals of Applied Statistics",
+      "source": "openalex",
+      "doi": "10.1214/24-aoas1998",
+      "arxiv_id": "2110.01052",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1214/24-aoas1998",
+      "pdf_url": "https://arxiv.org/pdf/2110.01052",
+      "abstract": "We introduce a framework for calibrating machine learning models to satisfy finite-sample statistical guarantees. Our calibration algorithms work with any model and (unknown) data-generating distribution and do not require retraining. The algorithms address, among other examples, false discovery rate control in multilabel classification, intersection-over-union control in instance segmentation, and simultaneous control of the type-1 outlier error and confidence set coverage in classification or regression. Our main insight is to reframe risk control as multiple hypothesis testing, enabling different mathematical arguments. We demonstrate our algorithms with detailed worked examples in computer vision and tabular medical data. The computer vision experiments demonstrate the utility of our approach in calibrating state-of-the-art predictive architectures that have been deployed widely, such as the detectron2 object detection system.",
+      "tldr": "",
+      "citation_count": 560,
+      "influential_citation_count": 0,
+      "reference_count": 77,
+      "concepts": [
+        "Computer science",
+        "Test (biology)",
+        "Algorithm",
+        "Machine learning",
+        "Artificial intelligence",
+        "Paleontology",
+        "Biology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4410803261",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4410803261"
+      }
+    },
+    {
+      "uid": "oa:W4225602389",
+      "title": "Adaptive Conformal Predictions for Time Series",
+      "authors": [
+        "Margaux Zaffran",
+        "Aymeric Dieuleveut",
+        "Olivier Féron",
+        "Yannig Goude",
+        "Julie Josse"
+      ],
+      "year": 2022,
+      "venue": "International Conference on Machine Learning",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2202.07282",
+      "arxiv_id": "2202.07282",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.mlr.press/v162/zaffran22a.html",
+      "pdf_url": "https://proceedings.mlr.press/v162/zaffran22a/zaffran22a.pdf",
+      "abstract": "Uncertainty quantification of predictive models is crucial in decision-making problems. Conformal prediction is a general and theoretically sound answer. However, it requires exchangeable data, excluding time series. While recent works tackled this issue, we argue that Adaptive Conformal Inference (ACI, Gibbs and Cand{è}s, 2021), developed for distribution-shift time series, is a good procedure for time series with general dependency. We theoretically analyse the impact of the learning rate on its efficiency in the exchangeable and auto-regressive case. We propose a parameter-free method, AgACI, that adaptively builds upon ACI based on online expert aggregation. We lead extensive fair simulations against competing methods that advocate for ACI's use in time series. We conduct a real case study: electricity price forecasting. The proposed aggregation algorithm provides efficient prediction intervals for day-ahead forecasting. All the code and data to reproduce the experiments is made available.",
+      "tldr": "",
+      "citation_count": 399,
+      "influential_citation_count": 0,
+      "reference_count": 38,
+      "concepts": [
+        "Series (stratigraphy)",
+        "Computer science",
+        "Inference",
+        "Time series",
+        "Conformal map",
+        "Dependency (UML)",
+        "Econometrics",
+        "Data mining"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4225602389",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4225602389"
+      }
+    },
+    {
+      "uid": "oa:W4290055968",
+      "title": "Conformal Risk Control",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates",
+        "Adam Fisch",
+        "Lihua Lei",
+        "Tal Schuster"
+      ],
+      "year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2208.02814",
+      "arxiv_id": "2208.02814",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/f3549ef9b5ff520a7e41ff3cc306ab2b-Paper-Conference.pdf",
+      "abstract": "We extend conformal prediction to control the expected value of any monotone loss function. The algorithm generalizes split conformal prediction together with its coverage guarantee. Like conformal prediction, the conformal risk control procedure is tight up to an $\\mathcal{O}(1/n)$ factor. We also introduce extensions of the idea to distribution shift, quantile risk control, multiple and adversarial risk control, and expectations of U-statistics. Worked examples from computer vision and natural language processing demonstrate the usage of our algorithm to bound the false negative rate, graph distance, and token-level F1-score.",
+      "tldr": "",
+      "citation_count": 388,
+      "influential_citation_count": 0,
+      "reference_count": 43,
+      "concepts": [
+        "Conformal map",
+        "Monotone polygon",
+        "Security token",
+        "Quantile",
+        "Control (management)",
+        "Function (biology)",
+        "Graph",
+        "Computer science"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4290055968",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4290055968"
+      }
+    },
+    {
+      "uid": "oa:W4375928767",
+      "title": "Conformal Prediction for Time Series",
+      "authors": [
+        "Chen Xu",
+        "Yao Xie"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source": "openalex",
+      "doi": "10.1109/tpami.2023.3272339",
+      "arxiv_id": "2010.09107",
+      "pmid": "37819805",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/tpami.2023.3272339",
+      "pdf_url": "http://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+      "abstract": "We present a general framework for constructing distribution-free prediction intervals for time series. We establish explicit bounds on the conditional and marginal coverage gaps of estimated prediction intervals, which asymptotically converge to zero under additional assumptions. We also provide similar bounds on the size of set differences between oracle and estimated prediction intervals. To implement this framework, we introduce an efficient algorithm called EnbPI, which utilizes ensemble predictors and is closely related to conformal prediction (CP) but does not require data exchangeability. Unlike other methods, EnbPI avoids data-splitting and is computationally efficient by avoiding retraining, making it scalable for sequentially producing prediction intervals. Extensive simulation and real-data analyses demonstrate the effectiveness of EnbPI compared to existing methods.",
+      "tldr": "",
+      "citation_count": 336,
+      "influential_citation_count": 0,
+      "reference_count": 63,
+      "concepts": [
+        "Series (stratigraphy)",
+        "Scalability",
+        "Prediction interval",
+        "Computer science",
+        "Oracle",
+        "Time series",
+        "Algorithm",
+        "Set (abstract data type)"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4375928767",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4375928767"
+      }
+    },
+    {
+      "uid": "oa:W4404571268",
+      "title": "Theoretical Foundations of Conformal Prediction",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Rina Foygel Barber",
+        "Stephen Bates"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2411.11824",
+      "arxiv_id": "2411.11824",
+      "pmid": "",
+      "pmcid": "",
+      "url": "http://arxiv.org/abs/2411.11824",
+      "pdf_url": "https://arxiv.org/pdf/2411.11824",
+      "abstract": "This book is about conformal prediction and related inferential techniques that build on permutation tests and exchangeability. These techniques are useful in a diverse array of tasks, including hypothesis testing and providing uncertainty quantification guarantees for machine learning systems. Much of the current interest in conformal prediction is due to its ability to integrate into complex machine learning workflows, solving the problem of forming prediction sets without any assumptions on the form of the data generating distribution. Since contemporary machine learning algorithms have generally proven difficult to analyze directly, conformal prediction's main appeal is its ability to provide formal, finite-sample guarantees when paired with such methods. The goal of this book is to teach the reader about the fundamental technical arguments that arise when researching conformal prediction and related questions in distribution-free inference. Many of these proof strategies, especially the more recent ones, are scattered among research papers, making it difficult for researchers to understand where to look, which results are important, and how exactly the proofs work. We hope to bridge this gap by curating what we believe to be some of the most important results in the literature and presenting their proofs in a unified language, with illustrations, and with an eye towards pedagogy.",
+      "tldr": "",
+      "citation_count": 287,
+      "influential_citation_count": 0,
+      "reference_count": 264,
+      "concepts": [
+        "Conformal map",
+        "Geology",
+        "Mathematics",
+        "Geometry"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4404571268",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4404571268"
+      }
+    },
+    {
+      "uid": "oa:W7133239795",
+      "title": "Conformal PID Control for Time Series Prediction",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Emmanuel J. Candès",
+        "Ryan J. Tibshirani"
+      ],
+      "year": 2023,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.52202/075280-1000",
+      "arxiv_id": "2307.16895",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.52202/075280-1000",
+      "pdf_url": "https://doi.org/10.52202/075280-1000",
+      "abstract": "We study the problem of uncertainty quantification for time series prediction, with the goal of providing easy-to-use algorithms with formal guarantees. The algorithms we present build upon ideas from conformal prediction and control theory, are able to prospectively model conformal scores in an online setting, and adapt to the presence of systematic errors due to seasonality, trends, and general distribution shifts. Our theory both simplifies and strengthens existing analyses in online conformal prediction. Experiments on 4-week-ahead forecasting of statewide COVID-19 death counts in the U.S. show an improvement in coverage over the ensemble forecaster used in official CDC communications. We also run experiments on predicting electricity demand, market returns, and temperature using autoregressive, Theta, Prophet, and Transformer models. We provide an extendable codebase for testing our methods and for the integration of new algorithms, data sets, and forecasting rules.",
+      "tldr": "",
+      "citation_count": 274,
+      "influential_citation_count": 0,
+      "reference_count": 35,
+      "concepts": [
+        "Conformal map",
+        "Codebase",
+        "Computer science",
+        "Time series",
+        "Series (stratigraphy)",
+        "Transformer",
+        "Data mining",
+        "Algorithm"
+      ],
+      "methods_detected": [
+        "conformal prediction",
+        "transformer"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7133239795",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7133239795"
+      }
+    },
+    {
+      "uid": "oa:W7133195083",
+      "title": "Uncertainty Quantification over Graph with Conformalized Graph Neural Networks",
+      "authors": [
+        "Kexin Huang",
+        "Ying Jin",
+        "Emmanuel J. Candès",
+        "Jure Leskovec"
+      ],
+      "year": 2023,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.52202/075280-1160",
+      "arxiv_id": "2305.14535",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.52202/075280-1160",
+      "pdf_url": "https://doi.org/10.52202/075280-1160",
+      "abstract": "Graph Neural Networks (GNNs) are powerful machine learning prediction models on graph-structured data. However, GNNs lack rigorous uncertainty estimates, limiting their reliable deployment in settings where the cost of errors is significant. We propose conformalized GNN (CF-GNN), extending conformal prediction (CP) to graph-based models for guaranteed uncertainty estimates. Given an entity in the graph, CF-GNN produces a prediction set/interval that provably contains the true label with pre-defined coverage probability (e.g. 90%). We establish a permutation invariance condition that enables the validity of CP on graph data and provide an exact characterization of the test-time coverage. Moreover, besides valid coverage, it is crucial to reduce the prediction set size/interval length for practical use. We observe a key connection between non-conformity scores and network structures, which motivates us to develop a topology-aware output correction model that learns to update the prediction and produces more efficient prediction sets/intervals. Extensive experiments show that CF-GNN achieves any pre-defined target marginal coverage while significantly reducing the prediction set/interval size by up to 74% over the baselines. It also empirically achieves satisfactory conditional coverage over various raw and network features.",
+      "tldr": "",
+      "citation_count": 195,
+      "influential_citation_count": 0,
+      "reference_count": 47,
+      "concepts": [
+        "Computer science",
+        "Graph",
+        "Artificial intelligence",
+        "Artificial neural network",
+        "Uncertainty quantification",
+        "Algorithm",
+        "Data mining",
+        "Mathematics"
+      ],
+      "methods_detected": [
+        "conformal prediction",
+        "gnn"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7133195083",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7133195083"
+      }
+    },
+    {
+      "uid": "oa:W4417308971",
+      "title": "SAFE: Multitask Failure Detection for Vision-Language-Action Models",
+      "authors": [
+        "Qiao Gu",
+        "Yunpeng Ju",
+        "Shengxiang Sun",
+        "Igor Gilitschenski",
+        "Haruki Nishimura",
+        "Masha Itkina",
+        "Florian Shkurti"
+      ],
+      "year": 2025,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.52202/085713-1337",
+      "arxiv_id": "2506.09937",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.52202/085713-1337",
+      "pdf_url": "https://doi.org/10.52202/085713-1337",
+      "abstract": "While vision-language-action models (VLAs) have shown promising robotic behaviors across a diverse set of manipulation tasks, they achieve limited success rates when deployed on novel tasks out of the box. To allow these policies to safely interact with their environments, we need a failure detector that gives a timely alert such that the robot can stop, backtrack, or ask for help. However, existing failure detectors are trained and tested only on one or a few specific tasks, while generalist VLAs require the detector to generalize and detect failures also in unseen tasks and novel environments. In this paper, we introduce the multitask failure detection problem and propose SAFE, a failure detector for generalist robot policies such as VLAs. We analyze the VLA feature space and find that VLAs have sufficient high-level knowledge about task success and failure, which is generic across different tasks. Based on this insight, we design SAFE to learn from VLA internal features and predict a single scalar indicating the likelihood of task failure. SAFE is trained on both successful and failed rollouts and is evaluated on unseen tasks. SAFE is compatible with different policy architectures. We test it on OpenVLA, $π_0$, and $π_0$-FAST in both simulated and real-world environments extensively. We compare SAFE with diverse baselines and show that SAFE achieves state-of-the-art failure detection performance and the best trade-off between accuracy and detection time using conformal prediction. More qualitative results and code can be found at the project webpage: https://vla-safe.github.io/",
+      "tldr": "",
+      "citation_count": 185,
+      "influential_citation_count": 0,
+      "reference_count": 73,
+      "concepts": [
+        "Computer science",
+        "Task (project management)",
+        "Robot",
+        "Artificial intelligence",
+        "Set (abstract data type)",
+        "Machine learning",
+        "Detector",
+        "Feature (linguistics)"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4417308971",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4417308971"
+      }
+    },
+    {
+      "uid": "oa:W4321177777",
+      "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+      "authors": [
+        "Aadyot Bhatnagar",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Yu Bai"
+      ],
+      "year": 2023,
+      "venue": "International Conference on Machine Learning",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2302.07869",
+      "arxiv_id": "2302.07869",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "pdf_url": "https://proceedings.mlr.press/v202/bhatnagar23a/bhatnagar23a.pdf",
+      "abstract": "We study the problem of uncertainty quantification via prediction sets, in an online setting where the data distribution may vary arbitrarily over time. Recent work develops online conformal prediction techniques that leverage regret minimization algorithms from the online learning literature to learn prediction sets with approximately valid coverage and small regret. However, standard regret minimization could be insufficient for handling changing environments, where performance guarantees may be desired not only over the full time horizon but also in all (sub-)intervals of time. We develop new online conformal prediction methods that minimize the strongly adaptive regret, which measures the worst-case regret over all intervals of a fixed length. We prove that our methods achieve near-optimal strongly adaptive regret for all interval lengths simultaneously, and approximately valid coverage. Experiments show that our methods consistently obtain better coverage and smaller prediction sets than existing methods on real-world tasks, such as time series forecasting and image classification under distribution shift.",
+      "tldr": "",
+      "citation_count": 161,
+      "influential_citation_count": 0,
+      "reference_count": 64,
+      "concepts": [
+        "Regret",
+        "Leverage (statistics)",
+        "Minification",
+        "Computer science",
+        "Online learning",
+        "Time horizon",
+        "Interval (graph theory)",
+        "Conformal map"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4321177777",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4321177777"
+      }
+    },
+    {
+      "uid": "oa:W4306735081",
+      "title": "Conformal prediction under feedback covariate shift for biomolecular design",
+      "authors": [
+        "Clara Fannjiang",
+        "Stephen Bates",
+        "Anastasios N. Angelopoulos",
+        "Jennifer Listgarten",
+        "Michael I. Jordan"
+      ],
+      "year": 2022,
+      "venue": "Proceedings of the National Academy of Sciences",
+      "source": "openalex",
+      "doi": "10.1073/pnas.2204569119",
+      "arxiv_id": "2202.03613",
+      "pmid": "36256807",
+      "pmcid": "9618043",
+      "url": "https://doi.org/10.1073/pnas.2204569119",
+      "pdf_url": "https://doi.org/10.1073/pnas.2204569119",
+      "abstract": "Many applications of machine-learning methods involve an iterative protocol in which data are collected, a model is trained, and then outputs of that model are used to choose what data to consider next. For example, a data-driven approach for designing proteins is to train a regression model to predict the fitness of protein sequences and then use it to propose new sequences believed to exhibit greater fitness than observed in the training data. Since validating designed sequences in the wet laboratory is typically costly, it is important to quantify the uncertainty in the model's predictions. This is challenging because of a characteristic type of distribution shift between the training and test data that arises in the design setting-one in which the training and test data are statistically dependent, as the latter is chosen based on the former. Consequently, the model's error on the test data-that is, the designed sequences-has an unknown and possibly complex relationship with its error on the training data. We introduce a method to construct confidence sets for predictions in such settings, which account for the dependence between the training and test data. The confidence sets we construct have finite-sample guarantees that hold for any regression model, even when it is used to choose the test-time input distribution. As a motivating use case, we use real datasets to demonstrate how our method quantifies uncertainty for the predicted fitness of designed proteins and can therefore be used to select design algorithms that achieve acceptable tradeoffs between high predicted fitness and low predictive uncertainty.",
+      "tldr": "",
+      "citation_count": 146,
+      "influential_citation_count": 0,
+      "reference_count": 67,
+      "concepts": [
+        "Covariate",
+        "Conformal map",
+        "Computer science",
+        "Mathematics",
+        "Machine learning",
+        "Mathematical analysis"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4306735081",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4306735081"
+      }
+    },
+    {
+      "uid": "oa:W4410548472",
+      "title": "Conformal Prediction: A Data Perspective",
+      "authors": [
+        "Xiaofan Zhou",
+        "Baiting Chen",
+        "Yu Gui",
+        "Lu Cheng"
+      ],
+      "year": 2025,
+      "venue": "ACM Computing Surveys",
+      "source": "openalex",
+      "doi": "10.1145/3736575",
+      "arxiv_id": "2410.06494",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1145/3736575",
+      "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3736575",
+      "abstract": "Conformal prediction (CP), a distribution-free uncertainty quantification (UQ) framework, reliably provides valid predictive inference for black-box models. CP constructs prediction sets or intervals that contain the true output with a specified probability. However, modern data science’s diverse modalities, along with increasing data and model complexity, challenge traditional CP methods. These developments have spurred novel approaches to address evolving scenarios. This survey reviews the foundational concepts of CP and recent advancements from a data-centric perspective, including applications to structured, unstructured, and dynamic data. We also discuss the challenges and opportunities CP faces in large-scale data and models.",
+      "tldr": "",
+      "citation_count": 142,
+      "influential_citation_count": 0,
+      "reference_count": 204,
+      "concepts": [
+        "Computer science",
+        "Perspective (graphical)",
+        "Conformal map",
+        "Artificial intelligence",
+        "Data science",
+        "Mathematical analysis",
+        "Mathematics"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4410548472",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4410548472"
+      }
+    },
+    {
+      "uid": "oa:W4310629503",
+      "title": "Adaptive Conformal Prediction for Motion Planning among Dynamic Agents",
+      "authors": [
+        "Anushri Dixit",
+        "Lars Lindemann",
+        "Skylar X. Wei",
+        "Matthew Cleaveland",
+        "George J. Pappas",
+        "Joel W. Burdick"
+      ],
+      "year": 2023,
+      "venue": "Learning for Dynamics and Control",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2212.00278",
+      "arxiv_id": "2212.00278",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.mlr.press/v211/dixit23a.html",
+      "pdf_url": "https://proceedings.mlr.press/v211/dixit23a/dixit23a.pdf",
+      "abstract": "This paper proposes an algorithm for motion planning among dynamic agents using adaptive conformal prediction. We consider a deterministic control system and use trajectory predictors to predict the dynamic agents' future motion, which is assumed to follow an unknown distribution. We then leverage ideas from adaptive conformal prediction to dynamically quantify prediction uncertainty from an online data stream. Particularly, we provide an online algorithm uses delayed agent observations to obtain uncertainty sets for multistep-ahead predictions with probabilistic coverage. These uncertainty sets are used within a model predictive controller to safely navigate among dynamic agents. While most existing data-driven prediction approached quantify prediction uncertainty heuristically, we quantify the true prediction uncertainty in a distribution-free, adaptive manner that even allows to capture changes in prediction quality and the agents' motion. We empirically evaluate of our algorithm on a simulation case studies where a drone avoids a flying frisbee.",
+      "tldr": "",
+      "citation_count": 139,
+      "influential_citation_count": 0,
+      "reference_count": 50,
+      "concepts": [
+        "Leverage (statistics)",
+        "Computer science",
+        "Probabilistic logic",
+        "Trajectory",
+        "Artificial intelligence",
+        "Controller (irrigation)",
+        "Conformal map",
+        "Data mining"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "We consider a deterministic control system and use trajectory predictors to predict the dynamic agents' future motion, which is assumed to follow an unknown distribution."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4310629503",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4310629503"
+      }
+    },
+    {
+      "uid": "oa:W4404609187",
+      "title": "Conformal Prediction for Natural Language Processing: A Survey",
+      "authors": [
+        "Margarida M. Campos",
+        "António Farinhas",
+        "Chrysoula Zerva",
+        "Mário A. T. Figueiredo",
+        "André F. T. Martins"
+      ],
+      "year": 2024,
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "source": "openalex",
+      "doi": "10.1162/tacl_a_00715",
+      "arxiv_id": "2405.01976",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1162/tacl_a_00715",
+      "pdf_url": "https://doi.org/10.1162/tacl_a_00715",
+      "abstract": "The rapid proliferation of large language models and natural language processing (NLP) applications creates a crucial need for uncertainty quantification to mitigate risks such as Hallucinations and to enhance decision-making reliability in critical applications. Conformal prediction is emerging as a theoretically sound and practically useful framework, combining flexibility with strong statistical guarantees. Its model-agnostic and distribution-free nature makes it particularly promising to address the current shortcomings of NLP systems that stem from the absence of uncertainty quantification. This paper provides a comprehensive survey of conformal prediction techniques, their guarantees, and existing applications in NLP, pointing to directions for future research and open challenges.",
+      "tldr": "",
+      "citation_count": 134,
+      "influential_citation_count": 0,
+      "reference_count": 121,
+      "concepts": [
+        "Computer science",
+        "Natural (archaeology)",
+        "Natural language processing",
+        "Conformal map",
+        "Artificial intelligence",
+        "Data science",
+        "Archaeology",
+        "History"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4404609187",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4404609187"
+      }
+    },
+    {
+      "uid": "oa:W4310922851",
+      "title": "Sequential Predictive Conformal Inference for Time Series",
+      "authors": [
+        "Xu, Chen",
+        "Yao Xie"
+      ],
+      "year": 2023,
+      "venue": "International Conference on Machine Learning",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2212.03463",
+      "arxiv_id": "2212.03463",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.mlr.press/v202/xu23r.html",
+      "pdf_url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+      "abstract": "We present a new distribution-free conformal prediction algorithm for sequential data (e.g., time series), called the \\textit{sequential predictive conformal inference} (\\texttt{SPCI}). We specifically account for the nature that time series data are non-exchangeable, and thus many existing conformal prediction algorithms are not applicable. The main idea is to adaptively re-estimate the conditional quantile of non-conformity scores (e.g., prediction residuals), upon exploiting the temporal dependence among them. More precisely, we cast the problem of conformal prediction interval as predicting the quantile of a future residual, given a user-specified point prediction algorithm. Theoretically, we establish asymptotic valid conditional coverage upon extending consistency analyses in quantile regression. Using simulation and real-data experiments, we demonstrate a significant reduction in interval width of \\texttt{SPCI} compared to other existing methods under the desired empirical coverage.",
+      "tldr": "",
+      "citation_count": 130,
+      "influential_citation_count": 0,
+      "reference_count": 29,
+      "concepts": [
+        "Quantile",
+        "Inference",
+        "Prediction interval",
+        "Conformal map",
+        "Series (stratigraphy)",
+        "Consistency (knowledge bases)",
+        "Algorithm",
+        "Computer science"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4310922851",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4310922851"
+      }
+    },
+    {
+      "uid": "oa:W4404710145",
+      "title": "Engression: extrapolation through the lens of distributional regression",
+      "authors": [
+        "Xinwei Shen",
+        "Nicolai Meinshausen"
+      ],
+      "year": 2024,
+      "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+      "source": "openalex",
+      "doi": "10.1093/jrsssb/qkae108",
+      "arxiv_id": "2307.00835",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1093/jrsssb/qkae108",
+      "pdf_url": "https://academic.oup.com/jrsssb/advance-article-pdf/doi/10.1093/jrsssb/qkae108/60827977/qkae108.pdf",
+      "abstract": "Distributional regression aims to estimate the full conditional distribution of a target variable, given covariates. Popular methods include linear and tree ensemble based quantile regression. We propose a neural network-based distributional regression methodology called ‘engression’. An engression model is generative in the sense that we can sample from the fitted conditional distribution and is also suitable for high-dimensional outcomes. Furthermore, we find that modelling the conditional distribution on training data can constrain the fitted function outside of the training support, which offers a new perspective to the challenging extrapolation problem in nonlinear regression. In particular, for ‘preadditive noise’ models, where noise is added to the covariates before applying a nonlinear transformation, we show that engression can successfully perform extrapolation under some assumptions such as monotonicity, whereas traditional regression approaches such as least-squares or quantile regression fall short under the same assumptions. Our empirical results, from both simulated and real data, validate the effectiveness of the engression method. The software implementations of engression are available in both R and Python.",
+      "tldr": "",
+      "citation_count": 119,
+      "influential_citation_count": 0,
+      "reference_count": 84,
+      "concepts": [
+        "Extrapolation",
+        "Quantile regression",
+        "Binomial regression",
+        "Covariate",
+        "Conditional probability distribution",
+        "Mathematics",
+        "Linear regression",
+        "Computer science"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4404710145",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4404710145"
+      }
+    },
+    {
+      "uid": "oa:W7133194121",
+      "title": "Practical Adversarial Multivalid Conformal Prediction",
+      "authors": [
+        "Osbert Bastani",
+        "Varun Gupta",
+        "Christopher Jung",
+        "Georgy Noarov",
+        "Ramya Ramalingam",
+        "Aaron Roth"
+      ],
+      "year": 2022,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.52202/068431-2129",
+      "arxiv_id": "2206.01067",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.52202/068431-2129",
+      "pdf_url": "https://doi.org/10.52202/068431-2129",
+      "abstract": "We give a simple, generic conformal prediction method for sequential prediction that achieves target empirical coverage guarantees against adversarially chosen data. It is computationally lightweight -- comparable to split conformal prediction -- but does not require having a held-out validation set, and so all data can be used for training models from which to derive a conformal score. It gives stronger than marginal coverage guarantees in two ways. First, it gives threshold calibrated prediction sets that have correct empirical coverage even conditional on the threshold used to form the prediction set from the conformal score. Second, the user can specify an arbitrary collection of subsets of the feature space -- possibly intersecting -- and the coverage guarantees also hold conditional on membership in each of these subsets. We call our algorithm MVP, short for MultiValid Prediction. We give both theory and an extensive set of empirical evaluations.",
+      "tldr": "",
+      "citation_count": 118,
+      "influential_citation_count": 0,
+      "reference_count": 22,
+      "concepts": [
+        "Adversarial system",
+        "Computer science",
+        "Artificial intelligence",
+        "Algorithm",
+        "Theoretical computer science",
+        "Key (lock)",
+        "Domain (mathematical analysis)",
+        "Mathematics"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7133194121",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7133194121"
+      }
+    },
+    {
+      "uid": "oa:W1999996900",
+      "title": "Generalized autoregressive conditional heteroskedasticity",
+      "authors": [
+        "Tim Bollerslev"
+      ],
+      "year": 1986,
+      "venue": "Journal of Econometrics",
+      "source": "openalex",
+      "doi": "10.1016/0304-4076(86)90063-1",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/0304-4076(86)90063-1",
+      "pdf_url": "https://www.eeri.eu/documents/wp/EERI_RP_1986_01.pdf",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 29424,
+      "influential_citation_count": 0,
+      "reference_count": 12,
+      "concepts": [
+        "Conditional variance",
+        "Heteroscedasticity",
+        "Autoregressive conditional heteroskedasticity",
+        "Econometrics",
+        "Mathematics",
+        "Autoregressive model",
+        "Autocorrelation",
+        "Generalization"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W1999996900",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1999996900"
+      }
+    },
+    {
+      "uid": "oa:W1553101044",
+      "title": "Algorithmic Learning in a Random World",
+      "authors": [
+        "Vladimir Vovk",
+        "Alex Gammerman",
+        "Glenn Shafer"
+      ],
+      "year": 2005,
+      "venue": "Springer eBooks",
+      "source": "openalex",
+      "doi": "10.1007/b106715",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1007/b106715",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 4254,
+      "influential_citation_count": 0,
+      "reference_count": 1,
+      "concepts": [
+        "Randomness",
+        "Computer science",
+        "Theoretical computer science",
+        "Artificial intelligence",
+        "Mathematics",
+        "Statistics"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W1553101044",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1553101044"
+      }
+    },
+    {
+      "uid": "oa:W2964060211",
+      "title": "Distribution-Free Predictive Inference for Regression",
+      "authors": [
+        "Jing Lei",
+        "Max G’Sell",
+        "Alessandro Rinaldo",
+        "Ryan J. Tibshirani",
+        "Larry Wasserman"
+      ],
+      "year": 2018,
+      "venue": "Journal of the American Statistical Association",
+      "source": "openalex",
+      "doi": "10.1080/01621459.2017.1307116",
+      "arxiv_id": "1604.04173",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1080/01621459.2017.1307116",
+      "pdf_url": "https://arxiv.org/pdf/1604.04173",
+      "abstract": "We develop a general framework for distribution-free predictive inference in regression, using conformal inference. The proposed methodology allows for the construction of a prediction band for the response variable using any estimator of the regression function. The resulting prediction band preserves the consistency properties of the original estimator under standard assumptions, while guaranteeing finite-sample marginal coverage even when these assumptions do not hold. We analyze and compare, both empirically and theoretically, the two major variants of our conformal framework: full conformal inference and split conformal inference, along with a related jackknife method. These methods offer different tradeoffs between statistical accuracy (length of resulting prediction intervals) and computational efficiency. As extensions, we develop a method for constructing valid in-sample prediction intervals called rank-one-out conformal inference, which has essentially the same computational efficiency as split conformal inference. We also describe an extension of our procedures for producing prediction bands with locally varying length, to adapt to heteroscedasticity in the data. Finally, we propose a model-free notion of variable importance, called leave-one-covariate-out or LOCO inference. Accompanying this article is an R package conformalInference that implements all of the proposals we have introduced. In the spirit of reproducibility, all of our empirical results can also be easily (re)generated using this package.",
+      "tldr": "",
+      "citation_count": 2356,
+      "influential_citation_count": 0,
+      "reference_count": 32,
+      "concepts": [
+        "Inference",
+        "Predictive inference",
+        "Fiducial inference",
+        "Estimator",
+        "Covariate",
+        "Statistical inference",
+        "Heteroscedasticity",
+        "Mathematics"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2964060211",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2964060211"
+      }
+    },
+    {
+      "uid": "oa:W2973115103",
+      "title": "Introduction to Online Convex Optimization",
+      "authors": [
+        "Elad Hazan"
+      ],
+      "year": 2016,
+      "venue": "Foundations and Trends® in Optimization",
+      "source": "openalex",
+      "doi": "10.1561/2400000013",
+      "arxiv_id": "1909.05207",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1561/2400000013",
+      "pdf_url": "https://arxiv.org/pdf/1909.05207",
+      "abstract": "This manuscript portrays optimization as a process. In many practical applications the environment is so complex that it is infeasible to lay out a comprehensive theoretical model and use classical algorithmic theory and mathematical optimization. It is necessary as well as beneficial to take a robust approach, by applying an optimization method that learns as one goes along, learning from experience as more aspects of the problem are observed. This view of optimization as a process has become prominent in varied fields and has led to some spectacular success in modeling and systems that are now part of our daily lives.",
+      "tldr": "",
+      "citation_count": 2341,
+      "influential_citation_count": 0,
+      "reference_count": 189,
+      "concepts": [
+        "Computer science",
+        "Process (computing)",
+        "Mathematical optimization",
+        "Optimization problem",
+        "Robust optimization",
+        "Convex optimization",
+        "Artificial intelligence",
+        "Regular polygon"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2973115103",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2973115103"
+      }
+    },
+    {
+      "uid": "oa:W2909676666",
+      "title": "Self-driving cars: A survey",
+      "authors": [
+        "Claudine  Santos Badue",
+        "Rânik Guidolini",
+        "Raphael  Vivacqua Carneiro",
+        "Pedro Azevedo",
+        "Vinicius B. Cardoso",
+        "Avelino Forechi",
+        "Luan F. R. Jesus",
+        "Rodrigo F. Berriel",
+        "Thiago Meireles Paixão",
+        "Filipe Wall Mutz",
+        "Lucas De Paula Veronese",
+        "Thiago Oliveira-Santos"
+      ],
+      "year": 2020,
+      "venue": "Expert Systems with Applications",
+      "source": "openalex",
+      "doi": "10.1016/j.eswa.2020.113816",
+      "arxiv_id": "1901.04407",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.eswa.2020.113816",
+      "pdf_url": "https://arxiv.org/pdf/1901.04407",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 1659,
+      "influential_citation_count": 0,
+      "reference_count": 225,
+      "concepts": [
+        "Self driving",
+        "Autonomy",
+        "Architecture",
+        "Motion planning",
+        "Perception",
+        "Robotics",
+        "Computer science",
+        "Artificial intelligence"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2909676666",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2909676666"
+      }
+    },
+    {
+      "uid": "oa:W2171585602",
+      "title": "A tutorial on conformal prediction",
+      "authors": [
+        "Glenn R. Shafer",
+        "Vladimir Vovk"
+      ],
+      "year": 2007,
+      "venue": "arXiv",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.0706.3188",
+      "arxiv_id": "0706.3188",
+      "pmid": "",
+      "pmcid": "",
+      "url": "http://arxiv.org/abs/0706.3188",
+      "pdf_url": "https://arxiv.org/pdf/0706.3188",
+      "abstract": "Conformal prediction uses past experience to determine precise levels of confidence in new predictions. Given an error probability $ε$, together with a method that makes a prediction $\\hat{y}$ of a label $y$, it produces a set of labels, typically containing $\\hat{y}$, that also contains $y$ with probability $1-ε$. Conformal prediction can be applied to any method for producing $\\hat{y}$: a nearest-neighbor method, a support-vector machine, ridge regression, etc. Conformal prediction is designed for an on-line setting in which labels are predicted successively, each one being revealed before the next is predicted. The most novel and valuable feature of conformal prediction is that if the successive examples are sampled independently from the same distribution, then the successive predictions will be right $1-ε$ of the time, even though they are based on an accumulating dataset rather than on independent datasets. In addition to the model under which successive examples are sampled independently, other on-line compression models can also use conformal prediction. The widely used Gaussian linear model is one of these. This tutorial presents a self-contained account of the theory of conformal prediction and works through several numerical examples. A more comprehensive treatment of the topic is provided in \"Algorithmic Learning in a Random World\", by Vladimir Vovk, Alex Gammerman, and Glenn Shafer (Springer, 2005).",
+      "tldr": "",
+      "citation_count": 1635,
+      "influential_citation_count": 0,
+      "reference_count": 19,
+      "concepts": [
+        "Conformal map",
+        "Computer science",
+        "Gaussian",
+        "Artificial intelligence",
+        "Support vector machine",
+        "Set (abstract data type)",
+        "Line (geometry)",
+        "Algorithm"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2171585602",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2171585602"
+      }
+    },
+    {
+      "uid": "oa:W1499689786",
+      "title": "Inductive Confidence Machines for Regression",
+      "authors": [
+        "Harris Papadopoulos",
+        "Kostas Proedrou",
+        "Volodya Vovk",
+        "Alex Gammerman"
+      ],
+      "year": 2002,
+      "venue": "Lecture notes in computer science",
+      "source": "openalex",
+      "doi": "10.1007/3-540-36755-1_29",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1007/3-540-36755-1_29",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 1000,
+      "influential_citation_count": 0,
+      "reference_count": 11,
+      "concepts": [
+        "Computer science",
+        "Inference",
+        "Regression",
+        "Machine learning",
+        "Artificial intelligence",
+        "Confidence interval",
+        "Inductive bias",
+        "Inductive reasoning"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W1499689786",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1499689786"
+      }
+    },
+    {
+      "uid": "oa:W2943913950",
+      "title": "Predictive inference with the jackknife+",
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "year": 2021,
+      "venue": "The Annals of Statistics",
+      "source": "openalex",
+      "doi": "10.1214/20-aos1965",
+      "arxiv_id": "1905.02928",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1214/20-aos1965",
+      "pdf_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-49/issue-1/Predictive-inference-with-the-jackknife/10.1214/20-AOS1965.pdf",
+      "abstract": "This paper introduces the jackknife+, which is a novel method for constructing predictive confidence intervals. Whereas the jackknife outputs an interval centered at the predicted response of a test point, with the width of the interval determined by the quantiles of leave-one-out residuals, the jackknife+ also uses the leave-one-out predictions at the test point to account for the variability in the fitted regression function. Assuming exchangeable training samples, we prove that this crucial modification permits rigorous coverage guarantees regardless of the distribution of the data points, for any algorithm that treats the training points symmetrically. Such guarantees are not possible for the original jackknife and we demonstrate examples where the coverage rate may actually vanish. Our theoretical and empirical analysis reveals that the jackknife and the jackknife+ intervals achieve nearly exact coverage and have similar lengths whenever the fitting algorithm obeys some form of stability. Further, we extend the jackknife+ to $K$-fold cross validation and similarly establish rigorous coverage properties. Our methods are related to cross-conformal prediction proposed by Vovk (Ann. Math. Artif. Intell. 74 (2015) 9–28) and we discuss connections.",
+      "tldr": "",
+      "citation_count": 807,
+      "influential_citation_count": 0,
+      "reference_count": 31,
+      "concepts": [
+        "Jackknife resampling",
+        "Mathematics",
+        "Quantile",
+        "Inference",
+        "Interval (graph theory)",
+        "Confidence interval",
+        "Statistics",
+        "Stability (learning theory)"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2943913950",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2943913950"
+      }
+    },
+    {
+      "uid": "oa:W3034151283",
+      "title": "Classification with Valid and Adaptive Coverage",
+      "authors": [
+        "Yaniv Romano",
+        "Matteo Sesia",
+        "Emmanuel J. Candès"
+      ],
+      "year": 2020,
+      "venue": "neural information processing systems",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2006.02544",
+      "arxiv_id": "2006.02544",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/244edd7e85dc81602b7615cd705545f5-Abstract.html",
+      "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/244edd7e85dc81602b7615cd705545f5-Paper.pdf",
+      "abstract": "Conformal inference, cross-validation+, and the jackknife+ are hold-out methods that can be combined with virtually any machine learning algorithm to construct prediction sets with guaranteed marginal coverage. In this paper, we develop specialized versions of these techniques for categorical and unordered response labels that, in addition to providing marginal coverage, are also fully adaptive to complex data distributions, in the sense that they perform favorably in terms of approximate conditional coverage compared to alternative methods. The heart of our contribution is a novel conformity score, which we explicitly demonstrate to be powerful and intuitive for classification problems, but whose underlying principle is potentially far more general. Experiments on synthetic and real data demonstrate the practical value of our theoretical guarantees, as well as the statistical advantages of the proposed methods over the existing alternatives.",
+      "tldr": "",
+      "citation_count": 797,
+      "influential_citation_count": 0,
+      "reference_count": 24,
+      "concepts": [
+        "Categorical variable",
+        "Computer science",
+        "Jackknife resampling",
+        "Construct (python library)",
+        "Machine learning",
+        "Artificial intelligence",
+        "Inference",
+        "Data mining"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3034151283",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3034151283"
+      }
+    },
+    {
+      "uid": "oa:W1812676967",
+      "title": "Distribution-free Prediction Bands for Non-parametric Regression",
+      "authors": [
+        "Jing Lei",
+        "Larry Wasserman"
+      ],
+      "year": 2013,
+      "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+      "source": "openalex",
+      "doi": "10.1111/rssb.12021",
+      "arxiv_id": "1203.5422",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1111/rssb.12021",
+      "pdf_url": "https://arxiv.org/pdf/1203.5422",
+      "abstract": "Summary We study distribution-free, non-parametric prediction bands with a focus on their finite sample behaviour. First we investigate and develop different notions of finite sample coverage guarantees. Then we give a new prediction band by combining the idea of ‘conformal prediction’ with non-parametric conditional density estimation. The proposed estimator, called COPS (conformal optimized prediction set), always has a finite sample guarantee. Under regularity conditions the estimator converges to an oracle band at a minimax optimal rate. A fast approximation algorithm and a data-driven method for selecting the bandwidth are developed. The method is illustrated in simulated and real data examples.",
+      "tldr": "",
+      "citation_count": 635,
+      "influential_citation_count": 0,
+      "reference_count": 32,
+      "concepts": [
+        "Nonparametric statistics",
+        "Statistics",
+        "Nonparametric regression",
+        "Econometrics",
+        "Distribution (mathematics)",
+        "Regression",
+        "Mathematics",
+        "Computer science"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W1812676967",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1812676967"
+      }
+    },
+    {
+      "uid": "oa:W2514278201",
+      "title": "Least Ambiguous Set-Valued Classifiers With Bounded Error Levels",
+      "authors": [
+        "Mauricio Sadinle",
+        "Jing Lei",
+        "Larry Wasserman"
+      ],
+      "year": 2018,
+      "venue": "Journal of the American Statistical Association",
+      "source": "openalex",
+      "doi": "10.1080/01621459.2017.1395341",
+      "arxiv_id": "1609.00451",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1080/01621459.2017.1395341",
+      "pdf_url": "https://arxiv.org/pdf/1609.00451",
+      "abstract": "In most classification tasks, there are observations that are ambiguous and therefore difficult to correctly label. Set-valued classifiers output sets of plausible labels rather than a single label, thereby giving a more appropriate and informative treatment to the labeling of ambiguous instances. We introduce a framework for multiclass set-valued classification, where the classifiers guarantee user-defined levels of coverage or confidence (the probability that the true label is contained in the set) while minimizing the ambiguity (the expected size of the output). We first derive oracle classifiers assuming the true distribution to be known. We show that the oracle classifiers are obtained from level sets of the functions that define the conditional probability of each class. Then we develop estimators with good asymptotic and finite sample properties. The proposed estimators build on existing single-label classifiers. The optimal classifier can sometimes output the empty set, but we provide two solutions to fix this issue that are suitable for various practical needs. Supplementary materials for this article are available online.",
+      "tldr": "",
+      "citation_count": 582,
+      "influential_citation_count": 0,
+      "reference_count": 28,
+      "concepts": [
+        "Bounded function",
+        "Mathematics",
+        "Set (abstract data type)",
+        "Artificial intelligence",
+        "Pattern recognition (psychology)",
+        "Computer science",
+        "Algorithm",
+        "Statistics"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2514278201",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2514278201"
+      }
+    },
+    {
+      "uid": "oa:W2922110817",
+      "title": "The limits of distribution-free conditional predictive inference",
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "year": 2020,
+      "venue": "Information and Inference A Journal of the IMA",
+      "source": "openalex",
+      "doi": "10.1093/imaiai/iaaa017",
+      "arxiv_id": "1903.04684",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1093/imaiai/iaaa017",
+      "pdf_url": "https://arxiv.org/pdf/1903.04684",
+      "abstract": "We consider the problem of distribution-free predictive inference, with the goal of producing predictive coverage guarantees that hold conditionally rather than marginally. Existing methods such as conformal prediction offer marginal coverage guarantees, where predictive coverage holds on average over all possible test points, but this is not sufficient for many practical applications where we would like to know that our predictions are valid for a given individual, not merely on average over a population. On the other hand, exact conditional inference guarantees are known to be impossible without imposing assumptions on the underlying distribution. In this work, we aim to explore the space in between these two and examine what types of relaxations of the conditional coverage property would alleviate some of the practical concerns with marginal coverage guarantees while still being possible to achieve in a distribution-free setting.",
+      "tldr": "",
+      "citation_count": 566,
+      "influential_citation_count": 0,
+      "reference_count": 14,
+      "concepts": [
+        "Inference",
+        "Predictive inference",
+        "Conditional probability distribution",
+        "Marginal distribution",
+        "Conditional independence",
+        "Property (philosophy)",
+        "Econometrics",
+        "Computer science"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2922110817",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2922110817"
+      }
+    },
+    {
+      "uid": "oa:W2804464399",
+      "title": "Bernstein’s inequalities for general Markov chains",
+      "authors": [
+        "Bai Jiang",
+        "Qiang Sun",
+        "Jianqing Fan"
+      ],
+      "year": 2026,
+      "venue": "Annales de l Institut Henri Poincaré Probabilités et Statistiques",
+      "source": "openalex",
+      "doi": "10.1214/25-aihp1584",
+      "arxiv_id": "1805.10721",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1214/25-aihp1584",
+      "pdf_url": "https://arxiv.org/pdf/1805.10721",
+      "abstract": "Nous établissons des inégalités de Bernstein pour des fonctions de chaînes de Markov générales (à espace d’états général et possiblement non réversibles). Ces inégalités atteignent des bornes précises pour la variance et englobent l’inégalité classique de Bernstein pour des variables aléatoires indépendantes comme cas particulier. L’analyse principale consiste à borner la norme d’opérateur d’un noyau de transition de Markov perturbé par l’exponentielle de la somme de deux fonctions convexes. L’une correspond à celle qui apparaît dans l’inégalité classique de Bernstein, et l’autre reflète l’influence de la dépendance propre aux chaînes de Markov. Une analyse convexe sur ces deux fonctions permet alors d’établir nos inégalités de Bernstein. Comme applications, nous utilisons ces inégalités pour le problème d’estimation d’intégrale par la méthode de Monte Carlo par chaîne de Markov ainsi que pour l’estimation robuste de la moyenne avec des échantillons dépendants selon une chaîne de Markov, et nous obtenons des bornes de déviation précises que les inégalités précédentes ne permettent pas d’atteindre.",
+      "tldr": "",
+      "citation_count": 48,
+      "influential_citation_count": 0,
+      "reference_count": 49,
+      "concepts": [
+        "Bernstein inequalities",
+        "Markov chain",
+        "Mathematics",
+        "Markov kernel",
+        "Applied mathematics",
+        "Bounding overwatch",
+        "Convex function",
+        "Kernel (algebra)"
+      ],
+      "methods_detected": [
+        "monte carlo"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2804464399",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2804464399"
+      }
+    },
+    {
+      "uid": "oa:W1521746852",
+      "title": "Inductive Conformal Prediction: Theory and Application to Neural Networks",
+      "authors": [
+        "Harris Papadopoulos"
+      ],
+      "year": 2008,
+      "venue": "InTech eBooks",
+      "source": "openalex",
+      "doi": "10.5772/6078",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.5772/6078",
+      "pdf_url": "https://www.intechopen.com/citation-pdf-url/5294",
+      "abstract": "This chapter presented the Inductive Conformal Prediction (ICP) approach for producing confidence measures with predictions and described its application to Neural Networks. ICPs accompany each of their predictions with probabilistically valid measures of confidence. Furthermore, they do not need the relatively large amount of processing time spend by Transductive Conformal Predictors (TCPs) to perform their computations. In fact their computational efficiency is virtually the same with that of their underlying algorithms. The experimental results detailed in Section 5 and in (Papadopoulos et al., 2002a; Papadopoulos et al., 2002b; Papadopoulos et al., 2007) show that the accuracy of ICPs is comparable to that of traditional methods, while the confidence measures they produce are useful in practice. Of course, as a result of removing some examples from the training set to form the calibration set, they sometimes suffer a small, but usually negligible, loss of accuracy from their underlying algorithm. This is not the case, however, for large data sets, which contain enough training examples so that the removal of the calibration examples does not make any difference to the training of the algorithm.",
+      "tldr": "",
+      "citation_count": 315,
+      "influential_citation_count": 0,
+      "reference_count": 16,
+      "concepts": [
+        "Conformal map",
+        "Artificial neural network",
+        "Computer science",
+        "Artificial intelligence",
+        "Mathematics",
+        "Geometry"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W1521746852",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1521746852"
+      }
+    },
+    {
+      "uid": "oa:W3041560869",
+      "title": "Knowing what you know: valid and validated confidence sets in multiclass and multilabel prediction",
+      "authors": [
+        "Maxime Cauchois",
+        "Suyash Gupta",
+        "John C. Duchi"
+      ],
+      "year": 2020,
+      "venue": "Journal of Machine Learning Research",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2004.10181",
+      "arxiv_id": "2004.10181",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://jmlr.org/papers/volume22/20-753/20-753.pdf",
+      "pdf_url": "https://jmlr.org/papers/volume22/20-753/20-753.pdf",
+      "abstract": "We develop conformal prediction methods for constructing valid predictive confidence sets in multiclass and multilabel problems without assumptions on the data generating distribution. A challenge here is that typical conformal prediction methods---which give marginal validity (coverage) guarantees---provide uneven coverage, in that they address easy examples at the expense of essentially ignoring difficult examples. By leveraging ideas from quantile regression, we build methods that always guarantee correct coverage but additionally provide (asymptotically optimal) conditional coverage for both multiclass and multilabel prediction problems. To address the potential challenge of exponentially large confidence sets in multilabel prediction, we build tree-structured classifiers that efficiently account for interactions between labels. Our methods can be bolted on top of any classification model---neural network, random forest, boosted tree---to guarantee its validity. We also provide an empirical evaluation, simultaneously providing new validation methods, that suggests the more robust coverage of our confidence sets.",
+      "tldr": "",
+      "citation_count": 170,
+      "influential_citation_count": 0,
+      "reference_count": 35,
+      "concepts": [
+        "Computer science",
+        "Machine learning",
+        "Artificial intelligence",
+        "Class (philosophy)",
+        "Quantile",
+        "Tree (set theory)",
+        "Regression",
+        "Data mining"
+      ],
+      "methods_detected": [
+        "conformal prediction",
+        "random forest"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3041560869",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3041560869"
+      }
+    },
+    {
+      "uid": "oa:W2117112756",
+      "title": "Hedging Predictions in Machine Learning",
+      "authors": [
+        "Alex Gammerman",
+        "Vladimir Vovk"
+      ],
+      "year": 2007,
+      "venue": "The Computer Journal",
+      "source": "openalex",
+      "doi": "10.1093/comjnl/bxl065",
+      "arxiv_id": "cs/0611011",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1093/comjnl/bxl065",
+      "pdf_url": "https://arxiv.org/pdf/cs/0611011",
+      "abstract": "Recent advances in machine learning make it possible to design efficient prediction algorithms for data sets with huge numbers of parameters. This paper describes a new technique for \"hedging\" the predictions output by many such algorithms, including support vector machines, kernel ridge regression, kernel nearest neighbours, and by many other state-of-the-art methods. The hedged predictions for the labels of new objects include quantitative measures of their own accuracy and reliability. These measures are provably valid under the assumption of randomness, traditional in machine learning: the objects and their labels are assumed to be generated independently from the same probability distribution. In particular, it becomes possible to control (up to statistical fluctuations) the number of erroneous predictions by selecting a suitable confidence level. Validity being achieved automatically, the remaining goal of hedged prediction is efficiency: taking full account of the new objects' features and other available information to produce as accurate predictions as possible. This can be done successfully using the powerful machinery of modern machine learning.",
+      "tldr": "",
+      "citation_count": 172,
+      "influential_citation_count": 0,
+      "reference_count": 23,
+      "concepts": [
+        "Computer science",
+        "Randomness",
+        "Machine learning",
+        "Artificial intelligence",
+        "Reliability (semiconductor)",
+        "Kernel (algebra)",
+        "Kernel method",
+        "Support vector machine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "These measures are provably valid under the assumption of randomness, traditional in machine learning: the objects and their labels are assumed to be generated independently from the same probability distribution."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2117112756",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2117112756"
+      }
+    },
+    {
+      "uid": "oa:W3037622168",
+      "title": "Adaptive, Distribution-Free Prediction Intervals for Deep Networks",
+      "authors": [
+        "Danijel Kivaranovic",
+        "Kory D. Johnson",
+        "Hannes Leeb"
+      ],
+      "year": 2020,
+      "venue": "International Conference on Artificial Intelligence and Statistics",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.1905.10634",
+      "arxiv_id": "1905.10634",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://proceedings.mlr.press/v108/kivaranovic20a.html",
+      "pdf_url": "https://proceedings.mlr.press/v108/kivaranovic20a.html",
+      "abstract": "The machine learning literature contains several constructions for prediction intervals that are intuitively reasonable but ultimately ad-hoc in that they do not come with provable performance guarantees. We present methods from the statistics literature that can be used efficiently with neural networks under minimal assumptions with guaranteed performance. We propose a neural network that outputs three values instead of a single point estimate and optimizes a loss function motivated by the standard quantile regression loss. We provide two prediction interval methods with finite sample coverage guarantees solely under the assumption that the observations are independent and identically distributed. The first method leverages the conformal inference framework and provides average coverage. The second method provides a new, stronger guarantee by conditioning on the observed data. Lastly, our loss function does not compromise the predictive accuracy of the network like other prediction interval methods. We demonstrate the ease of use of our procedures as well as its improvements over other methods on both simulated and real data. As most deep networks can easily be modified by our method to output predictions with valid prediction intervals, its use should become standard practice, much like reporting standard errors along with mean estimates.",
+      "tldr": "",
+      "citation_count": 108,
+      "influential_citation_count": 0,
+      "reference_count": 29,
+      "concepts": [
+        "Prediction interval",
+        "Computer science",
+        "Independent and identically distributed random variables",
+        "Coverage probability",
+        "Artificial neural network",
+        "Artificial intelligence",
+        "Quantile",
+        "Interval (graph theory)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "We provide two prediction interval methods with finite sample coverage guarantees solely under the assumption that the observations are independent and identically distributed."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3037622168",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3037622168"
+      }
+    },
+    {
+      "uid": "oa:W3033524854",
+      "title": "Conformal prediction intervals for the individual treatment effect",
+      "authors": [
+        "Danijel Kivaranovic",
+        "Robin Ristl",
+        "Martin Posch",
+        "Hannes Leeb"
+      ],
+      "year": 2020,
+      "venue": "arXiv",
+      "source": "openalex",
+      "doi": "10.48550/arxiv.2006.01474",
+      "arxiv_id": "2006.01474",
+      "pmid": "",
+      "pmcid": "",
+      "url": "http://arxiv.org/abs/2006.01474",
+      "pdf_url": "https://arxiv.org/pdf/2006.01474",
+      "abstract": "We propose several prediction intervals procedures for the individual treatment effect with either finite-sample or asymptotic coverage guarantee in a non-parametric regression setting, where non-linear regression functions, heteroskedasticity and non-Gaussianity are allowed. The construct the prediction intervals we use the conformal method of Vovk et al. (2005). In extensive simulations, we compare the coverage probability and interval length of our prediction interval procedures. We demonstrate that complex learning algorithms, such as neural networks, can lead to narrower prediction intervals than simple algorithms, such as linear regression, if the sample size is large enough.",
+      "tldr": "",
+      "citation_count": 22,
+      "influential_citation_count": 0,
+      "reference_count": 16,
+      "concepts": [
+        "Prediction interval",
+        "Coverage probability",
+        "Conformal map",
+        "Parametric statistics",
+        "Interval (graph theory)",
+        "Heteroscedasticity",
+        "Regression",
+        "Artificial neural network"
+      ],
+      "methods_detected": [
+        "conformal prediction"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3033524854",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3033524854"
+      }
+    },
+    {
+      "uid": "oa:W2570201534",
+      "title": "Tracking capability of stochastic gradient algorithm with constant gain",
+      "authors": [
+        "Jingyi Zhu",
+        "James C. Spall"
+      ],
+      "year": 2016,
+      "venue": "IEEE Conference on Decision and Control (CDC)",
+      "source": "openalex",
+      "doi": "10.1109/cdc.2016.7798957",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1109/cdc.2016.7798957",
+      "pdf_url": "",
+      "abstract": "The stochastic gradient (SG) method has been widely applied in unconstrained stochastic optimization, and is particularly useful in sequential processing such as online learning. Core SG theories on convergence and asymptotic normality are developed on the basis of a stationary and unique optimizer. However, many real-world applications are often nonstationary in nature. In dynamic control systems and other time-varying problems, the true target parameter and/or the true loss function may drift over time, so there is no convergence per se. When drift occurs, SG with constant gain is often used to keep up with the nonstationary target. Several existing works on the tracking capability of recursive algorithms with a constant gain provide asymptotic stochastic big-O bounds of the tracking error. There are also some finite-iteration error bounds developed under fairly strong assumptions. In contrast, this paper builds a computable tracking error bound for SG, which is useful in both the finite-sample performance and the asymptotic analysis. The case of interest requires the strong convexity of the time-varying loss function, but with a mild restriction imposed on the drift associated with the nonstationary evolution. Our result complements existing big-O bound, and delivers a computable bound for practical use.",
+      "tldr": "",
+      "citation_count": 20,
+      "influential_citation_count": 0,
+      "reference_count": 14,
+      "concepts": [
+        "Constant (computer programming)",
+        "Convergence (economics)",
+        "Upper and lower bounds",
+        "Convexity",
+        "Function (biology)",
+        "Computer science",
+        "Mathematics",
+        "Tracking (education)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2570201534",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2570201534"
+      }
+    },
+    {
+      "uid": "oa:W2972680475",
+      "title": "On the Time-Varying Distributions of Online Stochastic Optimization",
+      "authors": [
+        "Xuanyu Cao",
+        "Junshan Zhang",
+        "H. Vincent Poor"
+      ],
+      "year": 2019,
+      "venue": "Proceedings of the ... American Control Conference/Proceedings of the American Control Conference",
+      "source": "openalex",
+      "doi": "10.23919/acc.2019.8814889",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.23919/acc.2019.8814889",
+      "pdf_url": "",
+      "abstract": "This paper studies online stochastic optimization where the random parameters follow time-varying distributions. In each time slot, after a control variable is determined, a sample drawn from the current distribution is revealed as feedback information. This form of stochastic optimization has broad applications in online learning and signal processing, where the underlying ground-truth is inherently time-varying, e.g., tracking a moving target. Dynamic optimal points are adopted as the performance benchmark to define the regret, as opposed to the static optimal point used in stochastic optimization with fixed distributions. Stochastic optimization with time-varying distributions is examined and a projected stochastic gradient descent algorithm is presented. An upper bound on its regret is established with respect to the drift of the dynamic optima, which measures the variations of the optimal solutions due to the varying distributions. In particular, the algorithm possesses sublinear regret as long as the drift of the optima is sublinear, i.e., the distributions do not vary too drastically. Finally, numerical results are presented to corroborate the efficacy of the proposed algorithm and the derived analytical results.",
+      "tldr": "",
+      "citation_count": 11,
+      "influential_citation_count": 0,
+      "reference_count": 31,
+      "concepts": [
+        "Stochastic optimization",
+        "Regret",
+        "Sublinear function",
+        "Optimization problem",
+        "Mathematical optimization",
+        "Benchmark (surveying)",
+        "Probability distribution",
+        "Stochastic gradient descent"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W2972680475",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2972680475"
+      }
+    }
+  ]
+}

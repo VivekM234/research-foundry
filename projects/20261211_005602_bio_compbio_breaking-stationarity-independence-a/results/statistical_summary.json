@@ -1,0 +1,37 @@
+{
+  "mode": "benchmark_proxy_smoke",
+  "primary_metric": "OOD AUROC",
+  "proposed_method": "Proposed Invariant Method",
+  "comparisons": [
+    {
+      "method": "Classical ERM Baseline",
+      "mean": 0.7997,
+      "std": 0.0425,
+      "ci_low": 0.7645,
+      "ci_high": 0.8273,
+      "cliffs_delta_vs_proposed": 0.44,
+      "raw_p": 0.0625,
+      "holm_adjusted_p": 0.125
+    },
+    {
+      "method": "Published SOTA ERM Baseline",
+      "mean": 0.7586,
+      "std": 0.0401,
+      "ci_low": 0.7249,
+      "ci_high": 0.7889,
+      "cliffs_delta_vs_proposed": 0.92,
+      "raw_p": 0.0625,
+      "holm_adjusted_p": 0.125
+    },
+    {
+      "method": "Proposed Invariant Method",
+      "mean": 0.8271,
+      "std": 0.0246,
+      "ci_low": 0.8064,
+      "ci_high": 0.8443,
+      "cliffs_delta_vs_proposed": 0.0,
+      "raw_p": 1.0,
+      "holm_adjusted_p": 1.0
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "project_slug": "20261211_005602_bio_compbio_breaking-stationarity-independence-a",
+  "title": "Breaking Stationarity & Independence Assumptions in Biomolecules via Stress-Tested Conformal Uncertainty Quantification",
+  "niche": "bio_compbio",
+  "venue": "neurips",
+  "compute_horizon": "1-3 days",
+  "gap": {
+    "gap_id": "GAP-01",
+    "title": "Breaking Stationarity & Independence Assumptions in Biomolecules via Stress-Tested Conformal Uncertainty Quantification",
+    "gap_class": "ASSUMPTION_VIOLATION",
+    "niche": "bio_compbio",
+    "problem_statement": "Across 20 retrieved studies in Bioinformatics, Computational Biology & Healthcare, dominant representation learning formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+    "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over representation learning reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+    "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched representation learning baselines under grouped OOD splits.",
+    "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives and suffer from: random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage.",
+    "supporting_papers": [
+      {
+        "uid": "oa:W3167623480",
+        "bibtex_key": "baptista2021photosensitization",
+        "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+        "authors": [
+          "Maurício S. Baptista",
+          "Jean Cadet",
+          "Alexander Greer",
+          "Andrés H. Thomas"
+        ],
+        "year": 2021,
+        "venue": "Photochemistry and Photobiology",
+        "doi": "10.1111/php.13470",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1111/php.13470",
+        "citation_count": 233
+      },
+      {
+        "uid": "oa:W3119955246",
+        "bibtex_key": "peñajuárez2021transdermal",
+        "title": "Transdermal Delivery Systems for Biomolecules",
+        "authors": [
+          "Ma. Concepción Peña‐Juárez",
+          "Omar Rodrigo Guadarrama-Escobar",
+          "José Juan Escobar‐Chávez"
+        ],
+        "year": 2021,
+        "venue": "Journal of Pharmaceutical Innovation",
+        "doi": "10.1007/s12247-020-09525-2",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1007/s12247-020-09525-2",
+        "citation_count": 116
+      },
+      {
+        "uid": "oa:W3045586750",
+        "bibtex_key": "fischer2020harnessing",
+        "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+        "authors": [
+          "Nicholas G. Fischer",
+          "Eliseu Aldrighi Münchow",
+          "Candan Tamerler",
+          "Marco C. Bottino"
+        ],
+        "year": 2020,
+        "venue": "Journal of Materials Chemistry B",
+        "doi": "10.1039/d0tb01456g",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1039/d0tb01456g",
+        "citation_count": 70
+      },
+      {
+        "uid": "oa:W3206866461",
+        "bibtex_key": "fukuzawa2021fragment",
+        "title": "Fragment molecular orbital calculations for biomolecules",
+        "authors": [
+          "Kaori Fukuzawa",
+          "Shigenori Tanaka"
+        ],
+        "year": 2021,
+        "venue": "Current Opinion in Structural Biology",
+        "doi": "10.1016/j.sbi.2021.08.010",
+        "arxiv_id": "",
+        "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+        "citation_count": 68
+      },
+      {
+        "uid": "pmid:42415666",
+        "bibtex_key": "dack2026membraneassociated",
+        "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+        "authors": [
+          "Chelsea Dack",
+          "Bingkun Li",
+          "Charlie Newell",
+          "Michael J Booth"
+        ],
+        "year": 2026,
+        "venue": "Chembiochem : a European journal of chemical biology",
+        "doi": "10.1002/cbic.70450",
+        "arxiv_id": "",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+        "citation_count": 0
+      }
+    ],
+    "unsolved_assumptions": [
+      "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+      "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+    ],
+    "recommended_datasets": [
+      {
+        "uid": "zenodo:19191037",
+        "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+        "source": "zenodo",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://zenodo.org/records/19191037",
+        "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+        "domains": [],
+        "license_name": "cc-by-4.0",
+        "size_hint": "",
+        "request_procedure": "Direct HTTP/API download.",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "geo:GSE324510",
+        "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+        "source": "ncbi_geo",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+        "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "8 samples (Mus musculus)",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "zenodo:24961258",
+        "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+        "source": "zenodo",
+        "tier": "request_access",
+        "access_model": "free_registration",
+        "url": "https://zenodo.org/records/24961258",
+        "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+        "domains": [],
+        "license_name": "cc-by-4.0",
+        "size_hint": "",
+        "request_procedure": "Request restricted record access via Zenodo custodian form.",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "geo:GSE324509",
+        "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+        "source": "ncbi_geo",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+        "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "17 samples (Mus musculus)",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+        "relevance_score": 1.0
+      }
+    ],
+    "proposed_method_concept": "A dual-objective structural decomposition combining representation learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+    "baselines_to_beat": [
+      "Standard empirical risk / classical baseline (conformal uncertainty quantification)",
+      "Published SOTA representation learning baseline (reproduced with matched compute)",
+      "Domain-adapted / post-hoc temperature-scaled baseline",
+      "Ablated variant removing structural invariance penalty"
+    ],
+    "novelty_score": 0.9,
+    "feasibility_score": 0.9,
+    "rigor_score": 0.91,
+    "overall_score": 0.903,
+    "cliche_flags": [
+      "Deduped against prior project registry"
+    ],
+    "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+    "estimated_compute_days": "6-10 days",
+    "signature": "8ff3a05303aca9bd"
+  },
+  "seed_paper": null,
+  "formal_model": {
+    "summary": "A dual-objective structural decomposition combining representation learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+    "seed_anchoring": "Directly addresses gap archetype ASSUMPTION_VIOLATION without naive backbone concatenation.",
+    "objective_latex": "\\min_{\\theta, \\phi} \\; \\max_{e \\in \\mathcal{E}_{\\text{train}}} \\mathbb{E}_{(x,y,c)\\sim P_e}[\\ell(f_\\theta(z_\\phi(x)), y)] + \\lambda_{\\text{inv}} \\,\\mathcal{I}(z_\\phi(X); C \\mid Y) + \\lambda_{\\text{cal}} \\,\\text{ECE}_{\\alpha}(f_\\theta)",
+    "notation": [
+      {
+        "symbol": "x_i \\in \\mathbb{R}^d",
+        "meaning": "Input clinical/omics/molecular representation for subject or sample i"
+      },
+      {
+        "symbol": "g_i \\in \\mathcal{G}",
+        "meaning": "Grouping key (patient ID, clinical site, sequence homology cluster) enforcing zero split leakage"
+      },
+      {
+        "symbol": "c_i \\in \\mathcal{C}",
+        "meaning": "Measured nuisance/batch/demographic confounders (site, age, assay batch)"
+      },
+      {
+        "symbol": "y_i \\in \\mathcal{Y}",
+        "meaning": "Primary biological or clinical endpoint label"
+      },
+      {
+        "symbol": "\\mathcal{L}_{\\text{task}} + \\lambda_{\\text{inv}}\\mathcal{L}_{\\text{inv}} + \\lambda_{\\text{cal}}\\mathcal{L}_{\\text{cal}}",
+        "meaning": "Joint risk, cross-cohort invariance, and calibration objective"
+      }
+    ],
+    "pseudocode": [
+      "Input: Big-open pretraining corpus D_open, niche/external corpus D_niche, grouped split map G, seeds S={1..5}.",
+      "Step 1 (Leakage Gate): Verify hash(G_train) disjoint from hash(G_val) and hash(G_test); abort if non-empty.",
+      "Step 2 (Representation Anchor): Train deconfounded encoder g_phi + task head f_theta under regime-invariance penalty.",
+      "Step 3 (Adaptive Calibration): Fit finite-sample conformal/temperature calibrator h_psi on held-out calibration split.",
+      "Step 4 (Stress & Perturbation Sweep): Evaluate across shift intensity alpha in [0.0, 0.25, 0.5, 0.75, 1.0] and missingness/adversarial budget.",
+      "Step 5 (Statistical Audit): Compute 5-seed mean, stratified bootstrap 95% CI, paired Wilcoxon p-value vs compute-matched baselines, and Holm-Bonferroni correction."
+    ]
+  },
+  "data_governance_plan": {
+    "datasets_selected": [
+      {
+        "uid": "zenodo:19191037",
+        "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+        "source": "zenodo",
+        "tier": "big_open",
+        "access_model": "instant_download",
+        "url": "https://zenodo.org/records/19191037",
+        "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+        "domains": [],
+        "license_name": "cc-by-4.0",
+        "size_hint": "",
+        "request_procedure": "Direct HTTP/API download.",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "geo:GSE324510",
+        "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+        "source": "ncbi_geo",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+        "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "8 samples (Mus musculus)",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "zenodo:24961258",
+        "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+        "source": "zenodo",
+        "tier": "request_access",
+        "access_model": "free_registration",
+        "url": "https://zenodo.org/records/24961258",
+        "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+        "domains": [],
+        "license_name": "cc-by-4.0",
+        "size_hint": "",
+        "request_procedure": "Request restricted record access via Zenodo custodian form.",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "",
+        "relevance_score": 1.0
+      },
+      {
+        "uid": "geo:GSE324509",
+        "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+        "source": "ncbi_geo",
+        "tier": "niche_open",
+        "access_model": "api_free",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+        "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+        "domains": [],
+        "license_name": "",
+        "size_hint": "17 samples (Mus musculus)",
+        "request_procedure": "",
+        "typical_approval_time": "",
+        "open_proxy_alternative": "",
+        "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+        "relevance_score": 1.0
+      }
+    ],
+    "open_dataset_count": 3,
+    "request_access_count": 1,
+    "dua_and_request_protocol": [
+      {
+        "dataset": "PDAC classical and basal-like subtype inputs: a curated registry",
+        "url": "https://zenodo.org/records/24961258",
+        "access_model": "free_registration",
+        "procedure": "Request restricted record access via Zenodo custodian form.",
+        "approval_time": "",
+        "open_proxy": "Open-tier pilot cohort for Phases 0-2 verification."
+      }
+    ],
+    "leakage_guards": [
+      "Group-aware train/val/test partitioning by patient/entity/site/cluster/temporal boundary (never uniform random row split).",
+      "Automated pre-run SHA-256 fingerprint intersection check asserting zero entity/sequence overlap across splits.",
+      "Fit all scalers, imputers, PCA/batch-correction transforms, and conformal thresholds strictly on training/calibration folds only.",
+      "Mandatory negative-control label/confounder permutation test verifying model drops to chance when true signal is permuted."
+    ],
+    "niche_rigor_rules": [
+      "Strict subject/patient/site/sequence-cluster grouped splitting (zero biological or patient leakage)",
+      "Explicit batch-effect & demographic confounder sensitivity checks + propensity/residual diagnostics",
+      "Cross-cohort external validation (or leave-one-hospital/study-out) + TRIPOD-AI / MIAME reporting alignment",
+      "Dual-tier data strategy: reproducible open-access pilot cohort + credentialed request-access confirmatory protocol (DUA/IRB)"
+    ]
+  },
+  "baseline_matrix": [
+    {
+      "baseline_id": "BASE-01",
+      "name": "Standard empirical risk / classical baseline (conformal uncertainty quantification)",
+      "role": "Primary Literature Anchor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-02",
+      "name": "Published SOTA representation learning baseline (reproduced with matched compute)",
+      "role": "Compute-Matched SOTA Competitor",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-03",
+      "name": "Domain-adapted / post-hoc temperature-scaled baseline",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    },
+    {
+      "baseline_id": "BASE-04",
+      "name": "Ablated variant removing structural invariance penalty",
+      "role": "Mechanism/Calibration Baseline",
+      "tuning_parity": "Identical HPO budget (max 20 Optuna/grid trials on validation split only)",
+      "seed_policy": "Evaluated over identical 5 random seeds as proposed method"
+    }
+  ],
+  "ablation_matrix": [
+    {
+      "ablation_id": "ABL-01",
+      "variant": "Full Proposed Method",
+      "removed_or_altered": "None (reference configuration)",
+      "hypothesis_tested": "Full joint mechanism achieves target primary + calibration + OOD gains"
+    },
+    {
+      "ablation_id": "ABL-02",
+      "variant": "w/o Structural Invariance Penalty (lambda_inv = 0)",
+      "removed_or_altered": "Removes deconfounding / environment invariance regularizer",
+      "hypothesis_tested": "Isolates causal invariance contribution vs raw backbone capacity under OOD/cross-cohort shift"
+    },
+    {
+      "ablation_id": "ABL-03",
+      "variant": "w/o Uncertainty / Conformal Calibration Head",
+      "removed_or_altered": "Replaces calibrated uncertainty wrapper with uncalibrated point logits",
+      "hypothesis_tested": "Quantifies ECE, Brier, and decision-curve utility gains"
+    },
+    {
+      "ablation_id": "ABL-04",
+      "variant": "w/o Niche External/Multi-Tier Training Data (Big-Open Only)",
+      "removed_or_altered": "Restricts training strictly to big-open corpus",
+      "hypothesis_tested": "Measures marginal value of niche/request-access domain grounding"
+    },
+    {
+      "ablation_id": "ABL-05",
+      "variant": "Negative Control (Permuted Primary Targets / Confounder-Only)",
+      "removed_or_altered": "Retains confounder covariates while permuting true signal",
+      "hypothesis_tested": "Falsifies shortcut learning or split leakage (must collapse near random baseline)"
+    }
+  ],
+  "statistical_plan": {
+    "random_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "confidence_interval_method": "Stratified non-parametric bootstrap (B = 2,000 resamples, 95% two-sided CI)",
+    "hypothesis_tests": [
+      "Two-sided paired Wilcoxon signed-rank test across paired folds/seeds (proposed vs strongest baseline)",
+      "Holm-Bonferroni step-down correction across all pairwise baseline & dataset comparisons (family-wise alpha = 0.05)",
+      "Effect size reporting: Cliff's delta + relative error reduction (%) alongside raw p-values"
+    ],
+    "primary_and_secondary_metrics": [
+      "AUPRC & AUROC (stratified by prevalence)",
+      "Calibration / Decision-Curve Net Benefit",
+      "External Cohort / Cross-Site Generalization",
+      "Subgroup Equity (Age/Sex/Ancestry)",
+      "Biological Enrichment / Pathway Validity"
+    ],
+    "failure_and_null_result_protocol": "If null hypothesis H0 is not rejected (corrected p >= 0.05) on external/niche regimes, report exact failure regimes, diagnostic error buckets, and boundary conditions transparently rather than cherry-picking subsets."
+  },
+  "phases": [
+    {
+      "phase_id": "PHASE-0",
+      "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+      "duration_estimate": "Days 1-2 (plus async DUA approval if request-access datasets apply)",
+      "objective": "Download big-open & niche-open corpora (Raw data for Ion mobility mass spectrometry..., GSE324510: Uncovering essential RNA components of..., PDAC classical and basal-like subtype inputs: a...), submit any credentialed request-access DUA applications in parallel using open proxies for immediate smoke tests, and pass deterministic leakage gates.",
+      "prerequisites": [
+        "Clean Python 3.13 environment",
+        "Disk budget verified",
+        "Seed & niche config locked"
+      ],
+      "steps": [
+        "Fetch open datasets via official APIs/scripts into `datasets/raw/` with SHA-256 manifest logging.",
+        "If request-access datasets are included, initiate DUA/registration immediately and wire open proxy path so Phases 1-2 never block.",
+        "Implement grouped/temporal/sequence-clustered split generator ensuring zero entity overlap across train/val/test.",
+        "Run `python experiments/run_phase.py --phase 0` to verify split checksums, missingness statistics, and class/group balance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 0 --project-dir ."
+      ],
+      "acceptance_gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+      "expected_artifacts": [
+        "datasets/manifest.json",
+        "datasets/splits/split_audit.json"
+      ],
+      "failure_recovery": "If primary request-access approval is pending, execute Phases 1-2 on documented open proxy cohort and log pending external transfer."
+    },
+    {
+      "phase_id": "PHASE-1",
+      "name": "Faithful Baseline & Seed Paper Reproduction",
+      "duration_estimate": "Days 2-4",
+      "objective": "Implement and verify Standard empirical risk / classical baseline..., Published SOTA representation learning baseline..., Domain-adapted / post-hoc temperature-scaled... on identical grouped splits and matched hyperparameter budgets across all 5 seeds.",
+      "prerequisites": [
+        "PHASE-0 passed"
+      ],
+      "steps": [
+        "Implement classical/domain baseline + SOTA/seed baseline inside `experiments/baselines/`.",
+        "Verify seed baseline reproduces expected ballpark performance on in-distribution validation split.",
+        "Log compute time (wall-clock, peak RAM/VRAM), point metrics, ECE calibration, and multi-seed variance."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 1 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "All baseline runs complete across 5 seeds with reproducible metrics JSON and zero NaN/diverged runs.",
+      "expected_artifacts": [
+        "results/phase1_baselines.json",
+        "results/checkpoints/phase1/"
+      ],
+      "failure_recovery": "Reduce batch size / enable gradient accumulation or mixed precision; tune LR on validation fold only."
+    },
+    {
+      "phase_id": "PHASE-2",
+      "name": "Core Proposed Method Implementation & Compute-Matched Tuning",
+      "duration_estimate": "Days 4-7",
+      "objective": "Implement the proposed ASSUMPTION_VIOLATION architecture (A dual-objective structural decomposition combining representation learning with residual confounder...) with checkpoint/resume support and bounded HPO strictly matching baseline tuning budgets.",
+      "prerequisites": [
+        "PHASE-1 passed"
+      ],
+      "steps": [
+        "Implement modular structural encoder, invariance/deconfounding objective, and conformal calibration head.",
+        "Execute bounded validation-only hyperparameter sweep (<=20 trials) for invariance and calibration weights.",
+        "Train full 5-seed ensemble with periodic checkpoints so multi-day runs survive interruptions cleanly."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 2 --seeds 11 23 37 53 71"
+      ],
+      "acceptance_gate": "Training converges deterministically; negative-control leakage probe collapses as expected; checkpoints verified.",
+      "expected_artifacts": [
+        "results/phase2_proposed.json",
+        "results/checkpoints/phase2/"
+      ],
+      "failure_recovery": "Inspect loss component magnitudes; apply gradient clipping and cosine warmup if invariance term destabilizes."
+    },
+    {
+      "phase_id": "PHASE-3",
+      "name": "Multi-Regime OOD, Niche Cohort & Adaptive Stress Sweeps",
+      "duration_estimate": "Days 7-10",
+      "objective": "Evaluate generalization across unseen niche datasets, external/request-access cohorts, and progressive perturbation / missing-modality / adaptive-adversary stress sweeps.",
+      "prerequisites": [
+        "PHASE-2 passed"
+      ],
+      "steps": [
+        "Run zero-shot and few-shot transfer evaluation on niche_open / request_access external cohorts.",
+        "Execute stress intensity sweep alpha in {0.0, 0.25, 0.50, 0.75, 1.0} (distribution shift, noise, dropout, or adaptive attack).",
+        "Profile Pareto frontier (task performance vs p99 latency / memory / FLOPs / sample size)."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 3"
+      ],
+      "acceptance_gate": "Full stress-curve & external-cohort JSON tables generated for all baselines and proposed method.",
+      "expected_artifacts": [
+        "results/phase3_stress_ood.json",
+        "paper/figures/ood_stress_curve.csv"
+      ],
+      "failure_recovery": "If external DUA access is still pending, execute leave-one-subset-out + synthetic structural shift and tag DUA pending."
+    },
+    {
+      "phase_id": "PHASE-4",
+      "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+      "duration_estimate": "Days 10-12",
+      "objective": "Execute all 5 ablation variants and mechanistic diagnostics to prove causal attribution of gains.",
+      "prerequisites": [
+        "PHASE-3 passed"
+      ],
+      "steps": [
+        "Run ABL-01 through ABL-05 across identical seeds and splits.",
+        "Perform subgroup error decomposition (worst-decile failure buckets, calibration reliability bins).",
+        "Verify negative-control ABL-05 does not retain spurious predictive accuracy."
+      ],
+      "commands_or_scripts": [
+        "python experiments/run_phase.py --phase 4"
+      ],
+      "acceptance_gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+      "expected_artifacts": [
+        "results/phase4_ablations.json",
+        "paper/figures/ablation_table.csv"
+      ],
+      "failure_recovery": "If any component yields neutral/negative delta, simplify architecture or document honest null effect."
+    },
+    {
+      "phase_id": "PHASE-5",
+      "name": "Statistical Significance, Artifact Packaging & Conference Paper Compilation",
+      "duration_estimate": "Days 12-14",
+      "objective": "Run Holm-Bonferroni & Wilcoxon statistical evaluation, synthesize publication tables/figures, draft paper, and compile PDF via Tectonic.",
+      "prerequisites": [
+        "PHASE-4 passed"
+      ],
+      "steps": [
+        "Run `python experiments/stats_eval.py` to compute paired Wilcoxon p-values, Holm-Bonferroni adjusted q-values, Cliff's delta, and bootstrap CIs.",
+        "Update `results/metrics.json` as the single source of truth for all paper numbers.",
+        "Generate conference paper (`research_foundry draft-paper`) and compile to verified PDF via Tectonic."
+      ],
+      "commands_or_scripts": [
+        "python experiments/stats_eval.py --results-dir results --out results/statistical_summary.json",
+        "python -m research_foundry draft-paper --project-dir . --compile"
+      ],
+      "acceptance_gate": "Zero unresolved LaTeX citations, 100% metrics trace back to `results/statistical_summary.json`, and `paper/main.pdf` compiles cleanly.",
+      "expected_artifacts": [
+        "results/statistical_summary.json",
+        "paper/main.tex",
+        "paper/references.bib",
+        "paper/main.pdf"
+      ],
+      "failure_recovery": "Run `research_foundry compile --project-dir .` to inspect Tectonic diagnostics and citation linter."
+    }
+  ],
+  "risks_and_controls": [
+    {
+      "risk": "Implicit data or entity leakage inflates baseline/proposed scores",
+      "severity": "Critical",
+      "mitigation": "Enforce Phase-0 SHA-256 group overlap assertions and ABL-05 negative-control permutation probe."
+    },
+    {
+      "risk": "Request-access (DUA/IRB) dataset approval delays execution timeline",
+      "severity": "High",
+      "mitigation": "Dual-tier design: submit DUA in Phase 0 while developing/validating full pipeline on open proxy cohorts."
+    },
+    {
+      "risk": "Unfair hyperparameter tuning favoring proposed method over baselines",
+      "severity": "High",
+      "mitigation": "Lock identical max HPO trial count and validation-only selection criteria across all models."
+    },
+    {
+      "risk": "Null result where H0 cannot be rejected under strict OOD shift",
+      "severity": "Medium",
+      "mitigation": "Pre-registered failure analysis protocol converts negative results into rigorous boundary-characterization findings."
+    }
+  ],
+  "novelty_audit": {
+    "project_slug": "20261211_005602_bio_compbio_breaking-stationarity-independence-a",
+    "passed": true,
+    "audit_score": 1.0,
+    "findings": [],
+    "phase_count": 6,
+    "baseline_count": 4,
+    "ablation_count": 5
+  }
+}

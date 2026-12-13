@@ -1,0 +1,30 @@
+{
+  "phase_id": "PHASE-4",
+  "name": "Component-Wise Ablation & Mechanistic Error Decomposition",
+  "status": "completed",
+  "gate": "Every architectural/loss component's marginal delta (with 95% CI) recorded cleanly.",
+  "updated_at": "2026-12-13T00:20:13Z",
+  "ablations": {
+    "ABL-01 Full Proposed": [
+      0.8323,
+      0.7947,
+      0.8339,
+      0.8138,
+      0.8606
+    ],
+    "ABL-02 w/o Invariance": [
+      0.7946,
+      0.73,
+      0.8287,
+      0.8075,
+      0.8377
+    ],
+    "ABL-05 Negative Control": [
+      0.5295,
+      0.4959,
+      0.4981,
+      0.5141,
+      0.4146
+    ]
+  }
+}

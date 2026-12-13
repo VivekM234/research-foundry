@@ -1,0 +1,99 @@
+{
+  "venues": {
+    "ieee": {
+      "name": "IEEE Conference Proceedings (Two-Column)",
+      "documentclass": "IEEEtran",
+      "class_options": "conference",
+      "bibliography_style": "IEEEtran",
+      "page_budget": "8 pages main text + references (2-column)",
+      "citation_style": "numeric",
+      "required_sections": [
+        "Abstract",
+        "Introduction",
+        "Related Work",
+        "Threat/Problem Formulation & Methodology",
+        "Experimental Setup & Data Governance",
+        "Results & Ablation Analysis",
+        "Discussion, Limitations & Threats to Validity",
+        "Conclusion"
+      ],
+      "checklist": [
+        "Explicit problem/system/threat model with notation table",
+        "Reproducible hardware, OS, seed, and hyperparameter table",
+        "Baseline parity & tail/overhead metrics reported",
+        "Verified BibTeX entries with zero unresolved citations"
+      ]
+    },
+    "neurips": {
+      "name": "NeurIPS / ICLR / ICML Machine Learning Conference",
+      "documentclass": "article",
+      "class_options": "10pt",
+      "bibliography_style": "plainnat",
+      "page_budget": "9 pages main text + unlimited references & technical appendix",
+      "citation_style": "author_year",
+      "required_sections": [
+        "Abstract",
+        "Introduction",
+        "Related Work & Positioning Against Common Methodology",
+        "Problem Formalization & Theoretical Grounding",
+        "Proposed Methodology & Experimental Protocol",
+        "Empirical Results, OOD Stress Tests & Ablations",
+        "Limitations, Broader Impact & Conclusion",
+        "Appendix: NeurIPS Paper Checklist & Reproducibility Artifacts"
+      ],
+      "checklist": [
+        "Claim-to-evidence scope & error bars (multi-seed CIs) explicitly documented",
+        "Compute budget, training/eval wall-clock time, and hardware specs listed",
+        "Dataset licenses, split leakage safeguards, and code/artifact availability included",
+        "Limitations section addresses failure modes and assumptions honestly"
+      ]
+    },
+    "acm": {
+      "name": "ACM SIGCONF Conference Proceedings",
+      "documentclass": "acmart",
+      "class_options": "sigconf,nonacm",
+      "bibliography_style": "ACM-Reference-Format",
+      "page_budget": "10-12 pages main text + references + Artifact Appendix",
+      "citation_style": "numeric",
+      "required_sections": [
+        "Abstract",
+        "Introduction",
+        "Background & Related Work",
+        "System / Formal Model & Methodology",
+        "Implementation & Evaluation Setup",
+        "Evaluation Results & Sensitivity Analysis",
+        "Threats to Validity & Ethics",
+        "Conclusion",
+        "Appendix: Artifact Availability & Reproducibility"
+      ],
+      "checklist": [
+        "CCS Concepts & Keywords block populated",
+        "Artifact Availability, Functional, and Reproducibility claims documented",
+        "Statistical variance and overhead measurements reported across workloads"
+      ]
+    },
+    "nature_imrad": {
+      "name": "Nature Methods / PLOS CompBio / Biomedical IMRaD",
+      "documentclass": "article",
+      "class_options": "11pt",
+      "bibliography_style": "unsrtnat",
+      "page_budget": "4,500-6,500 words + Methods + Data/Code Availability",
+      "citation_style": "numeric",
+      "required_sections": [
+        "Abstract",
+        "Introduction",
+        "Results",
+        "Discussion",
+        "Methods",
+        "Data Availability, Access Governance & Ethics Statement",
+        "Code Availability & Reproducibility"
+      ],
+      "checklist": [
+        "Cohort inclusion/exclusion flow and grouped/patient-level split verification",
+        "Batch-effect, confounder, and subgroup fairness diagnostics included",
+        "Open vs credentialed/request-access (DUA/IRB) dataset provenance documented",
+        "Statistical test names, exact sample sizes, correction for multiple testing, and CIs stated"
+      ]
+    }
+  }
+}

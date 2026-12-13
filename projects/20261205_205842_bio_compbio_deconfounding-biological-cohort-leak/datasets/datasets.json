@@ -1,0 +1,271 @@
+{
+  "query": "conformal uncertainty clinical ehr drift",
+  "niche": "bio_compbio",
+  "sources": {
+    "clinicaltrials": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "ncbi_geo": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "rcsb_pdb": {
+      "count": 0,
+      "ok": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "gdc_tcga": {
+      "count": 1,
+      "ok": true,
+      "error": ""
+    },
+    "dryad": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "huggingface": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "physionet": {
+      "count": 0,
+      "ok": true,
+      "error": ""
+    },
+    "zenodo": {
+      "count": 5,
+      "ok": true,
+      "error": ""
+    }
+  },
+  "datasets": [
+    {
+      "uid": "catalog:physionet_mimic_iv",
+      "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+      "source": "curated_registry",
+      "tier": "request_access",
+      "access_model": "credentialed_dua",
+      "url": "https://physionet.org/content/mimiciv/",
+      "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+      "domains": [
+        "bio_compbio",
+        "ai_ml"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+      "typical_approval_time": "3-10 business days",
+      "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+      "download_command": "",
+      "relevance_score": 0.65
+    },
+    {
+      "uid": "catalog:openneuro",
+      "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+      "source": "curated_registry",
+      "tier": "niche_open",
+      "access_model": "instant_download",
+      "url": "https://openneuro.org/",
+      "description": "Markiewicz et al., eLife (2021)",
+      "domains": [
+        "bio_compbio",
+        "ai_ml"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+      "typical_approval_time": "Instant",
+      "open_proxy_alternative": "Self-contained open archive.",
+      "download_command": "",
+      "relevance_score": 0.25
+    },
+    {
+      "uid": "catalog:gdc_tcga_controlled",
+      "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+      "source": "curated_registry",
+      "tier": "request_access",
+      "access_model": "irb_controlled",
+      "url": "https://portal.gdc.cancer.gov/",
+      "description": "Grossman et al., NEJM (2016), NCI GDC",
+      "domains": [
+        "bio_compbio",
+        "ai_ml"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+      "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+      "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+      "download_command": "",
+      "relevance_score": 0.25
+    },
+    {
+      "uid": "catalog:uk_biobank",
+      "name": "UK Biobank Research Analysis Platform",
+      "source": "curated_registry",
+      "tier": "request_access",
+      "access_model": "credentialed_dua",
+      "url": "https://www.ukbiobank.ac.uk/enable-your-research/apply-for-access",
+      "description": "Sudlow et al., PLOS Medicine (2015)",
+      "domains": [
+        "bio_compbio"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Register institutional researcher profile -> submit project scope & ethics/material transfer agreement -> pay/apply for tier access (student fee waivers available).",
+      "typical_approval_time": "4-8 weeks",
+      "open_proxy_alternative": "NHANES (CDC Open), OpenSNP, or NCBI GEO multi-cohort studies.",
+      "download_command": "",
+      "relevance_score": 0.25
+    },
+    {
+      "uid": "catalog:adni_neuroimaging",
+      "name": "Alzheimer's Disease Neuroimaging Initiative (ADNI)",
+      "source": "curated_registry",
+      "tier": "request_access",
+      "access_model": "free_registration",
+      "url": "https://adni.loni.usc.edu/data-samples/access-data/",
+      "description": "Jack et al., JMRI (2008)",
+      "domains": [
+        "bio_compbio",
+        "ai_ml"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Complete online LONI IDA data access application + accept ADNI Data Use Agreement detailing scientific objective.",
+      "typical_approval_time": "1-3 business days",
+      "open_proxy_alternative": "OpenNeuro (open BIDS neuroimaging) or OASIS Brains.",
+      "download_command": "",
+      "relevance_score": 0.25
+    },
+    {
+      "uid": "catalog:huggingface_gated_clinical_eval",
+      "name": "HuggingFace Hub (Open & Gated Datasets)",
+      "source": "curated_registry",
+      "tier": "big_open",
+      "access_model": "api_free",
+      "url": "https://huggingface.co/datasets",
+      "description": "HuggingFace Datasets Hub",
+      "domains": [
+        "ai_ml",
+        "bio_compbio",
+        "systems_sec_robotics",
+        "general_stem"
+      ],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+      "typical_approval_time": "Instant to 24 hours",
+      "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+      "download_command": "",
+      "relevance_score": 0.25
+    },
+    {
+      "uid": "gdc:FM-AD",
+      "name": "FM-AD (Foundation Medicine Adult Cancer Clinical Dataset (FM-AD))",
+      "source": "gdc_tcga",
+      "tier": "request_access",
+      "access_model": "irb_controlled",
+      "url": "https://portal.gdc.cancer.gov/projects/FM-AD",
+      "description": "NCI GDC cohort covering Not Reported, Esophagus, Other endocrine glands and related structures, Stomach, Skin, Unknown, Bladder, Nasopharynx, Vulva, Other and unspecified major salivary glands, Breast, Testis, Pancreas, Trachea, Penis, Retroperitoneum and peritoneum, Rectum, Ureter, Vagina, Other and unspecified female genital organs, Colon, Adrenal gland, Liver and intrahepatic bile ducts, Other and ill-defined sites, Prostate gland, Other and ill-defined digestive organs, Spinal cord, cranial nerves, and other parts of central nervous system, Anus and anal canal, Small intestine, Peripheral nerves and autonomic nervous system, Other and unspecified urinary organs, Thyroid gland, Ovary, Thymus, Cervix uteri, Bronchus and lung, Other and unspecified parts of biliary tract, Heart, mediastinum, and pleura, Uterus, NOS, Kidney, Gallbladder, Eye and adnexa. Open gene counts/clinical metadata + dbGaP controlled BAM/VCF.",
+      "domains": [],
+      "license_name": "",
+      "size_hint": "",
+      "request_procedure": "Open tier via GDC API; controlled raw sequencing via dbGaP Authorized Access + eRA Commons.",
+      "typical_approval_time": "Instant (Open tier); 2-4 weeks (Controlled tier)",
+      "open_proxy_alternative": "GDC Open-Access RNA-seq STAR-Counts & MAFs for FM-AD",
+      "download_command": "",
+      "relevance_score": 0.2
+    },
+    {
+      "uid": "zenodo:24882909",
+      "name": "Clinical and Fetal MRI Maturation Features with Machine Learning for Neurodevelopmental Outcome Prediction in Fetal Ventriculomegaly: An Exploratory Single-Centre Cohort Study",
+      "source": "zenodo",
+      "tier": "big_open",
+      "access_model": "instant_download",
+      "url": "https://zenodo.org/records/24882909",
+      "description": "",
+      "domains": [],
+      "license_name": "cc-by-4.0",
+      "size_hint": "",
+      "request_procedure": "Direct HTTP/API download.",
+      "typical_approval_time": "",
+      "open_proxy_alternative": "",
+      "download_command": "",
+      "relevance_score": 0.2
+    },
+    {
+      "uid": "zenodo:24875380",
+      "name": "MCAtlas (Microbial Clinical Atlas): Curated, evidence-graded records of human-associated microbial taxa and their clinical associations.",
+      "source": "zenodo",
+      "tier": "big_open",
+      "access_model": "instant_download",
+      "url": "https://zenodo.org/records/24875380",
+      "description": "The Microbial Clinical Atlas (MCAtlas) is a curated knowledge base that links human-associated microbial taxa to clinical conditions and outcomes. This deposit contains 100 structured records, each corresponding to a published paper. For each microbial taxon reported in a publication, taxonomic identity is standardized using NCBI Taxonomy. Each reported clin",
+      "domains": [],
+      "license_name": "cc-by-4.0",
+      "size_hint": "",
+      "request_procedure": "Direct HTTP/API download.",
+      "typical_approval_time": "",
+      "open_proxy_alternative": "",
+      "download_command": "",
+      "relevance_score": 0.2
+    },
+    {
+      "uid": "zenodo:24882935",
+      "name": "AURA 2026: A Synthetic Multi-Turn Dataset of AI Agent Authorization with Known Ground Truth",
+      "source": "zenodo",
+      "tier": "big_open",
+      "access_model": "instant_download",
+      "url": "https://zenodo.org/records/24882935",
+      "description": "AURA 2026 is a synthetic, multi-turn tabular dataset of AI agents acting on behalf of users, built to test methods against a known right answer. It contains 7,837 turns from 1,600 simulated sessions of up to five turns each. Every row records the user's request, the scope the agent was granted, adversarial input and situational pressure, whether the agent as",
+      "domains": [],
+      "license_name": "cc-by-4.0",
+      "size_hint": "",
+      "request_procedure": "Direct HTTP/API download.",
+      "typical_approval_time": "",
+      "open_proxy_alternative": "",
+      "download_command": "",
+      "relevance_score": 0.0
+    },
+    {
+      "uid": "zenodo:24875099",
+      "name": "Geminid CMOR, CAMO and EMCCD data for \"The Geminid Meteoroid Stream I: A Size-Resolved Orbital and Flux Synthesis\"",
+      "source": "zenodo",
+      "tier": "big_open",
+      "access_model": "instant_download",
+      "url": "https://zenodo.org/records/24875099",
+      "description": "Geminid meteor data from the Canadian Meteor Orbit Radar (CMOR), the Canadian Automated Meteor Observatory (CAMO) and a two-station electron-multiplying CCD (EMCCD) camera system, used in Kipreos et al. (2026), \"The Geminid Meteoroid Stream I: A Size-Resolved Orbital and Flux Synthesis\" (Icarus, submitted). The CMOR file contains the radiants, geocentric spe",
+      "domains": [],
+      "license_name": "cc-by-4.0",
+      "size_hint": "",
+      "request_procedure": "Direct HTTP/API download.",
+      "typical_approval_time": "",
+      "open_proxy_alternative": "",
+      "download_command": "",
+      "relevance_score": 0.0
+    },
+    {
+      "uid": "zenodo:24878282",
+      "name": "ЭФФЕКТИВНОСТЬ КОМПЛЕКСНОГО МЕСТНОГО ЛЕЧЕНИЯ С ПРИМЕНЕНИЕМ ФОТОДИНАМИЧЕСКОЙ ТЕРАПИИ И ФОТОБИОМОДУЛЯЦИИ ПРИ ПОРАЖЕНИЯХ СЛИЗИСТОЙ ОБОЛОЧКИ ПОЛОСТИ РТА У БОЛЬНЫХ ХРОНИЧЕСКИМ ЛЕЙКОЗОМ",
+      "source": "zenodo",
+      "tier": "big_open",
+      "access_model": "instant_download",
+      "url": "https://zenodo.org/records/24878282",
+      "description": "Поражения слизистой оболочки полости рта у больных хроническим лейкозом связаны с болью, трудностями при приёме пищи, повышенной потребностью в опиоидах и перерывами в противоопухолевой терапии [2]. На фоне иммунодефицита, нейтропении, тромбоцитопении и действия цитостатиков снижается барьерная функция полости рта, развиваются воспаление, некроз и грибковые ",
+      "domains": [],
+      "license_name": "cc-by-4.0",
+      "size_hint": "",
+      "request_procedure": "Direct HTTP/API download.",
+      "typical_approval_time": "",
+      "open_proxy_alternative": "",
+      "download_command": "",
+      "relevance_score": 0.0
+    }
+  ]
+}

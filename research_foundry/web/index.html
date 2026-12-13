@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research Foundry — STEM Discovery &amp; Publication Workbench</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --bg-elev: #0e1523;
+    --card: #121b2d;
+    --card-2: #162238;
+    --border: #22304a;
+    --border-bright: #334a73;
+    --text: #eef3fb;
+    --muted: #8ea0be;
+    --accent: #38bdf8;
+    --indigo: #818cf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body {
+    background-image:
+      radial-gradient(ellipse 900px 420px at 18% -10%, rgba(56, 189, 248, 0.11), transparent 60%),
+      radial-gradient(ellipse 800px 380px at 85% -12%, rgba(129, 140, 248, 0.11), transparent 60%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 16, 27, 0.88);
+    backdrop-filter: blur(10px);
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-title { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-sub { font-size: 0.72rem; color: var(--muted); }
+  .health-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; font-weight: 600; padding: 3px 9px; white-space: nowrap;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--muted);
+  }
+  .pill.ok { border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; background: rgba(16, 185, 129, 0.1); }
+  .pill.info { border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; background: rgba(56, 189, 248, 0.1); }
+  .pill.warn { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; background: rgba(245, 158, 11, 0.1); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+  .dot.busy { background: var(--amber); animation: pulse 1.1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  button {
+    border: 1px solid transparent; border-radius: 8px; padding: 7px 11px; white-space: nowrap;
+    font-family: var(--sans); font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease; color: #05111c; background: var(--accent);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  button.secondary { background: var(--card-2); color: var(--text); border-color: var(--border); }
+  button.secondary:hover { border-color: var(--border-bright); }
+  button.indigo { background: var(--indigo); color: #0b0f1c; }
+  button.emerald { background: var(--emerald); color: #041d15; }
+  button.danger { background: rgba(251, 113, 133, 0.15); color: #fda4af; border-color: rgba(251, 113, 133, 0.4); }
+  button.sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 6px; }
+
+  /* Main Split Shell */
+  .shell { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+  .sidebar {
+    width: 325px; flex-shrink: 0; border-right: 1px solid var(--border);
+    background: rgba(11, 16, 26, 0.78); display: flex; flex-direction: column; min-height: 0;
+  }
+  .sidebar-head { padding: 14px; border-bottom: 1px solid var(--border); }
+  .search-input {
+    width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 0.82rem; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .filter-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--muted); cursor: pointer;
+  }
+  .chip.active { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border-color: rgba(56, 189, 248, 0.45); }
+  .project-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .proj-card {
+    padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); cursor: pointer; transition: all 0.14s ease;
+  }
+  .proj-card:hover { border-color: var(--border-bright); background: var(--card-2); }
+  .proj-card.active {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(18, 27, 45, 0.96));
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+  }
+  .proj-title { font-size: 0.83rem; font-weight: 600; line-height: 1.35; margin-bottom: 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .proj-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.71rem; color: var(--muted); }
+  .tag { padding: 2px 7px; border-radius: 5px; font-weight: 600; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .tag-ai_ml { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; }
+  .tag-bio_compbio { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; }
+  .tag-systems_sec_robotics { background: rgba(56, 189, 248, 0.16); color: #bae6fd; }
+  .tag-general_stem { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+  .mini-progress { height: 4px; border-radius: 99px; background: #0a101b; margin-top: 8px; overflow: hidden; }
+  .mini-progress > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); }
+
+  /* Right Main Workspace */
+  .main-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .workspace-scroll { flex: 1; overflow-y: auto; padding: 20px 24px 28px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(22, 34, 56, 0.92), rgba(14, 21, 35, 0.96));
+    border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 6px 0 8px; font-size: 1.24rem; line-height: 1.32; max-width: 900px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+  .kpi {
+    background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .kpi-label { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val { font-size: 1.12rem; font-weight: 700; margin-top: 3px; font-family: var(--mono); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    background: transparent; color: var(--muted); border: none; border-bottom: 2px solid transparent;
+    border-radius: 0; padding: 10px 14px; font-size: 0.84rem;
+  }
+  .tab-btn:hover { color: var(--text); transform: none; filter: none; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; }
+  .grid-equal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1100px) { .grid-2, .grid-equal, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    min-width: 0; overflow: hidden;
+  }
+  .panel h3 { margin: 0 0 12px; font-size: 0.96rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* Gap Cards & Score Bars */
+  .gap-item {
+    border: 1px solid var(--border); background: var(--bg-elev); border-radius: 10px; padding: 13px 14px; margin-bottom: 10px;
+  }
+  .gap-item.selected { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25); }
+  .score-bar-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+  .sbar-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
+  .sbar { height: 6px; border-radius: 99px; background: #090e18; overflow: hidden; }
+  .sbar > span { display: block; height: 100%; border-radius: 99px; }
+
+  /* 6-Phase Visual Stepper */
+  .stepper { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 1440px) { .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .step-node {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 11px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px; position: relative; min-width: 0;
+  }
+  .step-node.completed { border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.08); }
+  .step-node.smoke_verified { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.08); }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; }
+  .step-name { font-size: 0.79rem; font-weight: 600; line-height: 1.3; }
+
+  /* Tables & Markdown */
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .md-view {
+    background: #0b101b; border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; font-size: 0.86rem; line-height: 1.6; max-height: 560px; overflow-y: auto;
+  }
+  .md-view h1, .md-view h2, .md-view h3 { color: #f8fafc; margin-top: 1.1em; }
+  .md-view code, pre.code-box { font-family: var(--mono); font-size: 0.78rem; background: #070a11; border-radius: 6px; }
+  .md-view code { padding: 2px 5px; color: #93c5fd; }
+  .md-view pre { padding: 12px; overflow-x: auto; border: 1px solid var(--border); }
+  pre.code-box { padding: 12px; border: 1px solid var(--border); max-height: 480px; overflow: auto; white-space: pre-wrap; margin: 0; color: #cbd5e1; }
+
+  iframe.pdf-frame { width: 100%; height: 620px; border: 1px solid var(--border); border-radius: 10px; background: #0b101b; display: block; }
+  body.modal-open iframe.pdf-frame { visibility: hidden; }
+
+  /* Bottom Console Drawer */
+  .console-drawer {
+    border-top: 1px solid var(--border); background: #080b12; flex-shrink: 0;
+    display: flex; flex-direction: column; transition: height 0.18s ease;
+  }
+  .console-drawer.collapsed { height: 38px; }
+  .console-drawer.open { height: 220px; }
+  .console-drawer.tall { height: 390px; }
+  .console-bar {
+    height: 38px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; border-bottom: 1px solid rgba(34, 48, 74, 0.5); font-size: 0.8rem;
+  }
+  .console-body {
+    flex: 1; overflow-y: auto; padding: 10px 16px; font-family: var(--mono);
+    font-size: 0.78rem; white-space: pre-wrap; color: #cbd5e1; margin: 0;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4, 7, 14, 0.75); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 40; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 580px; background: var(--card); border: 1px solid var(--border-bright);
+    border-radius: 14px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 1.1rem; }
+  label.fld { display: block; font-size: 0.78rem; color: var(--muted); margin: 11px 0 5px; }
+  input.fld, select.fld {
+    width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: #090e18; color: var(--text); font-size: 0.84rem;
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .toast {
+    position: fixed; right: 20px; bottom: 52px; background: #142138; border: 1px solid var(--accent);
+    color: var(--text); padding: 10px 14px; border-radius: 9px; font-size: 0.82rem; z-index: 60;
+    display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+  <!-- Top Command Header -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#132238" stroke="#38bdf8" stroke-opacity="0.45"/>
+        <circle cx="16" cy="16" r="4" fill="#38bdf8"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(28 16 16)" stroke="#818cf8" stroke-width="1.6"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(-28 16 16)" stroke="#34d399" stroke-width="1.6"/>
+      </svg>
+      <div>
+        <div class="brand-title">Research Foundry <span style="color:var(--accent);font-weight:500;">Workbench</span></div>
+        <div class="brand-sub">100% Free STEM Gap Discovery &middot; Multi-Day Methodologies &middot; Tectonic Publication Studio</div>
+      </div>
+    </div>
+
+    <div class="health-strip" id="health-strip">
+      <span class="pill info">Loading health...</span>
+    </div>
+
+    <div class="top-actions">
+      <button onclick="openModal('niche')">+ New Niche Hunt</button>
+      <button class="indigo" onclick="openModal('paper')">+ Dissect Seed Paper</button>
+      <button class="secondary" onclick="openModal('datasets')">Hunt Datasets</button>
+      <button class="secondary" onclick="runSimple('check-env')">Check Env</button>
+      <button class="danger" id="stop-btn" onclick="stopJob()" style="display:none;">Stop Job</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="shell">
+    <!-- Sidebar: Project Portfolio -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <input id="proj-search" class="search-input" placeholder="Filter projects by title, niche, gap..." oninput="renderSidebar()" />
+        <div class="filter-row">
+          <span class="chip active" onclick="setFilter('all', this)">All</span>
+          <span class="chip" onclick="setFilter('ai_ml', this)">AI/ML</span>
+          <span class="chip" onclick="setFilter('bio_compbio', this)">Bio/Med</span>
+          <span class="chip" onclick="setFilter('systems_sec_robotics', this)">Systems/Sec</span>
+        </div>
+      </div>
+      <div class="project-list" id="project-list"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-pane">
+      <div class="workspace-scroll" id="workspace">
+        <div class="panel" style="text-align:center;padding:48px 24px;">
+          <h2>Select a project on the left or start a new STEM discovery run</h2>
+          <p style="color:var(--muted);max-width:520px;margin:8px auto 18px;">
+            Research Foundry crawls OpenAlex, Semantic Scholar, arXiv, Crossref, Europe PMC, PubMed, DBLP, bioRxiv, and multi-tier open/DUA datasets to synthesize falsifiable methodologies and compile verified LaTeX papers.
+          </p>
+          <button onclick="openModal('niche')">Launch Your First Niche Hunt</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Live Console Drawer -->
+      <div class="console-drawer open" id="console-drawer">
+        <div class="console-bar" onclick="toggleConsoleSize()">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="dot" id="status-dot"></span>
+            <strong id="status-text">Idle</strong>
+            <span id="status-exit" style="color:var(--muted);font-family:var(--mono);font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex;gap:8px;" onclick="event.stopPropagation()">
+            <button class="secondary sm" onclick="setConsoleMode('collapsed')">Minimize</button>
+            <button class="secondary sm" onclick="setConsoleMode('open')">Standard</button>
+            <button class="secondary sm" onclick="setConsoleMode('tall')">Expand</button>
+          </div>
+        </div>
+        <pre class="console-body" id="terminal">Connecting to Research Foundry server...</pre>
+      </div>
+    </main>
+  </div>
+
+  <!-- Launcher Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 id="modal-title">New Research Run</h2>
+        <button class="secondary sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const STATE = {
+  projects: [],
+  activeSlug: null,
+  activeDetail: null,
+  activeTab: 'overview',
+  nicheFilter: 'all',
+  wasRunning: false,
+};
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function setConsoleMode(mode) {
+  const d = document.getElementById('console-drawer');
+  d.className = 'console-drawer ' + mode;
+}
+
+function toggleConsoleSize() {
+  const d = document.getElementById('console-drawer');
+  if (d.classList.contains('collapsed')) setConsoleMode('open');
+  else if (d.classList.contains('open')) setConsoleMode('tall');
+  else setConsoleMode('collapsed');
+}
+
+async function loadHealth() {
+  try {
+    const res = await fetch('/api/health');
+    const h = await res.json();
+    const strip = document.getElementById('health-strip');
+    const pills = [];
+    pills.push(`<span class="pill ${h.tectonic ? 'ok' : 'warn'}"><span class="dot"></span>${h.tectonic ? 'Tectonic Ready' : 'Tectonic Missing'}</span>`);
+    pills.push(`<span class="pill info">${h.project_count} Projects</span>`);
+    if (h.backends?.claude_cli) pills.push(`<span class="pill ok">Claude CLI Ready</span>`);
+    if (Array.isArray(h.backends?.lmstudio) && h.backends.lmstudio.length) pills.push(`<span class="pill ok">LM Studio (${h.backends.lmstudio.length})</span>`);
+    if (Array.isArray(h.backends?.ollama) && h.backends.ollama.length) pills.push(`<span class="pill ok">Ollama (${h.backends.ollama.length})</span>`);
+    strip.innerHTML = pills.join('');
+  } catch (e) {}
+}
+
+async function refreshProjects(selectSlug = null) {
+  const res = await fetch('/api/projects');
+  STATE.projects = await res.json();
+  renderSidebar();
+  const target = selectSlug || STATE.activeSlug || (STATE.projects[0] ? STATE.projects[0].slug : null);
+  if (target) await selectProject(target);
+}
+
+function setFilter(f, el) {
+  STATE.nicheFilter = f;
+  document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const q = (document.getElementById('proj-search').value || '').toLowerCase();
+  const list = document.getElementById('project-list');
+  const filtered = STATE.projects.filter(p => {
+    if (STATE.nicheFilter !== 'all' && p.niche !== STATE.nicheFilter) return false;
+    if (!q) return true;
+    return `${p.title} ${p.slug} ${p.niche} ${p.gap_class}`.toLowerCase().includes(q);
+  });
+  if (!filtered.length) {
+    list.innerHTML = '<div style="padding:18px;color:var(--muted);font-size:0.82rem;text-align:center;">No matching projects.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(p => {
+    const doneCount = (p.phases || []).filter(ph => ph.status === 'completed' || ph.status === 'smoke_verified').length;
+    const pct = Math.round((doneCount / 6) * 100);
+    return `
+      <div class="proj-card ${p.slug === STATE.activeSlug ? 'active' : ''}" onclick="selectProject('${esc(p.slug)}')">
+        <div class="proj-title">${esc(p.title)}</div>
+        <div class="proj-meta">
+          <span class="tag tag-${esc(p.niche)}">${esc(p.niche)}</span>
+          <span>${esc((p.venue || '').toUpperCase())}</span>
+          <span style="color:${p.has_pdf ? 'var(--emerald)' : 'var(--muted)'};">${p.has_pdf ? 'PDF Ready' : 'Draft'}</span>
+        </div>
+        <div class="mini-progress" title="${doneCount}/6 phases verified"><div style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+}
+
+async function selectProject(slug) {
+  STATE.activeSlug = slug;
+  renderSidebar();
+  const res = await fetch('/api/project?slug=' + encodeURIComponent(slug));
+  if (!res.ok) return;
+  STATE.activeDetail = await res.json();
+  renderWorkspace();
+}
+
+function switchTab(tab) {
+  STATE.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+}
+
+function renderGapSvgChart(gaps) {
+  if (!gaps.length) return '';
+  const rowH = 34;
+  const height = gaps.length * rowH + 28;
+  const bars = gaps.map((g, i) => {
+    const y = i * rowH + 18;
+    const ov = Math.round((g.overall_score || 0) * 100);
+    const w = Math.max(8, Math.round((g.overall_score || 0) * 260));
+    const color = i === 0 ? '#34d399' : '#38bdf8';
+    return `
+      <text x="0" y="${y + 12}" fill="#cbd5e1" font-size="11" font-family="Consolas, monospace">${esc(g.gap_id)}</text>
+      <rect x="88" y="${y}" width="260" height="16" rx="4" fill="#090e18" stroke="#1e293b"/>
+      <rect x="88" y="${y}" width="${w}" height="16" rx="4" fill="${color}" fill-opacity="0.85"/>
+      <text x="${94 + w}" y="${y + 12}" fill="#e2e8f0" font-size="11" font-family="Consolas, monospace">${ov}%</text>`;
+  }).join('');
+  return `<svg width="100%" viewBox="0 0 410 ${height}" role="img" aria-label="Gap scores chart">${bars}</svg>`;
+}
+
+function renderOodSvgChart(curve) {
+  if (!curve || !curve.length) return '<div style="color:var(--muted);font-size:0.82rem;">Run Phase 3 or Run Phases 0–5 to generate the OOD Stress Degradation Curve.</div>';
+  const W = 440, H = 190, padL = 42, padR = 16, padT = 18, padB = 30;
+  const xFor = i => padL + (i / Math.max(1, curve.length - 1)) * (W - padL - padR);
+  const yFor = v => H - padB - Math.max(0, Math.min(1, v)) * (H - padT - padB);
+  const ptsBase = curve.map((c, i) => `${xFor(i)},${yFor(c.sota_erm_mean)}`).join(' ');
+  const ptsProp = curve.map((c, i) => `${xFor(i)},${yFor(c.proposed_mean)}`).join(' ');
+  const dots = curve.map((c, i) => `
+    <circle cx="${xFor(i)}" cy="${yFor(c.sota_erm_mean)}" r="3.5" fill="#fb7185"/>
+    <circle cx="${xFor(i)}" cy="${yFor(c.proposed_mean)}" r="3.5" fill="#34d399"/>
+    <text x="${xFor(i)}" y="${H - 10}" text-anchor="middle" fill="#8ea0be" font-size="10" font-family="Consolas, monospace">α=${c.shift_alpha}</text>
+  `).join('');
+  return `
+    <svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="OOD Stress Curve">
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#22304a"/>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#22304a"/>
+      <text x="6" y="${padT + 8}" fill="#8ea0be" font-size="10">1.0</text>
+      <text x="6" y="${H - padB}" fill="#8ea0be" font-size="10">0.0</text>
+      <polyline fill="none" stroke="#fb7185" stroke-width="2.2" points="${ptsBase}"/>
+      <polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${ptsProp}"/>
+      ${dots}
+    </svg>
+    <div style="display:flex;gap:16px;font-size:0.76rem;color:var(--muted);margin-top:4px;">
+      <span><strong style="color:#34d399;">&mdash; Proposed Invariant</strong></span>
+      <span><strong style="color:#fb7185;">&mdash; SOTA ERM Baseline</strong></span>
+    </div>`;
+}
+
+function renderVenueSvgChart(landscape) {
+  const venues = (landscape && landscape.top_venues) ? landscape.top_venues.slice(0, 6) : [];
+  if (!venues.length) return '<div style="color:var(--muted);font-size:0.82rem;">No venue histogram available (seed-paper mode uses backward/forward citation graph).</div>';
+  const maxC = Math.max(1, ...venues.map(v => v[1]));
+  const rowH = 28, H = venues.length * rowH + 14;
+  return `<svg width="100%" viewBox="0 0 460 ${H}">${venues.map((v, i) => {
+    const y = i * rowH + 10;
+    const w = Math.max(10, Math.round((v[1] / maxC) * 180));
+    const label = String(v[0] || 'Unknown').slice(0, 32);
+    return `<text x="0" y="${y + 12}" fill="#cbd5e1" font-size="11">${esc(label)}</text>
+            <rect x="235" y="${y}" width="${w}" height="15" rx="4" fill="#818cf8" fill-opacity="0.85"/>
+            <text x="${242 + w}" y="${y + 12}" fill="#e2e8f0" font-size="11" font-family="Consolas, monospace">${v[1]}</text>`;
+  }).join('')}</svg>`;
+}
+
+function renderMarkdownLite(md) {
+  if (!md) return '<div style="color:var(--muted);">No document generated yet.</div>';
+  let html = esc(md);
+  html = html.replace(/```[a-zA-Z]*\n([\s\S]*?)```/g, '<pre>$1</pre>');
+  html = html.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.*)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.*)$/gm, '<h1>$1</h1>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/\n/g, '<br/>');
+  return html;
+}
+
+function renderWorkspace() {
+  const d = STATE.activeDetail;
+  if (!d) return;
+  const spec = d.spec || {};
+  const gap = spec.gap || {};
+  const gaps = d.gaps || [];
+  const ds = d.datasets || {};
+  const totalDs = (ds.big_open?.length || 0) + (ds.niche_open?.length || 0) + (ds.request_access?.length || 0);
+  const phases = d.phases || [];
+  const audit = spec.novelty_audit || {};
+  const compStats = d.results?.statistical_summary?.comparisons || [];
+  const statsMode = d.results?.statistical_summary?.mode || '';
+  const curve = d.results?.phase3_stress_ood?.stress_curve || [];
+  const papers = d.literature?.papers || [];
+
+  const ws = document.getElementById('workspace');
+  ws.innerHTML = `
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="tag tag-${esc(spec.niche || 'ai_ml')}">${esc(spec.niche || '')}</span>
+            <span class="pill info">${esc(gap.gap_class || 'GAP')}</span>
+            <span class="pill ${audit.passed ? 'ok' : 'warn'}">Novelty Audit: ${audit.passed ? 'PASSED' : 'REVIEW'} (${Math.round((audit.audit_score || 0) * 100)}%)</span>
+            <span class="pill">${esc(spec.compute_horizon || '7-14 days')}</span>
+          </div>
+          <h1>${esc(spec.title || d.slug)}</h1>
+          <div style="font-size:0.76rem;color:var(--muted);font-family:var(--mono);">${esc(d.slug)}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="emerald" onclick="runFullPipeline('${esc(d.slug)}', '${esc(d.paper?.venue || 'neurips')}')">Run Phases 0–5 + Compile PDF</button>
+          <button class="secondary" onclick="switchTab('paper')">Open PDF Studio</button>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label">Gap Score</div><div class="kpi-val" style="color:var(--emerald);">${Math.round((gap.overall_score || 0) * 100)}%</div></div>
+        <div class="kpi"><div class="kpi-label">Verified Papers</div><div class="kpi-val">${esc(d.literature?.total_unique ?? papers.length)}</div></div>
+        <div class="kpi"><div class="kpi-label">Multi-Tier Datasets</div><div class="kpi-val">${totalDs} <span style="font-size:0.72rem;color:var(--muted);">(${ds.request_access?.length || 0} DUA)</span></div></div>
+        <div class="kpi"><div class="kpi-label">Phases Verified</div><div class="kpi-val">${phases.filter(p => p.status !== 'pending').length} / 6</div></div>
+        <div class="kpi"><div class="kpi-label">Paper Status</div><div class="kpi-val" style="font-size:0.9rem;color:${d.paper?.has_pdf ? 'var(--accent)' : 'var(--muted)'};">${d.paper?.has_pdf ? (statsMode ? 'PDF + Stats' : 'Registered PDF') : 'Not Compiled'}</div></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn ${STATE.activeTab === 'overview' ? 'active' : ''}" data-tab="overview" onclick="switchTab('overview')">Overview &amp; Ranked Gaps</button>
+      <button class="tab-btn ${STATE.activeTab === 'methodology' ? 'active' : ''}" data-tab="methodology" onclick="switchTab('methodology')">Methodology &amp; 6-Phase Runner</button>
+      <button class="tab-btn ${STATE.activeTab === 'literature' ? 'active' : ''}" data-tab="literature" onclick="switchTab('literature')">Literature &amp; Datasets</button>
+      <button class="tab-btn ${STATE.activeTab === 'paper' ? 'active' : ''}" data-tab="paper" onclick="switchTab('paper')">Paper Studio &amp; PDF Preview</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & GAPS -->
+    <div id="tab-overview" class="tab-panel ${STATE.activeTab === 'overview' ? 'active' : ''}">
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Active Gap Blueprint &amp; Falsifiable Hypotheses</h3>
+          <p style="font-size:0.86rem;line-height:1.55;margin-top:0;">${esc(gap.problem_statement || '')}</p>
+          <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.28);border-radius:9px;padding:11px 13px;margin-bottom:10px;">
+            <div style="font-size:0.72rem;color:var(--emerald);font-weight:700;text-transform:uppercase;">Primary Hypothesis (H₁)</div>
+            <div style="font-size:0.84rem;margin-top:3px;">${esc(gap.hypothesis || '')}</div>
+          </div>
+          <div style="background:rgba(251,113,133,0.07);border:1px solid rgba(251,113,133,0.25);border-radius:9px;padding:11px 13px;margin-bottom:10px;">
+            <div style="font-size:0.72rem;color:var(--rose);font-weight:700;text-transform:uppercase;">Null Hypothesis (H₀)</div>
+            <div style="font-size:0.84rem;margin-top:3px;">${esc(gap.null_hypothesis || '')}</div>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);"><strong>Anti-Replication Guard:</strong> ${esc(gap.anti_replication_mitigation || '')}</div>
+        </div>
+
+        <div class="panel">
+          <h3>Gap Portfolio Ranking (${gaps.length} Candidates)</h3>
+          ${renderGapSvgChart(gaps)}
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">
+            Switch to any gap below to rebuild the full methodology and execution plan around it.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Candidate Gaps &amp; One-Click Activation</h3>
+        ${gaps.map((g, idx) => `
+          <div class="gap-item ${g.gap_id === d.selected_gap_id ? 'selected' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+              <div>
+                <span class="pill info">${esc(g.gap_id)}</span>
+                <span class="pill">${esc(g.gap_class)}</span>
+                ${g.gap_id === d.selected_gap_id ? '<span class="pill ok">Active</span>' : ''}
+                <div style="font-weight:600;margin-top:6px;font-size:0.9rem;">${esc(g.title)}</div>
+              </div>
+              <button class="secondary sm" onclick="activateGap('${esc(d.slug)}', ${idx})">
+                ${g.gap_id === d.selected_gap_id ? 'Rebuild Methodology' : 'Activate This Gap'}
+              </button>
+            </div>
+            <div class="score-bar-wrap">
+              <div><div class="sbar-label"><span>Novelty</span><span>${Math.round((g.novelty_score || 0)*100)}%</span></div><div class="sbar"><span style="width:${Math.round((g.novelty_score || 0)*100)}%;background:var(--indigo);"></span></div></div>
+              <div><div class="sbar-label"><span>Feasibility</span><span>${Math.round((g.feasibility_score || 0)*100)}%</span></div><div class="sbar"><span style="width:${Math.round((g.feasibility_score || 0)*100)}%;background:var(--accent);"></span></div></div>
+              <div><div class="sbar-label"><span>Rigor</span><span>${Math.round((g.rigor_score || 0)*100)}%</span></div><div class="sbar"><span style="width:${Math.round((g.rigor_score || 0)*100)}%;background:var(--emerald);"></span></div></div>
+            </div>
+            <div style="font-size:0.81rem;color:var(--muted);">${esc(g.problem_statement)}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- TAB 2: METHODOLOGY & 6-PHASE RUNNER -->
+    <div id="tab-methodology" class="tab-panel ${STATE.activeTab === 'methodology' ? 'active' : ''}">
+      <div class="panel">
+        <h3>
+          <span>6-Phase Execution Pipeline</span>
+          <button class="emerald sm" onclick="runFullPipeline('${esc(d.slug)}', '${esc(d.paper?.venue || 'neurips')}')">Execute Phases 0–5 + Compile</button>
+        </h3>
+        <div class="stepper">
+          ${phases.map(ph => `
+            <div class="step-node ${esc(ph.status)}">
+              <div>
+                <div class="step-head">
+                  <strong>${esc(ph.phase_id)}</strong>
+                  <span style="color:${ph.status === 'completed' ? 'var(--emerald)' : (ph.status === 'smoke_verified' ? 'var(--accent)' : 'var(--muted)')};">${esc(ph.status)}</span>
+                </div>
+                <div class="step-name" style="margin-top:6px;">${esc(ph.name)}</div>
+                <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;">${esc(ph.duration)}</div>
+              </div>
+              <button class="secondary sm" onclick="runSinglePhase('${esc(d.slug)}', ${ph.phase})">Run Phase ${ph.phase}</button>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="panel">
+          <h3>OOD Stress Degradation Sweep (Phase 3)</h3>
+          ${renderOodSvgChart(curve)}
+        </div>
+        <div class="panel">
+          <h3>Holm–Bonferroni Statistical Summary (Phase 5) ${statsMode ? `<span class="pill ok">${esc(statsMode)}</span>` : ''}</h3>
+          ${compStats.length ? `
+            <table>
+              <thead><tr><th>Method</th><th>Mean</th><th>95% CI</th><th>Cliff &delta;</th><th>Holm p</th></tr></thead>
+              <tbody>
+                ${compStats.map(r => `
+                  <tr>
+                    <td><strong>${esc(r.method)}</strong></td>
+                    <td style="font-family:var(--mono);">${Number(r.mean).toFixed(4)}</td>
+                    <td style="font-family:var(--mono);">[${Number(r.ci_low).toFixed(3)}, ${Number(r.ci_high).toFixed(3)}]</td>
+                    <td style="font-family:var(--mono);">${Number(r.cliffs_delta_vs_proposed).toFixed(3)}</td>
+                    <td style="font-family:var(--mono);color:${r.holm_adjusted_p < 0.05 ? 'var(--emerald)' : 'var(--muted)'};">${Number(r.holm_adjusted_p).toFixed(4)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>` : '<div style="color:var(--muted);font-size:0.82rem;">Click <strong>Execute Phases 0–5 + Compile</strong> or <strong>Run Phase 5</strong> to compute 5-seed bootstrap CIs, Cliff&rsquo;s &delta;, and Holm&ndash;Bonferroni tests.</div>'}
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>
+          <span>Full Multi-Page Methodology (METHODOLOGY.md)</span>
+          <a href="/api/file?slug=${encodeURIComponent(d.slug)}&path=methodology/METHODOLOGY.md&download=1">Download METHODOLOGY.md</a>
+        </h3>
+        <div class="md-view">${renderMarkdownLite(d.methodology_md)}</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LITERATURE & MULTI-TIER DATASETS -->
+    <div id="tab-literature" class="tab-panel ${STATE.activeTab === 'literature' ? 'active' : ''}">
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Retrieved Literature Sources (${papers.length} shown)</h3>
+          <div style="max-height:360px;overflow-y:auto;">
+            <table>
+              <thead><tr><th>Paper</th><th>Year</th><th>Venue</th><th>Citations</th></tr></thead>
+              <tbody>
+                ${papers.slice(0, 20).map(p => `
+                  <tr>
+                    <td><a href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)}</a></td>
+                    <td style="font-family:var(--mono);">${esc(p.year || 'n.d.')}</td>
+                    <td>${esc(p.venue || p.source || '')}</td>
+                    <td style="font-family:var(--mono);">${esc(p.citation_count || 0)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Venue Distribution</h3>
+          ${renderVenueSvgChart(d.literature?.landscape)}
+        </div>
+      </div>
+
+      <div class="grid-3">
+        ${[
+          ['Big Open Benchmarks', ds.big_open || [], 'var(--emerald)'],
+          ['Niche Scientific Archives', ds.niche_open || [], 'var(--accent)'],
+          ['Request-Access / DUA Corpora', ds.request_access || [], 'var(--amber)'],
+        ].map(([heading, items, color]) => `
+          <div class="panel">
+            <h3><span style="color:${color};">${heading}</span> <span class="pill">${items.length}</span></h3>
+            ${items.length ? items.map(item => `
+              <div class="gap-item">
+                <div style="font-weight:600;font-size:0.84rem;"><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.name)}</a></div>
+                <div style="font-size:0.74rem;color:var(--muted);margin:4px 0;">${esc(item.source)} &middot; <code>${esc(item.access_model)}</code></div>
+                ${item.request_procedure ? `<div style="font-size:0.75rem;margin-top:4px;"><strong>Access:</strong> ${esc(item.request_procedure)}</div>` : ''}
+                ${item.open_proxy_alternative ? `<div style="font-size:0.74rem;color:var(--emerald);margin-top:3px;"><strong>Open Proxy:</strong> ${esc(item.open_proxy_alternative)}</div>` : ''}
+              </div>`).join('') : '<div style="color:var(--muted);font-size:0.8rem;">None matched for this tier.</div>'}
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- TAB 4: PAPER STUDIO & PDF PREVIEW -->
+    <div id="tab-paper" class="tab-panel ${STATE.activeTab === 'paper' ? 'active' : ''}">
+      <div class="panel">
+        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+          <div style="min-width:210px;">
+            <label class="fld" style="margin-top:0;">Conference / Journal Format</label>
+            <select class="fld" id="studio-venue">
+              ${['neurips', 'ieee', 'acm', 'nature_imrad'].map(v => `<option value="${v}" ${(d.paper?.venue === v) ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+          <div style="min-width:220px;">
+            <label class="fld" style="margin-top:0;">Author Line</label>
+            <input class="fld" id="studio-author" value="Vivek (Research Foundry)" />
+          </div>
+          <button onclick="draftAndCompile('${esc(d.slug)}')">Draft &amp; Compile PDF</button>
+          <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+            ${d.paper?.has_pdf ? `<a class="pill ok" href="/api/file?slug=${encodeURIComponent(d.slug)}&path=paper/main.pdf&download=1">Download PDF</a>` : ''}
+            ${d.paper?.has_tex ? `<a class="pill info" href="/api/file?slug=${encodeURIComponent(d.slug)}&path=paper/main.tex&download=1">Download .tex</a>` : ''}
+            ${d.paper?.has_bib ? `<a class="pill info" href="/api/file?slug=${encodeURIComponent(d.slug)}&path=paper/references.bib&download=1">Download .bib</a>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="panel">
+          <h3>Compiled PDF Preview</h3>
+          ${d.paper?.has_pdf
+            ? `<iframe class="pdf-frame" src="/api/file?slug=${encodeURIComponent(d.slug)}&path=paper/main.pdf&t=${Date.now()}"></iframe>`
+            : '<div style="color:var(--muted);padding:24px;">No PDF compiled yet. Click <strong>Draft &amp; Compile PDF</strong> above.</div>'}
+        </div>
+        <div class="panel">
+          <h3>LaTeX Source &amp; Verified BibTeX</h3>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;">paper/main.tex</div>
+          <pre class="code-box" style="max-height:290px;margin-bottom:12px;">${esc(d.paper?.tex_preview || '')}</pre>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;">paper/references.bib</div>
+          <pre class="code-box" style="max-height:290px;">${esc(d.paper?.bib_preview || '')}</pre>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openModal(kind) {
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  if (kind === 'niche') {
+    title.textContent = 'Mode A — Hunt Novel STEM Research Gaps';
+    body.innerHTML = `
+      <label class="fld">Specific STEM Topic / Subproblem</label>
+      <input class="fld" id="m-topic" placeholder="e.g., conformal uncertainty under clinical EHR drift" />
+      <div class="preset-row">
+        <span class="chip" onclick="document.getElementById('m-topic').value='adversarial robustness in edge robotics';document.getElementById('m-niche').value='systems_sec_robotics';document.getElementById('m-venue').value='ieee';">Edge Robotics Security</span>
+        <span class="chip" onclick="document.getElementById('m-topic').value='conformal calibration under single-cell batch shift';document.getElementById('m-niche').value='bio_compbio';document.getElementById('m-venue').value='nature_imrad';">Single-Cell Batch Shift</span>
+        <span class="chip" onclick="document.getElementById('m-topic').value='mechanistic interpretability sparse autoencoders under distribution shift';document.getElementById('m-niche').value='ai_ml';document.getElementById('m-venue').value='neurips';">Mechanistic Interpretability</span>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;"><label class="fld">STEM Niche</label>
+          <select class="fld" id="m-niche"><option value="ai_ml">ai_ml</option><option value="bio_compbio">bio_compbio</option><option value="systems_sec_robotics">systems_sec_robotics</option><option value="general_stem">general_stem</option></select>
+        </div>
+        <div style="flex:1;"><label class="fld">Conference Format</label>
+          <select class="fld" id="m-venue"><option value="neurips">neurips</option><option value="ieee">ieee</option><option value="acm">acm</option><option value="nature_imrad">nature_imrad</option></select>
+        </div>
+      </div>
+      <label class="fld">Compute Horizon</label>
+      <input class="fld" id="m-horizon" value="7-14 days" />
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="secondary" onclick="closeModal()">Cancel</button>
+        <button onclick="submitNiche()">Launch Niche Hunt + Compile</button>
+      </div>`;
+  } else if (kind === 'paper') {
+    title.textContent = 'Mode B — Dissect Specific Seed Paper';
+    body.innerHTML = `
+      <label class="fld">DOI, arXiv ID/URL, Title, or Local PDF Path</label>
+      <input class="fld" id="m-paper" placeholder="e.g., 2106.00170 or 10.1038/s41597-022-01899-x" />
+      <div class="preset-row">
+        <span class="chip" onclick="document.getElementById('m-paper').value='2106.00170'">arXiv: 2106.00170 (Adaptive Conformal)</span>
+        <span class="chip" onclick="document.getElementById('m-paper').value='2310.06825'">arXiv: 2310.06825</span>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;"><label class="fld">STEM Niche</label>
+          <select class="fld" id="m-pniche"><option value="ai_ml">ai_ml</option><option value="bio_compbio">bio_compbio</option><option value="systems_sec_robotics">systems_sec_robotics</option><option value="general_stem">general_stem</option></select>
+        </div>
+        <div style="flex:1;"><label class="fld">Conference Format</label>
+          <select class="fld" id="m-pvenue"><option value="neurips">neurips</option><option value="ieee">ieee</option><option value="acm">acm</option><option value="nature_imrad">nature_imrad</option></select>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="secondary" onclick="closeModal()">Cancel</button>
+        <button class="indigo" onclick="submitPaper()">Dissect Seed Paper + Compile</button>
+      </div>`;
+  } else {
+    title.textContent = 'Multi-Tier Dataset Hunter';
+    body.innerHTML = `
+      <label class="fld">Dataset Query</label>
+      <input class="fld" id="m-dsq" placeholder="e.g., sepsis icu time series" />
+      <label class="fld">STEM Niche</label>
+      <select class="fld" id="m-dsn"><option value="ai_ml">ai_ml</option><option value="bio_compbio">bio_compbio</option><option value="systems_sec_robotics">systems_sec_robotics</option><option value="general_stem">general_stem</option></select>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="secondary" onclick="closeModal()">Cancel</button>
+        <button onclick="submitDatasets()">Search Open &amp; DUA Repositories</button>
+      </div>`;
+  }
+  document.body.classList.add('modal-open');
+  document.getElementById('modal-backdrop').classList.add('show');
+}
+function closeModal() {
+  document.body.classList.remove('modal-open');
+  document.getElementById('modal-backdrop').classList.remove('show');
+}
+
+async function sendAction(payload) {
+  setConsoleMode('open');
+  const res = await fetch('/api/run', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok || data.error) {
+    showToast(data.error || 'Command failed to launch');
+    return false;
+  }
+  showToast('Started: ' + (payload.action || 'job'));
+  return true;
+}
+
+async function stopJob() {
+  await fetch('/api/stop', {method: 'POST'});
+  showToast('Termination signal sent');
+}
+
+function runSimple(action) { sendAction({action}); }
+
+async function submitNiche() {
+  const ok = await sendAction({
+    action: 'hunt-niche',
+    topic: document.getElementById('m-topic').value,
+    niche: document.getElementById('m-niche').value,
+    venue: document.getElementById('m-venue').value,
+    horizon: document.getElementById('m-horizon').value,
+    compile: true,
+  });
+  if (ok) closeModal();
+}
+async function submitPaper() {
+  const ok = await sendAction({
+    action: 'hunt-paper',
+    paper: document.getElementById('m-paper').value,
+    niche: document.getElementById('m-pniche').value,
+    venue: document.getElementById('m-pvenue').value,
+    compile: true,
+  });
+  if (ok) closeModal();
+}
+async function submitDatasets() {
+  const ok = await sendAction({
+    action: 'hunt-datasets',
+    query: document.getElementById('m-dsq').value,
+    niche: document.getElementById('m-dsn').value,
+  });
+  if (ok) closeModal();
+}
+
+function activateGap(slug, gapIndex) {
+  sendAction({ action: 'design-methodology', project: slug, gap_index: gapIndex });
+}
+function runSinglePhase(slug, phase) {
+  sendAction({ action: 'run-phase', project: slug, phase });
+}
+function runFullPipeline(slug, venue) {
+  sendAction({ action: 'run-all', project: slug, venue, compile: true });
+}
+function draftAndCompile(slug) {
+  sendAction({
+    action: 'draft-paper',
+    project: slug,
+    venue: document.getElementById('studio-venue').value,
+    author: document.getElementById('studio-author').value,
+    compile: true,
+  });
+}
+
+async function pollStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const st = await res.json();
+    const term = document.getElementById('terminal');
+    const atBottom = term.scrollHeight - term.scrollTop <= term.clientHeight + 48;
+    term.textContent = st.logs || '';
+    if (atBottom) term.scrollTop = term.scrollHeight;
+
+    document.getElementById('status-dot').className = st.running ? 'dot busy' : 'dot';
+    document.getElementById('status-text').textContent = st.running ? ('Running ' + (st.action || 'job')) : 'Idle';
+    document.getElementById('status-exit').textContent = (!st.running && st.returncode !== null) ? `(exit ${st.returncode})` : '';
+    document.getElementById('stop-btn').style.display = st.running ? 'inline-flex' : 'none';
+
+    if (STATE.wasRunning && !st.running) {
+      await loadHealth();
+      const selectNewest = (st.action === 'hunt-niche' || st.action === 'hunt-paper') && st.returncode === 0;
+      await refreshProjects(selectNewest ? null : STATE.activeSlug);
+      if (selectNewest && STATE.projects.length) await selectProject(STATE.projects[0].slug);
+    }
+    STATE.wasRunning = !!st.running;
+  } catch (e) {}
+}
+
+(async function init() {
+  await loadHealth();
+  await refreshProjects();
+  setInterval(pollStatus, 700);
+})();
+</script>
+</body>
+</html>

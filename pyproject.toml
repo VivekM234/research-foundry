@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-foundry"
+version = "0.1.0"
+description = "100% Free STEM Research Gap Hunter, Multi-Day Methodology Architect & Conference Paper Engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pypdf>=5.0.0",
+  "certifi>=2024.8.30",
+  "numpy>=2.0.0",
+  "pandas>=2.2.0",
+  "scipy>=1.14.0",
+  "scikit-learn>=1.5.0",
+]
+
+[project.scripts]
+research-foundry = "research_foundry.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["research_foundry*"]

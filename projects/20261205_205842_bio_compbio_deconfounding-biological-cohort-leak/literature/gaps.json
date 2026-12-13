@@ -1,0 +1,1052 @@
+{
+  "selected_gap_id": "GAP-03",
+  "gaps": [
+    {
+      "gap_id": "GAP-03",
+      "title": "Deconfounding Biological & Cohort Leakage in Conformal Uncertainty Clinical Ehr Drift via Multi-Site & Request-Access Validation",
+      "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+      "niche": "bio_compbio",
+      "problem_statement": "Random sample splitting and unmodeled batch/site/demographic covariates inflate apparent predictive signal in biomedical/omics pipelines while collapsing on independent hospital or GEO cohorts.",
+      "hypothesis": "Explicitly auditing and removing spurious/confounder pathways preserves >=95% of true task signal under interventional/adaptive stress while exposing >=25% collapse in naive SOTA baselines.",
+      "null_hypothesis": "Confounder-invariant modeling shows no robustness advantage over standard SOTA under interventional stress tests.",
+      "why_existing_methods_fail": "Standard validation treats correlated artifacts as valid predictors and lacks negative-control confound checks.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W7169877927",
+          "bibtex_key": "changaris2026humancentered",
+          "title": "Human-centered AI in healthcare teams: integrating clinical oversight, EHR auditability, and reimbursement pathways for responsible adoption",
+          "authors": [
+            "Michael Changaris",
+            "Franca V. Niameh"
+          ],
+          "year": 2026,
+          "venue": "Frontiers in Digital Health",
+          "doi": "10.3389/fdgth.2026.1761009",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3389/fdgth.2026.1761009",
+          "citation_count": 2
+        },
+        {
+          "uid": "oa:W7162192106",
+          "bibtex_key": "lu2026refit",
+          "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+          "authors": [
+            "Yuying Lu",
+            "Lan Luo",
+            "Tian Gu"
+          ],
+          "year": 2026,
+          "venue": "Statistics in Biosciences",
+          "doi": "10.1007/s12561-026-09525-9",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12561-026-09525-9",
+          "citation_count": 1
+        },
+        {
+          "uid": "epmc:PMC13821237",
+          "bibtex_key": "a2026trustworthy",
+          "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+          "authors": [
+            "Akram A",
+            "Khan WU",
+            "Khan Q",
+            "Boateng D"
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.3389/fbioe.2026.1925414",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/43122011",
+          "citation_count": 0
+        },
+        {
+          "uid": "epmc:PMC13609266",
+          "bibtex_key": "i2026sentiment",
+          "title": "From Sentiment to Signal: Narrative-Physiology Discordance as a Testable Target for Artificial Intelligence in Critical Care.",
+          "authors": [
+            "Martin-Loeches I",
+            "Cai H."
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.3390/medsci14050595",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/42783468",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4409755741",
+          "bibtex_key": "sreenivasan2025conformal",
+          "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+          "authors": [
+            "Akshai Parakkal Sreenivasan",
+            "Aina Vaivade",
+            "Yassine Noui",
+            "Payam Emami Khoonsari"
+          ],
+          "year": 2025,
+          "venue": "npj Digital Medicine",
+          "doi": "10.1038/s41746-025-01616-z",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1038/s41746-025-01616-z",
+          "citation_count": 35
+        }
+      ],
+      "unsolved_assumptions": [
+        "Compare naive random-split vs grouped/external-site performance and invariance diagnostics.",
+        "Deconfounded grouped validation, adversarial batch invariance test, and subgroup equity audit."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "catalog:huggingface_gated_clinical_eval",
+          "name": "HuggingFace Hub (Open & Gated Datasets)",
+          "source": "curated_registry",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets",
+          "description": "HuggingFace Datasets Hub",
+          "domains": [
+            "ai_ml",
+            "bio_compbio",
+            "systems_sec_robotics",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+          "typical_approval_time": "Instant to 24 hours",
+          "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:openneuro",
+          "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://openneuro.org/",
+          "description": "Markiewicz et al., eLife (2021)",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "Self-contained open archive.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.65
+        },
+        {
+          "uid": "catalog:gdc_tcga_controlled",
+          "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "irb_controlled",
+          "url": "https://portal.gdc.cancer.gov/",
+          "description": "Grossman et al., NEJM (2016), NCI GDC",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+          "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+          "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+          "download_command": "",
+          "relevance_score": 0.25
+        }
+      ],
+      "proposed_method_concept": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+      "baselines_to_beat": [
+        "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+        "Grouped-split unadjusted SOTA model",
+        "Propensity / linear residual deconfounding baseline",
+        "Domain-adversarial baseline"
+      ],
+      "novelty_score": 0.91,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.907,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+      "estimated_compute_days": "5-10 days",
+      "signature": "6df85710458ec12d"
+    },
+    {
+      "gap_id": "GAP-01",
+      "title": "Breaking Stationarity & Independence Assumptions in Conformal Uncertainty Clinical Ehr Drift via Stress-Tested Distillation",
+      "gap_class": "ASSUMPTION_VIOLATION",
+      "niche": "bio_compbio",
+      "problem_statement": "Across 9 retrieved studies in Bioinformatics, Computational Biology & Healthcare, dominant conformal prediction formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+      "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over conformal prediction reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+      "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched conformal prediction baselines under grouped OOD splits.",
+      "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives; Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4409755741",
+          "bibtex_key": "sreenivasan2025conformal",
+          "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+          "authors": [
+            "Akshai Parakkal Sreenivasan",
+            "Aina Vaivade",
+            "Yassine Noui",
+            "Payam Emami Khoonsari"
+          ],
+          "year": 2025,
+          "venue": "npj Digital Medicine",
+          "doi": "10.1038/s41746-025-01616-z",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1038/s41746-025-01616-z",
+          "citation_count": 35
+        },
+        {
+          "uid": "oa:W7162192106",
+          "bibtex_key": "lu2026refit",
+          "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+          "authors": [
+            "Yuying Lu",
+            "Lan Luo",
+            "Tian Gu"
+          ],
+          "year": 2026,
+          "venue": "Statistics in Biosciences",
+          "doi": "10.1007/s12561-026-09525-9",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12561-026-09525-9",
+          "citation_count": 1
+        },
+        {
+          "uid": "oa:W7169877927",
+          "bibtex_key": "changaris2026humancentered",
+          "title": "Human-centered AI in healthcare teams: integrating clinical oversight, EHR auditability, and reimbursement pathways for responsible adoption",
+          "authors": [
+            "Michael Changaris",
+            "Franca V. Niameh"
+          ],
+          "year": 2026,
+          "venue": "Frontiers in Digital Health",
+          "doi": "10.3389/fdgth.2026.1761009",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3389/fdgth.2026.1761009",
+          "citation_count": 2
+        },
+        {
+          "uid": "cr:10.2139/ssrn.7578377",
+          "bibtex_key": "quoc2026online",
+          "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+          "authors": [
+            "Dat Lam Quoc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.7578377",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.7578377",
+          "citation_count": 0
+        },
+        {
+          "uid": "cr:10.2139/ssrn.6989092",
+          "bibtex_key": "guc2026conformal",
+          "title": "Conformal Koopman residual monitoring: distribution-free, drift-resilient fault detection for multivariate chemical processes",
+          "authors": [
+            "Furkan Guc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.6989092",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.6989092",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+        "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "catalog:huggingface_gated_clinical_eval",
+          "name": "HuggingFace Hub (Open & Gated Datasets)",
+          "source": "curated_registry",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets",
+          "description": "HuggingFace Datasets Hub",
+          "domains": [
+            "ai_ml",
+            "bio_compbio",
+            "systems_sec_robotics",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+          "typical_approval_time": "Instant to 24 hours",
+          "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:openneuro",
+          "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://openneuro.org/",
+          "description": "Markiewicz et al., eLife (2021)",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "Self-contained open archive.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.65
+        },
+        {
+          "uid": "catalog:gdc_tcga_controlled",
+          "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "irb_controlled",
+          "url": "https://portal.gdc.cancer.gov/",
+          "description": "Grossman et al., NEJM (2016), NCI GDC",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+          "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+          "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+          "download_command": "",
+          "relevance_score": 0.25
+        }
+      ],
+      "proposed_method_concept": "A dual-objective structural decomposition combining conformal prediction with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+      "baselines_to_beat": [
+        "Standard empirical risk / classical baseline (distillation)",
+        "Published SOTA conformal prediction baseline (reproduced with matched compute)",
+        "Domain-adapted / post-hoc temperature-scaled baseline",
+        "Ablated variant removing structural invariance penalty"
+      ],
+      "novelty_score": 0.9,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.903,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+      "estimated_compute_days": "6-10 days",
+      "signature": "55faf95147d3a5d5"
+    },
+    {
+      "gap_id": "GAP-02",
+      "title": "Resolving Unaddressed Generalization Bottlenecks in Conformal Uncertainty Clinical Ehr Drift: Cross-Cohort & Regime Extrapolation",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "niche": "bio_compbio",
+      "problem_statement": "Empirical limitation mining across retrieved abstracts/full-texts explicitly surfaces unresolved constraints (e.g., Online Conformal Risk Control for Streaming Detection under Frame Skip (2026): \"We prove one-step validity, a drift bound with a recovery guarantee, an assumption-free long-run bound, and an impossibility result across drift points.\"). Existing works leave cross-regime transfer and tail failure modes unverified.",
+      "hypothesis": "A regime-aware adaptation protocol trained on big-open source corpora and stress-tested on disjoint niche cohorts reduces worst-subgroup degradation by >=20% compared to pooled empirical training.",
+      "null_hypothesis": "Regime-aware adaptation performs equivalently to standard pooled fine-tuning on worst-subgroup OOD metrics.",
+      "why_existing_methods_fail": "Pooled optimization overfits source cohort artifacts; Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W4409755741",
+          "bibtex_key": "sreenivasan2025conformal",
+          "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+          "authors": [
+            "Akshai Parakkal Sreenivasan",
+            "Aina Vaivade",
+            "Yassine Noui",
+            "Payam Emami Khoonsari"
+          ],
+          "year": 2025,
+          "venue": "npj Digital Medicine",
+          "doi": "10.1038/s41746-025-01616-z",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1038/s41746-025-01616-z",
+          "citation_count": 35
+        },
+        {
+          "uid": "oa:W7162192106",
+          "bibtex_key": "lu2026refit",
+          "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+          "authors": [
+            "Yuying Lu",
+            "Lan Luo",
+            "Tian Gu"
+          ],
+          "year": 2026,
+          "venue": "Statistics in Biosciences",
+          "doi": "10.1007/s12561-026-09525-9",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12561-026-09525-9",
+          "citation_count": 1
+        },
+        {
+          "uid": "cr:10.2139/ssrn.7578377",
+          "bibtex_key": "quoc2026online",
+          "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+          "authors": [
+            "Dat Lam Quoc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.7578377",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.7578377",
+          "citation_count": 0
+        },
+        {
+          "uid": "epmc:PMC13412061",
+          "bibtex_key": "a2026universal",
+          "title": "Toward universal representations of the living: Physiological invariance for transportable medical AI.",
+          "authors": [
+            "Vallée A."
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.1371/journal.pdig.0001610",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/42520072",
+          "citation_count": 0
+        },
+        {
+          "uid": "epmc:PMC13821237",
+          "bibtex_key": "a2026trustworthy",
+          "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+          "authors": [
+            "Akram A",
+            "Khan WU",
+            "Khan Q",
+            "Boateng D"
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.3389/fbioe.2026.1925414",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/43122011",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Contrast in-distribution benchmark metrics with unmeasured external-cohort/OOD shift regimes.",
+        "Leave-one-domain-out & progressive shift-intensity evaluation with calibration coverage."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "catalog:huggingface_gated_clinical_eval",
+          "name": "HuggingFace Hub (Open & Gated Datasets)",
+          "source": "curated_registry",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets",
+          "description": "HuggingFace Datasets Hub",
+          "domains": [
+            "ai_ml",
+            "bio_compbio",
+            "systems_sec_robotics",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+          "typical_approval_time": "Instant to 24 hours",
+          "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:openneuro",
+          "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://openneuro.org/",
+          "description": "Markiewicz et al., eLife (2021)",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "Self-contained open archive.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.65
+        },
+        {
+          "uid": "catalog:gdc_tcga_controlled",
+          "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "irb_controlled",
+          "url": "https://portal.gdc.cancer.gov/",
+          "description": "Grossman et al., NEJM (2016), NCI GDC",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+          "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+          "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+          "download_command": "",
+          "relevance_score": 0.25
+        }
+      ],
+      "proposed_method_concept": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+      "baselines_to_beat": [
+        "Classical statistical / domain heuristic baseline",
+        "Pooled SOTA backbone (standard split & ERM)",
+        "IRM / GroupDRO invariance baseline",
+        "Test-time adaptation without structural anchor"
+      ],
+      "novelty_score": 0.89,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.899,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+      "estimated_compute_days": "7-14 days",
+      "signature": "997db2ee963c509a"
+    },
+    {
+      "gap_id": "GAP-04",
+      "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Conformal Uncertainty Clinical Ehr Drift Under Compute/Operational Constraints",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "niche": "bio_compbio",
+      "problem_statement": "Existing conformal uncertainty clinical ehr drift pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.",
+      "hypothesis": "Directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost.",
+      "null_hypothesis": "Decision-aligned optimization achieves identical Pareto frontier and risk coverage as post-hoc thresholding.",
+      "why_existing_methods_fail": "Surrogate cross-entropy/MSE optimization ignores asymmetric error costs and budget constraints.",
+      "supporting_papers": [
+        {
+          "uid": "cr:10.2139/ssrn.7578377",
+          "bibtex_key": "quoc2026online",
+          "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+          "authors": [
+            "Dat Lam Quoc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.7578377",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.7578377",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4409755741",
+          "bibtex_key": "sreenivasan2025conformal",
+          "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+          "authors": [
+            "Akshai Parakkal Sreenivasan",
+            "Aina Vaivade",
+            "Yassine Noui",
+            "Payam Emami Khoonsari"
+          ],
+          "year": 2025,
+          "venue": "npj Digital Medicine",
+          "doi": "10.1038/s41746-025-01616-z",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1038/s41746-025-01616-z",
+          "citation_count": 35
+        },
+        {
+          "uid": "oa:W7169877927",
+          "bibtex_key": "changaris2026humancentered",
+          "title": "Human-centered AI in healthcare teams: integrating clinical oversight, EHR auditability, and reimbursement pathways for responsible adoption",
+          "authors": [
+            "Michael Changaris",
+            "Franca V. Niameh"
+          ],
+          "year": 2026,
+          "venue": "Frontiers in Digital Health",
+          "doi": "10.3389/fdgth.2026.1761009",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.3389/fdgth.2026.1761009",
+          "citation_count": 2
+        },
+        {
+          "uid": "oa:W7162192106",
+          "bibtex_key": "lu2026refit",
+          "title": "ReFIT: Federated Transfer Learning for Sequential Prediction and Uncertainty Quantification Using Streaming EHR Data",
+          "authors": [
+            "Yuying Lu",
+            "Lan Luo",
+            "Tian Gu"
+          ],
+          "year": 2026,
+          "venue": "Statistics in Biosciences",
+          "doi": "10.1007/s12561-026-09525-9",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12561-026-09525-9",
+          "citation_count": 1
+        },
+        {
+          "uid": "cr:10.2139/ssrn.6989092",
+          "bibtex_key": "guc2026conformal",
+          "title": "Conformal Koopman residual monitoring: distribution-free, drift-resilient fault detection for multivariate chemical processes",
+          "authors": [
+            "Furkan Guc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.6989092",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.6989092",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Show mismatch between reported proxy scores and operational/physical/clinical decision utility.",
+        "Decision-curve / conformal risk / physical conservation residual comparison against proxy-trained baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "catalog:huggingface_gated_clinical_eval",
+          "name": "HuggingFace Hub (Open & Gated Datasets)",
+          "source": "curated_registry",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets",
+          "description": "HuggingFace Datasets Hub",
+          "domains": [
+            "ai_ml",
+            "bio_compbio",
+            "systems_sec_robotics",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+          "typical_approval_time": "Instant to 24 hours",
+          "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:openneuro",
+          "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://openneuro.org/",
+          "description": "Markiewicz et al., eLife (2021)",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "Self-contained open archive.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.65
+        },
+        {
+          "uid": "catalog:gdc_tcga_controlled",
+          "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "irb_controlled",
+          "url": "https://portal.gdc.cancer.gov/",
+          "description": "Grossman et al., NEJM (2016), NCI GDC",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+          "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+          "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+          "download_command": "",
+          "relevance_score": 0.25
+        }
+      ],
+      "proposed_method_concept": "Risk-constrained Lagrangian training objective with finite-sample conformal wrappers and multi-fidelity budgeted inference.",
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "signature": "5b6cf99649d4ed5f"
+    },
+    {
+      "gap_id": "GAP-05",
+      "title": "Missing-Modality Resilient Cross-Source Synthesis for Conformal Uncertainty Clinical Ehr Drift Combining Popular & Niche Corpora",
+      "gap_class": "MULTIMODAL_CROSS_DOMAIN_SYNTHESIS",
+      "niche": "bio_compbio",
+      "problem_statement": "Large open hubs and specialized niche scientific repositories capture complementary signals for conformal uncertainty clinical ehr drift, yet current pipelines assume complete aligned modalities and break when niche modalities are sparse.",
+      "hypothesis": "Cross-modal contrastive alignment with reliability-gated fusion maintains calibrated predictions even under 50% missing niche modality dropout.",
+      "null_hypothesis": "Reliability-gated fusion provides no gain over imputation + late fusion under modality dropout.",
+      "why_existing_methods_fail": "Naive early/late fusion degrades below unimodal baselines when one modality is noisy or partially missing.",
+      "supporting_papers": [
+        {
+          "uid": "epmc:PMC13821237",
+          "bibtex_key": "a2026trustworthy",
+          "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+          "authors": [
+            "Akram A",
+            "Khan WU",
+            "Khan Q",
+            "Boateng D"
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.3389/fbioe.2026.1925414",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/43122011",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4409755741",
+          "bibtex_key": "sreenivasan2025conformal",
+          "title": "Conformal prediction enables disease course prediction and allows individualized diagnostic uncertainty in multiple sclerosis",
+          "authors": [
+            "Akshai Parakkal Sreenivasan",
+            "Aina Vaivade",
+            "Yassine Noui",
+            "Payam Emami Khoonsari"
+          ],
+          "year": 2025,
+          "venue": "npj Digital Medicine",
+          "doi": "10.1038/s41746-025-01616-z",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1038/s41746-025-01616-z",
+          "citation_count": 35
+        },
+        {
+          "uid": "cr:10.2139/ssrn.7578377",
+          "bibtex_key": "quoc2026online",
+          "title": "Online Conformal Risk Control for Streaming Detection under Frame Skipping and Drift",
+          "authors": [
+            "Dat Lam Quoc"
+          ],
+          "year": 2026,
+          "venue": "Elsevier BV",
+          "doi": "10.2139/ssrn.7578377",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.2139/ssrn.7578377",
+          "citation_count": 0
+        },
+        {
+          "uid": "epmc:PMC13412061",
+          "bibtex_key": "a2026universal",
+          "title": "Toward universal representations of the living: Physiological invariance for transportable medical AI.",
+          "authors": [
+            "Vallée A."
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.1371/journal.pdig.0001610",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/42520072",
+          "citation_count": 0
+        },
+        {
+          "uid": "epmc:PMC13609266",
+          "bibtex_key": "i2026sentiment",
+          "title": "From Sentiment to Signal: Narrative-Physiology Discordance as a Testable Target for Artificial Intelligence in Critical Care.",
+          "authors": [
+            "Martin-Loeches I",
+            "Cai H."
+          ],
+          "year": 2026,
+          "venue": "",
+          "doi": "10.3390/medsci14050595",
+          "arxiv_id": "",
+          "url": "https://europepmc.org/article/MED/42783468",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify separate big-open and niche corpora never integrated under missing-modality stress tests.",
+        "Modality-dropout robustness sweep + uncertainty-weighted fusion vs unimodal/naive fusion baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "catalog:huggingface_gated_clinical_eval",
+          "name": "HuggingFace Hub (Open & Gated Datasets)",
+          "source": "curated_registry",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets",
+          "description": "HuggingFace Datasets Hub",
+          "domains": [
+            "ai_ml",
+            "bio_compbio",
+            "systems_sec_robotics",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Instant API/parquet download for open datasets; click-through license/research-purpose request form for gated datasets (free HuggingFace token).",
+          "typical_approval_time": "Instant to 24 hours",
+          "open_proxy_alternative": "OpenML / Zenodo mirror subsets.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:openneuro",
+          "name": "OpenNeuro (BIDS Brain & Neurophysiology Archive)",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://openneuro.org/",
+          "description": "Markiewicz et al., eLife (2021)",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Public BIDS datasets downloadable directly via S3/HTTPS/DataLad with zero registration.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "Self-contained open archive.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:physionet_mimic_iv",
+          "name": "PhysioNet MIMIC-IV & MIMIC-IV-ED / Waveform",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "credentialed_dua",
+          "url": "https://physionet.org/content/mimiciv/",
+          "description": "Johnson et al., Scientific Data (2023), DOI: 10.1038/s41597-022-01899-x",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Create free PhysioNet account -> complete CITI 'Data or Specimens Only Research' training -> submit credentialing verification -> sign PhysioNet Data Use Agreement (DUA).",
+          "typical_approval_time": "3-10 business days",
+          "open_proxy_alternative": "PhysioNet Open Demos (MIMIC-IV Clinical Database Demo, eICU Demo) or OpenML/HuggingFace clinical tabular benchmarks for Phase 0-1 pipeline verification.",
+          "download_command": "",
+          "relevance_score": 0.65
+        },
+        {
+          "uid": "catalog:gdc_tcga_controlled",
+          "name": "NCI Genomic Data Commons (TCGA / TARGET) Controlled & Open Access",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "irb_controlled",
+          "url": "https://portal.gdc.cancer.gov/",
+          "description": "Grossman et al., NEJM (2016), NCI GDC",
+          "domains": [
+            "bio_compbio",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-tier gene expression, somatic aggregate counts, and clinical metadata are instant-access via GDC API. Raw germline BAM/FASTQ requires dbGaP Authorized Access + eRA Commons + IRB/SO sign-off.",
+          "typical_approval_time": "Instant (Open Tier); 2-4 weeks (dbGaP Controlled Tier)",
+          "open_proxy_alternative": "GDC Open-Access RNA-seq count matrices + NCBI GEO expression cohorts.",
+          "download_command": "",
+          "relevance_score": 0.25
+        }
+      ],
+      "proposed_method_concept": "Dual-tier pretraining on big-open benchmarks followed by reliability-weighted cross-attention fine-tuning on niche/request-access corpora with explicit missingness masks.",
+      "baselines_to_beat": [
+        "Best unimodal baseline (big-open only / niche only)",
+        "Mean/kNN imputation + concatenation fusion",
+        "Standard cross-attention without reliability gating"
+      ],
+      "novelty_score": 0.87,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.873,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Requires progressive modality-dropout sweeps (0% to 75%) and unimodal upper/lower bound verification.",
+      "estimated_compute_days": "8-14 days",
+      "signature": "a425cdb25d441ba7"
+    }
+  ],
+  "audits": [
+    {
+      "gap_id": "GAP-03",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-01",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    }
+  ]
+}

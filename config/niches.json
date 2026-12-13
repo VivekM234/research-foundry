@@ -1,0 +1,89 @@
+{
+  "niches": {
+    "ai_ml": {
+      "label": "AI, Machine Learning & Data Science",
+      "default_venue": "neurips",
+      "arxiv_categories": ["cs.LG", "cs.AI", "cs.CL", "cs.CV", "stat.ML"],
+      "paper_sources": ["openalex", "semanticscholar", "arxiv", "dblp", "crossref"],
+      "dataset_sources": ["huggingface", "openml", "zenodo", "figshare", "github", "physionet", "nvd_cve"],
+      "anchor_venues": ["NeurIPS", "ICML", "ICLR", "CVPR", "ACL", "EMNLP", "IEEE TPAMI", "JMLR", "KDD"],
+      "core_metrics": ["Primary Task Metric (AUROC/F1/Accuracy/RMSE)", "Calibration (ECE, Brier Score)", "OOD / Shift Degradation", "Compute Cost (FLOPs / Wall-Clock GPU-hrs)", "Variance Across >=5 Seeds"],
+      "common_methodology_cliches": [
+        "Naive X+Y architectural mashup without isolating which inductive bias drives improvement",
+        "Single-split or 3-seed evaluation on one saturated benchmark (e.g., CIFAR/MNIST/WikiText) with no OOD or scaling stress test",
+        "Reporting only point accuracy/F1 while ignoring calibration, tail failure modes, and compute parity",
+        "Hyperparameter tuning on the test split or undisclosed target leakage across augmented/deduplicated splits",
+        "Comparing a heavily tuned proposed model against default/under-tuned baselines"
+      ],
+      "rigor_requirements": [
+        "Minimum 5 random seeds with 95% stratified bootstrap confidence intervals and paired Wilcoxon signed-rank tests",
+        "Compute-matched and parameter-matched baseline protocol",
+        "Mandatory OOD/distribution-shift stress sweep + targeted negative control / failure-mode characterization",
+        "Component-wise ablation isolating every added loss term, module, or data curation step"
+      ]
+    },
+    "bio_compbio": {
+      "label": "Bioinformatics, Computational Biology & Healthcare",
+      "default_venue": "nature_imrad",
+      "arxiv_categories": ["q-bio.BM", "q-bio.GN", "q-bio.QM", "q-bio.NC", "cs.LG"],
+      "paper_sources": ["europepmc", "pubmed", "biorxiv", "openalex", "semanticscholar", "crossref"],
+      "dataset_sources": ["ncbi_geo", "physionet", "gdc_tcga", "rcsb_pdb", "clinicaltrials", "dryad", "zenodo", "huggingface"],
+      "anchor_venues": ["Nature Methods", "Nature Biotechnology", "Bioinformatics", "PLOS Computational Biology", "ISMB", "RECOMB", "JAMIA", "CHIL", "MLHC"],
+      "core_metrics": ["AUPRC & AUROC (stratified by prevalence)", "Calibration / Decision-Curve Net Benefit", "External Cohort / Cross-Site Generalization", "Subgroup Equity (Age/Sex/Ancestry)", "Biological Enrichment / Pathway Validity"],
+      "common_methodology_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ],
+      "rigor_requirements": [
+        "Strict subject/patient/site/sequence-cluster grouped splitting (zero biological or patient leakage)",
+        "Explicit batch-effect & demographic confounder sensitivity checks + propensity/residual diagnostics",
+        "Cross-cohort external validation (or leave-one-hospital/study-out) + TRIPOD-AI / MIAME reporting alignment",
+        "Dual-tier data strategy: reproducible open-access pilot cohort + credentialed request-access confirmatory protocol (DUA/IRB)"
+      ]
+    },
+    "systems_sec_robotics": {
+      "label": "Systems, Security, Robotics & Engineering",
+      "default_venue": "ieee",
+      "arxiv_categories": ["cs.CR", "cs.OS", "cs.DC", "cs.RO", "cs.SY", "cs.SE", "eess.SY"],
+      "paper_sources": ["dblp", "openalex", "semanticscholar", "arxiv", "crossref"],
+      "dataset_sources": ["nvd_cve", "github", "zenodo", "harvard_dataverse", "datagov", "nasa_cmr", "huggingface"],
+      "anchor_venues": ["IEEE S&P", "ACM CCS", "USENIX Security", "NDSS", "OSDI", "SOSP", "SIGCOMM", "ICRA", "RSS", "IEEE TDSC"],
+      "core_metrics": ["Tail Latency (p50/p95/p99/p99.9)", "Throughput & Memory/Energy Overhead", "Attack Success Rate under Adaptive Adversary", "False Positive Rate at Fixed Recall", "Sim-to-Real / Fault-Injection Recovery"],
+      "common_methodology_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ],
+      "rigor_requirements": [
+        "Explicit threat/fault model defining adversary capabilities, trust boundaries, and non-goals",
+        "Adaptive adversary / white-box stress evaluation or systematic fault/perturbation sweep",
+        "Full resource Pareto characterization (p50/p95/p99 latency, throughput, CPU/RAM/energy overhead)",
+        "Deterministic artifact packaging (pinned seeds, trace replay scripts, hardware/OS spec table)"
+      ]
+    },
+    "general_stem": {
+      "label": "General STEM (Physics, Chemistry, Materials, Earth & Applied Math)",
+      "default_venue": "ieee",
+      "arxiv_categories": ["physics.comp-ph", "cond-mat.mtrl-sci", "physics.ao-ph", "math.NA", "stat.AP"],
+      "paper_sources": ["openalex", "semanticscholar", "arxiv", "crossref", "europepmc"],
+      "dataset_sources": ["zenodo", "figshare", "harvard_dataverse", "nasa_cmr", "dryad", "datagov", "openml"],
+      "anchor_venues": ["Physical Review Letters", "Journal of Computational Physics", "Nature Computational Science", "npj Computational Materials", "IEEE TGRS"],
+      "core_metrics": ["Conservation / Physical Invariance Error", "Out-of-Regime Extrapolation Error", "Uncertainty Coverage (95% PI)", "Computational Speedup vs Reference Solver"],
+      "common_methodology_cliches": [
+        "Black-box curve fitting on narrow parameter regimes without checking physical conservation laws or boundary conditions",
+        "Comparing ML surrogates against coarse/unconverged reference numerical solvers to inflate speedup",
+        "Evaluating interpolation accuracy inside training PDE/regime grids instead of unseen Reynolds/temperature/time extrapolation"
+      ],
+      "rigor_requirements": [
+        "Physical invariance, conservation residual, and mesh/grid convergence verification",
+        "Out-of-regime parameter extrapolation & stiff/chaotic stability horizon tests",
+        "Fair wall-clock comparison against converged numerical baselines at matched error tolerance"
+      ]
+    }
+  }
+}

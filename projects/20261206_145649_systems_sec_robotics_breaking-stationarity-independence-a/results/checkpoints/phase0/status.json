@@ -1,0 +1,13 @@
+{
+  "phase_id": "PHASE-0",
+  "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "status": "smoke_verified",
+  "gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written."
+}

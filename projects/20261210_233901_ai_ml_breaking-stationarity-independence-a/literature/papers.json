@@ -1,0 +1,893 @@
+{
+  "query": "biomolecules",
+  "niche": "ai_ml",
+  "total_raw": 24,
+  "total_unique": 20,
+  "sources": {
+    "openalex": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "arxiv": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "dblp": {
+      "count": 0,
+      "ok": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "crossref": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "semanticscholar": {
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 429: "
+    }
+  },
+  "landscape": {
+    "niche": "ai_ml",
+    "paper_count": 20,
+    "year_range": [
+      2013,
+      2026
+    ],
+    "top_venues": [
+      [
+        "Biomolecules",
+        7
+      ],
+      [
+        "arXiv",
+        6
+      ],
+      [
+        "Photochemistry and Photobiology",
+        1
+      ],
+      [
+        "Journal of Pharmaceutical Innovation",
+        1
+      ],
+      [
+        "Journal of Materials Chemistry B",
+        1
+      ],
+      [
+        "Current Opinion in Structural Biology",
+        1
+      ],
+      [
+        "Nature Machine Intelligence volume 7, pages1154-1167 (2025)",
+        1
+      ],
+      [
+        "Zenodo (CERN European Organization for Nuclear Research)",
+        1
+      ],
+      [
+        "MDPI AG",
+        1
+      ]
+    ],
+    "top_concepts": [
+      [
+        "q-bio.BM",
+        6
+      ],
+      [
+        "Biomolecule",
+        5
+      ],
+      [
+        "Nanotechnology",
+        5
+      ],
+      [
+        "cs.AI",
+        4
+      ],
+      [
+        "cs.LG",
+        4
+      ],
+      [
+        "Chemistry",
+        3
+      ],
+      [
+        "Nucleic acid",
+        2
+      ],
+      [
+        "Biology",
+        2
+      ],
+      [
+        "Materials science",
+        2
+      ],
+      [
+        "cs.CL",
+        2
+      ],
+      [
+        "q-bio.QM",
+        2
+      ],
+      [
+        "Biochemistry",
+        1
+      ]
+    ],
+    "rising_concepts": [
+      {
+        "concept": "q-bio.BM",
+        "recent": 3,
+        "older": 3,
+        "momentum": 1.0
+      },
+      {
+        "concept": "cs.AI",
+        "recent": 2,
+        "older": 2,
+        "momentum": 1.0
+      },
+      {
+        "concept": "cs.LG",
+        "recent": 2,
+        "older": 2,
+        "momentum": 1.0
+      }
+    ],
+    "top_methods": [
+      [
+        "molecular dynamics",
+        1
+      ],
+      [
+        "diffusion",
+        1
+      ]
+    ],
+    "top_datasets": [],
+    "sparse_method_dataset_pairs": [],
+    "limitations_bank": [
+      {
+        "text": "(4) We also compile and summarize the available resources and datasets to facilitate future work.",
+        "paper_uid": "arxiv:2403.01528",
+        "title": "Leveraging Biomolecule and Natural Language through Multi-Modal Learning: A Survey",
+        "year": 2024,
+        "doi": "",
+        "url": "https://arxiv.org/abs/2403.01528v3",
+        "citations": 0
+      }
+    ]
+  },
+  "papers": [
+    {
+      "uid": "oa:W3167623480",
+      "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+      "authors": [
+        "Maurício S. Baptista",
+        "Jean Cadet",
+        "Alexander Greer",
+        "Andrés H. Thomas"
+      ],
+      "year": 2021,
+      "venue": "Photochemistry and Photobiology",
+      "source": "openalex",
+      "doi": "10.1111/php.13470",
+      "arxiv_id": "",
+      "pmid": "34133762",
+      "pmcid": "",
+      "url": "https://doi.org/10.1111/php.13470",
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/php.13470",
+      "abstract": "Photosensitization reactions have been demonstrated to be largely responsible for the deleterious biological effects of UV and visible radiation, as well as for the curative actions of photomedicine. A large number of endogenous and exogenous photosensitizers, biological targets and mechanisms have been reported in the past few decades. Evolving from the original definitions of the type I and type II photosensitized oxidations, we now provide physicochemical frameworks, classifications and key examples of these mechanisms in order to organize, interpret and understand the vast information available in the literature and the new reports, which are in vigorous growth. This review surveys in an extended manner all identified photosensitization mechanisms of the major biomolecule groups such as nucleic acids, proteins, lipids bridging the gap with the subsequent biological processes. Also described are the effects of photosensitization in cells in which UVA and UVB irradiation triggers enzyme activation with the subsequent delayed generation of superoxide anion radical and nitric oxide. Definitions of photosensitized reactions are identified in biomolecules with key insights into cells and tissues.",
+      "tldr": "",
+      "citation_count": 233,
+      "influential_citation_count": 0,
+      "reference_count": 328,
+      "concepts": [
+        "Biomolecule",
+        "Nucleic acid",
+        "Chemistry",
+        "Biochemistry",
+        "Nanotechnology",
+        "Biophysics",
+        "Biology",
+        "Materials science"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3167623480",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3167623480"
+      }
+    },
+    {
+      "uid": "oa:W3119955246",
+      "title": "Transdermal Delivery Systems for Biomolecules",
+      "authors": [
+        "Ma. Concepción Peña‐Juárez",
+        "Omar Rodrigo Guadarrama-Escobar",
+        "José Juan Escobar‐Chávez"
+      ],
+      "year": 2021,
+      "venue": "Journal of Pharmaceutical Innovation",
+      "source": "openalex",
+      "doi": "10.1007/s12247-020-09525-2",
+      "arxiv_id": "",
+      "pmid": "33425065",
+      "pmcid": "7786146",
+      "url": "https://doi.org/10.1007/s12247-020-09525-2",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7786146/pdf/",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 116,
+      "influential_citation_count": 0,
+      "reference_count": 110,
+      "concepts": [
+        "Transdermal",
+        "Nanocarriers",
+        "Drug delivery",
+        "Biomolecule",
+        "Nanotechnology",
+        "Pharmacology",
+        "Drug",
+        "Medicine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3119955246",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3119955246"
+      }
+    },
+    {
+      "uid": "oa:W3045586750",
+      "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+      "authors": [
+        "Nicholas G. Fischer",
+        "Eliseu Aldrighi Münchow",
+        "Candan Tamerler",
+        "Marco C. Bottino",
+        "Conrado Aparicio"
+      ],
+      "year": 2020,
+      "venue": "Journal of Materials Chemistry B",
+      "source": "openalex",
+      "doi": "10.1039/d0tb01456g",
+      "arxiv_id": "",
+      "pmid": "32747882",
+      "pmcid": "7544669",
+      "url": "https://doi.org/10.1039/d0tb01456g",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7544669/",
+      "abstract": "Dental clinicians have relied for centuries on traditional dental materials (polymers, ceramics, metals, and composites) to restore oral health and function to patients. Clinical outcomes for many crucial dental therapies remain poor despite many decades of intense research on these materials. Recent attention has been paid to biomolecules as a chassis for engineered preventive, restorative, and regenerative approaches in dentistry. Indeed, biomolecules represent a uniquely versatile and precise tool to enable the design and development of bioinspired multifunctional dental materials to spur advancements in dentistry. In this review, we survey the range of biomolecules that have been used across dental biomaterials. Our particular focus is on the key biological activity imparted by each biomolecule toward prevention of dental and oral diseases as well as restoration of oral health. Additional emphasis is placed on the structure-function relationships between biomolecules and their biological activity, the unique challenges of each clinical condition, limitations of conventional therapies, and the advantages of each class of biomolecule for said challenge. Biomaterials for bone regeneration are not reviewed as numerous existing reviews on the topic have been recently published. We conclude our narrative review with an outlook on the future of biomolecules in dental biomaterials and potential avenues of innovation for biomaterial-based patient oral care.",
+      "tldr": "",
+      "citation_count": 70,
+      "influential_citation_count": 0,
+      "reference_count": 606,
+      "concepts": [
+        "Biomolecule",
+        "Nanotechnology",
+        "Materials science",
+        "Biomimetic materials"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3045586750",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3045586750"
+      }
+    },
+    {
+      "uid": "oa:W3206866461",
+      "title": "Fragment molecular orbital calculations for biomolecules",
+      "authors": [
+        "Kaori Fukuzawa",
+        "Shigenori Tanaka"
+      ],
+      "year": 2021,
+      "venue": "Current Opinion in Structural Biology",
+      "source": "openalex",
+      "doi": "10.1016/j.sbi.2021.08.010",
+      "arxiv_id": "",
+      "pmid": "34656048",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+      "pdf_url": "https://www.sciencedirect.com/science/article/am/pii/S0959440X21001329",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 68,
+      "influential_citation_count": 0,
+      "reference_count": 49,
+      "concepts": [
+        "Biomolecule",
+        "Intramolecular force",
+        "Fragment molecular orbital",
+        "Intermolecular force",
+        "Molecule",
+        "Molecular orbital",
+        "Chemistry",
+        "Nanotechnology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3206866461",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3206866461"
+      }
+    },
+    {
+      "uid": "arxiv:2606.01628",
+      "title": "Demystifying Multimodal Biomolecular Co-design With Intrinsic Geodesic Coupling",
+      "authors": [
+        "Keyue Qiu",
+        "Xintong Wang",
+        "Zhilong Zhang",
+        "Hao Zhou",
+        "Wei-Ying Ma"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2606.01628v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2606.01628v1",
+      "pdf_url": "https://arxiv.org/pdf/2606.01628v1.pdf",
+      "abstract": "Biomolecules such as proteins and small-molecule ligands play a central role in biological systems, arising from the tight interplay between sequence and three-dimensional structure. Recent generative models for biomolecular co-design aim to capture this interplay by jointly modeling coupled modalities. However, existing approaches largely adopt a parallel execution of marginal generative processes, implicitly enforcing fixed synchronous coupling. We argue that a critical but overlooked degree of freedom lies in how these marginal processes are temporally coupled during training and generation, where inappropriate coupling can introduce high-variance supervision and inconsistent intermediate states, affecting modality consistency. To address this, we introduce GeoCoupling, a systematic framework that optimizes for temporal couplings between heterogeneous modalities. Empirical results across structure-based drug design and unconditional protein design demonstrate the learned couplings consistently outperform synchronous and randomly coupled baselines, yielding biomolecules with improved physical validity and diversity.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.BM",
+        "cs.AI"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2606.01628v1"
+      }
+    },
+    {
+      "uid": "arxiv:2506.19862",
+      "title": "DualEquiNet: A Dual-Space Hierarchical Equivariant Network for Large Biomolecules",
+      "authors": [
+        "Junjie Xu",
+        "Jiahao Zhang",
+        "Mangal Prakash",
+        "Xiang Zhang",
+        "Suhang Wang"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2506.19862v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2506.19862v1",
+      "pdf_url": "https://arxiv.org/pdf/2506.19862v1.pdf",
+      "abstract": "Geometric graph neural networks (GNNs) that respect E(3) symmetries have achieved strong performance on small molecule modeling, but they face scalability and expressiveness challenges when applied to large biomolecules such as RNA and proteins. These systems require models that can simultaneously capture fine-grained atomic interactions, long-range dependencies across spatially distant components, and biologically relevant hierarchical structure, such as atoms forming residues, which in turn form higher-order domains. Existing geometric GNNs, which typically operate exclusively in either Euclidean or Spherical Harmonics space, are limited in their ability to capture both the fine-scale atomic details and the long-range, symmetry-aware dependencies required for modeling the multi-scale structure of large biomolecules. We introduce DualEquiNet, a Dual-Space Hierarchical Equivariant Network that constructs complementary representations in both Euclidean and Spherical Harmonics spaces to capture local geometry and global symmetry-aware features. DualEquiNet employs bidirectional cross-space message passing and a novel Cross-Space Interaction Pooling mechanism to hierarchically aggregate atomic features into biologically meaningful units, such as residues, enabling efficient and expressive multi-scale modeling for large biomolecular systems. DualEquiNet achieves state-of-the-art performance on multiple existing benchmarks for RNA property prediction and protein modeling, and outperforms prior methods on two newly introduced 3D structural benchmarks demonstrating its broad effectiveness across a range of large biomolecule modeling tasks.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.BM",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2506.19862v1"
+      }
+    },
+    {
+      "uid": "arxiv:2506.03157",
+      "title": "UniSim: A Unified Simulator for Time-Coarsened Dynamics of Biomolecules",
+      "authors": [
+        "Ziyang Yu",
+        "Wenbing Huang",
+        "Yang Liu"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2506.03157v4",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2506.03157v4",
+      "pdf_url": "https://arxiv.org/pdf/2506.03157v4.pdf",
+      "abstract": "Molecular Dynamics (MD) simulations are essential for understanding the atomic-level behavior of molecular systems, giving insights into their transitions and interactions. However, classical MD techniques are limited by the trade-off between accuracy and efficiency, while recent deep learning-based improvements have mostly focused on single-domain molecules, lacking transferability to unfamiliar molecular systems. Therefore, we propose \\textbf{Uni}fied \\textbf{Sim}ulator (UniSim), which leverages cross-domain knowledge to enhance the understanding of atomic interactions. First, we employ a multi-head pretraining approach to learn a unified atomic representation model from a large and diverse set of molecular data. Then, based on the stochastic interpolant framework, we learn the state transition patterns over long timesteps from MD trajectories, and introduce a force guidance module for rapidly adapting to different chemical environments. Our experiments demonstrate that UniSim achieves highly competitive performance across small molecules, peptides, and proteins.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.BM",
+        "cs.LG"
+      ],
+      "methods_detected": [
+        "molecular dynamics"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2506.03157v4"
+      }
+    },
+    {
+      "uid": "arxiv:2403.01528",
+      "title": "Leveraging Biomolecule and Natural Language through Multi-Modal Learning: A Survey",
+      "authors": [
+        "Qizhi Pei",
+        "Zhimeng Zhou",
+        "Kaiyuan Gao",
+        "Jinhua Zhu",
+        "Yue Wang",
+        "Zun Wang",
+        "Tao Qin",
+        "Lijun Wu",
+        "Rui Yan"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2403.01528v3",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2403.01528v3",
+      "pdf_url": "https://arxiv.org/pdf/2403.01528v3.pdf",
+      "abstract": "The integration of biomolecular modeling with natural language (BL) has emerged as a promising interdisciplinary area at the intersection of artificial intelligence, chemistry and biology. This approach leverages the rich, multifaceted descriptions of biomolecules contained within textual data sources to enhance our fundamental understanding and enable downstream computational tasks such as biomolecule property prediction. The fusion of the nuanced narratives expressed through natural language with the structural and functional specifics of biomolecules described via various molecular modeling techniques opens new avenues for comprehensively representing and analyzing biomolecules. By incorporating the contextual language data that surrounds biomolecules into their modeling, BL aims to capture a holistic view encompassing both the symbolic qualities conveyed through language as well as quantitative structural characteristics. In this review, we provide an extensive analysis of recent advancements achieved through cross modeling of biomolecules and natural language. (1) We begin by outlining the technical representations of biomolecules employed, including sequences, 2D graphs, and 3D structures. (2) We then examine in depth the rationale and key objectives underlying effective multi-modal integration of language and molecular data sources. (3) We subsequently survey the practical applications enabled to date in this developing research area. (4) We also compile and summarize the available resources and datasets to facilitate future work. (5) Looking ahead, we identify several promising research directions worthy of further exploration and investment to continue advancing the field. The related resources and contents are updating in https://github.com/QizhiPei/Awesome-Biomolecule-Language-Cross-Modeling.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.CL",
+        "cs.AI",
+        "q-bio.BM"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "(4) We also compile and summarize the available resources and datasets to facilitate future work."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2403.01528v3"
+      }
+    },
+    {
+      "uid": "arxiv:2406.01622",
+      "title": "Sifting through the Noise: A Survey of Diffusion Probabilistic Models and Their Applications to Biomolecules",
+      "authors": [
+        "Trevor Norton",
+        "Debswapna Bhattacharya"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2406.01622v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2406.01622v1",
+      "pdf_url": "https://arxiv.org/pdf/2406.01622v1.pdf",
+      "abstract": "Diffusion probabilistic models have made their way into a number of high-profile applications since their inception. In particular, there has been a wave of research into using diffusion models in the prediction and design of biomolecular structures and sequences. Their growing ubiquity makes it imperative for researchers in these fields to understand them. This paper serves as a general overview for the theory behind these models and the current state of research. We first introduce diffusion models and discuss common motifs used when applying them to biomolecules. We then present the significant outcomes achieved through the application of these models in generative and predictive tasks. This survey aims to provide readers with a comprehensive understanding of the increasingly critical role of diffusion models.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.BM",
+        "cs.AI",
+        "cs.LG",
+        "q-bio.QM"
+      ],
+      "methods_detected": [
+        "diffusion"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2406.01622v1"
+      }
+    },
+    {
+      "uid": "arxiv:2410.07919",
+      "title": "Advancing biomolecular understanding and design following human instructions",
+      "authors": [
+        "Xiang Zhuang",
+        "Keyan Ding",
+        "Tianwen Lyu",
+        "Yinuo Jiang",
+        "Xiaotong Li",
+        "Zhuoyi Xiang",
+        "Zeyuan Wang",
+        "Ming Qin",
+        "Kehua Feng",
+        "Jike Wang",
+        "Qiang Zhang",
+        "Huajun Chen"
+      ],
+      "year": 2024,
+      "venue": "Nature Machine Intelligence volume 7, pages1154-1167 (2025)",
+      "source": "arxiv",
+      "doi": "10.1038/s42256-025-01064-0",
+      "arxiv_id": "2410.07919v2",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2410.07919v2",
+      "pdf_url": "https://arxiv.org/pdf/2410.07919v2.pdf",
+      "abstract": "Understanding and designing biomolecules, such as proteins and small molecules, is central to advancing drug discovery, synthetic biology and enzyme engineering. Recent breakthroughs in artificial intelligence have revolutionized biomolecular research, achieving remarkable accuracy in biomolecular prediction and design. However, a critical gap remains between artificial intelligence's computational capabilities and researchers' intuitive goals, particularly in using natural language to bridge complex tasks with human intentions. Large language models have shown potential to interpret human intentions, yet their application to biomolecular research remains nascent due to challenges including specialized knowledge requirements, multimodal data integration, and semantic alignment between natural language and biomolecules. To address these limitations, we present InstructBioMol, a large language model designed to bridge natural language and biomolecules through a comprehensive any-to-any alignment of natural language, molecules and proteins. This model can integrate multimodal biomolecules as the input, and enable researchers to articulate design goals in natural language, providing biomolecular outputs that meet precise biological needs. Experimental results demonstrate that InstructBioMol can understand and design biomolecules following human instructions. In particular, it can generate drug molecules with a 10% improvement in binding affinity and design enzymes that achieve an enzyme-substrate pair prediction score of 70.4. This highlights its potential to transform real-world biomolecular research. The code is available at https://github.com/HICAI-ZJU/InstructBioMol.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "cs.CL",
+        "q-bio.BM"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2410.07919v2"
+      }
+    },
+    {
+      "uid": "oa:W7224009234",
+      "title": "Biomolecules",
+      "authors": [
+        "Mrs. Shweta Sachin Varade"
+      ],
+      "year": 2023,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "source": "openalex",
+      "doi": "10.5281/zenodo.23686375",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.5281/zenodo.23686375",
+      "pdf_url": "https://doi.org/10.5281/zenodo.23686375",
+      "abstract": "Biomolecule, also called biological molecule, is a loosely used term for molecules present in organisms thatare essentially to one or more typically biological process such as cell division, morphogenesis ordevelopment. They have a wide range of sizes and structures and perform a vast array of functions. The fourmajor types of biomolecules are carbohydrates, lipids, nucleic acids, and proteins. Biology and its subfields of biochemistry and molecular biology study biomolecules and their reactions. Mostbiomolecules are organic compounds, and just four elements—oxygen, carbon, hydrogen, and nitrogen—make up 96% of the human body`s mass.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "Biomolecule",
+        "Nucleic acid",
+        "Chemistry",
+        "Biological organism",
+        "Nanotechnology",
+        "Computational biology",
+        "Biology",
+        "Process (computing)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W7224009234",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7224009234"
+      }
+    },
+    {
+      "uid": "arxiv:2304.02656",
+      "title": "Graph Representation Learning for Interactive Biomolecule Systems",
+      "authors": [
+        "Xinye Xiong",
+        "Bingxin Zhou",
+        "Yu Guang Wang"
+      ],
+      "year": 2023,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2304.02656v1",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2304.02656v1",
+      "pdf_url": "https://arxiv.org/pdf/2304.02656v1.pdf",
+      "abstract": "Advances in deep learning models have revolutionized the study of biomolecule systems and their mechanisms. Graph representation learning, in particular, is important for accurately capturing the geometric information of biomolecules at different levels. This paper presents a comprehensive review of the methodologies used to represent biological molecules and systems as computer-recognizable objects, such as sequences, graphs, and surfaces. Moreover, it examines how geometric deep learning models, with an emphasis on graph-based techniques, can analyze biomolecule data to enable drug discovery, protein characterization, and biological system analysis. The study concludes with an overview of the current state of the field, highlighting the challenges that exist and the potential future research directions.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.QM",
+        "cs.LG"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2304.02656v1"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom13020199",
+      "title": "Acknowledgment to the Reviewers of Biomolecules in 2022",
+      "authors": [],
+      "year": 2023,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom13020199",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom13020199",
+      "pdf_url": "",
+      "abstract": "High-quality academic publishing is built on rigorous peer review [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "13",
+        "issue": "2",
+        "pages": "199",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom12020296",
+      "title": "Acknowledgment to Reviewers of Biomolecules in 2021",
+      "authors": [],
+      "year": 2022,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom12020296",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom12020296",
+      "pdf_url": "",
+      "abstract": "Rigorous peer-reviews are the basis of high-quality academic publishing [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "12",
+        "issue": "2",
+        "pages": "296",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom11020151",
+      "title": "Acknowledgment to Reviewers of Biomolecules in 2020",
+      "authors": [],
+      "year": 2021,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom11020151",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom11020151",
+      "pdf_url": "",
+      "abstract": "Peer review is the driving force of journal development, and reviewers are gatekeepers who ensure that Biomolecules maintains its standards for the high quality of its published papers [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "11",
+        "issue": "2",
+        "pages": "151",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom10010145",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2019",
+      "authors": [
+        "Biomolecules Editorial Office"
+      ],
+      "year": 2020,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom10010145",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom10010145",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "10",
+        "issue": "1",
+        "pages": "145",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom9010036",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2018",
+      "authors": [],
+      "year": 2019,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom9010036",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom9010036",
+      "pdf_url": "",
+      "abstract": "Rigorous peer-review is the cornerstone of high-quality academic publishing [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "9",
+        "issue": "1",
+        "pages": "36",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom6010013",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2015",
+      "authors": [],
+      "year": 2016,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom6010013",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom6010013",
+      "pdf_url": "",
+      "abstract": "The editors of Biomolecules would like to express their sincere gratitude to the following reviewers for assessing manuscripts in 2015. [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "6",
+        "issue": "1",
+        "pages": "13",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom4010289",
+      "title": "Acknowledgement to Reviewers of Biomolecules in 2013",
+      "authors": [
+        "Biomolecules Editorial Office"
+      ],
+      "year": 2014,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom4010289",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom4010289",
+      "pdf_url": "",
+      "abstract": "The editors of Biomolecules would like to express their sincere gratitude to the following reviewers for assessing manuscripts in 2013. [...]",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "4",
+        "issue": "1",
+        "pages": "289-290",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biomolecules",
+      "title": "Biomolecules",
+      "authors": [],
+      "year": 2013,
+      "venue": "MDPI AG",
+      "source": "crossref",
+      "doi": "10.3390/biomolecules",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biomolecules",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "MDPI AG",
+        "type": "journal"
+      }
+    }
+  ]
+}

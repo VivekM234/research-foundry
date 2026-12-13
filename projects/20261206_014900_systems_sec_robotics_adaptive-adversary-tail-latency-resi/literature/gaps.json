@@ -1,0 +1,1040 @@
+{
+  "selected_gap_id": "GAP-03",
+  "gaps": [
+    {
+      "gap_id": "GAP-03",
+      "title": "Adaptive-Adversary & Tail-Latency Resilience in Adversarial Robustness In Edge Robotics Under Realistic Fault & Workload Traces",
+      "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+      "niche": "systems_sec_robotics",
+      "problem_statement": "Prior evaluations test static threat/fault profiles and mean throughput while ignoring adaptive adversaries and p99/p99.9 latency explosions under contention.",
+      "hypothesis": "Explicitly auditing and removing spurious/confounder pathways preserves >=95% of true task signal under interventional/adaptive stress while exposing >=25% collapse in naive SOTA baselines.",
+      "null_hypothesis": "Confounder-invariant modeling shows no robustness advantage over standard SOTA under interventional stress tests.",
+      "why_existing_methods_fail": "Standard validation treats correlated artifacts as valid predictors and lacks negative-control confound checks.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W7133239785",
+          "bibtex_key": "zhao2023evaluating",
+          "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+          "authors": [
+            "Yunqing Zhao",
+            "Tianyu Pang",
+            "Chao Du",
+            "Xiao Yang"
+          ],
+          "year": 2023,
+          "venue": "neural information processing systems",
+          "doi": "10.52202/075280-2355",
+          "arxiv_id": "2305.16934",
+          "url": "https://doi.org/10.52202/075280-2355",
+          "citation_count": 614
+        },
+        {
+          "uid": "oa:W4221156702",
+          "bibtex_key": "zhang2022adversarial",
+          "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+          "authors": [
+            "Qingzhao Zhang",
+            "Shengtuo Hu",
+            "Jiachen Sun",
+            "Qi Alfred Chen"
+          ],
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "doi": "10.1109/cvpr52688.2022.01473",
+          "arxiv_id": "2201.05057",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+          "citation_count": 253
+        },
+        {
+          "uid": "oa:W4399838044",
+          "bibtex_key": "wu2025dissecting",
+          "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+          "authors": [
+            "Chen Henry Wu",
+            "Shah, Rishi",
+            "Jing Yu Koh",
+            "Ruslan Salakhutdinov"
+          ],
+          "year": 2025,
+          "venue": "International Conference on Learning Representations",
+          "doi": "10.48550/arxiv.2406.12814",
+          "arxiv_id": "2406.12814",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+          "citation_count": 195
+        },
+        {
+          "uid": "oa:W4404649934",
+          "bibtex_key": "wang2025exploring",
+          "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+          "authors": [
+            "Taowen Wang",
+            "Cheng Han",
+            "James Liang",
+            "Wenhao Yang"
+          ],
+          "year": 2025,
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "doi": "10.1109/iccv51701.2025.00653",
+          "arxiv_id": "2411.13587",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00653",
+          "citation_count": 140
+        },
+        {
+          "uid": "oa:W3130354627",
+          "bibtex_key": "wang2021robot",
+          "title": "RobOT: Robustness-Oriented Testing for Deep Learning Systems",
+          "authors": [
+            "Jingyi Wang",
+            "Jialuo Chen",
+            "Youcheng Sun",
+            "Xingjun Ma"
+          ],
+          "year": 2021,
+          "venue": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+          "doi": "10.1109/icse43902.2021.00038",
+          "arxiv_id": "2102.05913",
+          "url": "https://doi.org/10.1109/icse43902.2021.00038",
+          "citation_count": 106
+        }
+      ],
+      "unsolved_assumptions": [
+        "Compare naive random-split vs grouped/external-site performance and invariance diagnostics.",
+        "Deconfounded grouped validation, adversarial batch invariance test, and subgroup equity audit."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "hf:stindardlogic/adversarial-robustness-dpo-100k",
+          "name": "stindardlogic/adversarial-robustness-dpo-100k",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/stindardlogic/adversarial-robustness-dpo-100k",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tAdversarial Robustness DPO (100K)\n\t\n\n100,000 DPO preference pairs for training models to recognize and resist adversarial attacks. Each pair includes an attack prompt, a chosen response that correctly identifies and handles the attack, and a rejected response that falls for the attack.\nCovers 7 attack categories and 21 attack subtypes including p",
+          "domains": [],
+          "license_name": "apache-2.0",
+          "size_hint": "61 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('stindardlogic/adversarial-robustness-dpo-100k')\"",
+          "relevance_score": 0.5
+        },
+        {
+          "uid": "catalog:nist_nvd_cisa_kev",
+          "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://nvd.nist.gov/developers/vulnerabilities",
+          "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:ieee_dataport_request",
+          "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://ieee-dataport.org/",
+          "description": "IEEE DataPort",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+          "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+          "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+          "download_command": "",
+          "relevance_score": 0.45
+        },
+        {
+          "uid": "hf:sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "name": "sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tReproduction: A Coin Flip for Safety - LLM Judges Fail to Reliably Measure Adversarial Robustness\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tPaper Information\n\t\n\n\nTitle: A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness\nOpenReview ID: RgnoWsmYBM\nConference: ICML 2026\nTask: Evaluate 4 LLM-based safety judges on 6,642 human-verified adversaria",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "41 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness')\"",
+          "relevance_score": 0.5
+        }
+      ],
+      "proposed_method_concept": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+      "baselines_to_beat": [
+        "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+        "Grouped-split unadjusted SOTA model",
+        "Propensity / linear residual deconfounding baseline",
+        "Domain-adversarial baseline"
+      ],
+      "novelty_score": 0.91,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.907,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+      "estimated_compute_days": "5-10 days",
+      "signature": "baa69481428c4d6d"
+    },
+    {
+      "gap_id": "GAP-01",
+      "title": "Breaking Stationarity & Independence Assumptions in Adversarial Robustness In Edge Robotics via Stress-Tested Foundation Model",
+      "gap_class": "ASSUMPTION_VIOLATION",
+      "niche": "systems_sec_robotics",
+      "problem_statement": "Across 23 retrieved studies in Systems, Security, Robotics & Engineering, dominant reinforcement learning formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+      "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over reinforcement learning reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+      "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched reinforcement learning baselines under grouped OOD splits.",
+      "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives; Security evaluation against static or non-adaptive attackers that ignore the proposed defense.",
+      "supporting_papers": [
+        {
+          "uid": "arxiv:2606.14270",
+          "bibtex_key": "hou2026robust",
+          "title": "Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning",
+          "authors": [
+            "Haidong Hou",
+            "Zhangguo Yu",
+            "Tao Han",
+            "Hengbo Qi"
+          ],
+          "year": 2026,
+          "venue": "IEEE Robotics and Automation Letters, 2026",
+          "doi": "10.1109/LRA.2026.3701481",
+          "arxiv_id": "2606.14270v1",
+          "url": "https://arxiv.org/abs/2606.14270v1",
+          "citation_count": 0
+        },
+        {
+          "uid": "arxiv:2409.19617",
+          "bibtex_key": "kobayashi2024lira",
+          "title": "LiRA: Light-Robust Adversary for Model-based Reinforcement Learning in Real World",
+          "authors": [
+            "Taisuke Kobayashi"
+          ],
+          "year": 2024,
+          "venue": "Robotics and Autonomous Systems, 2025",
+          "doi": "10.1016/j.robot.2025.105057",
+          "arxiv_id": "2409.19617v2",
+          "url": "https://arxiv.org/abs/2409.19617v2",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W7133239785",
+          "bibtex_key": "zhao2023evaluating",
+          "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+          "authors": [
+            "Yunqing Zhao",
+            "Tianyu Pang",
+            "Chao Du",
+            "Xiao Yang"
+          ],
+          "year": 2023,
+          "venue": "neural information processing systems",
+          "doi": "10.52202/075280-2355",
+          "arxiv_id": "2305.16934",
+          "url": "https://doi.org/10.52202/075280-2355",
+          "citation_count": 614
+        },
+        {
+          "uid": "oa:W4221156702",
+          "bibtex_key": "zhang2022adversarial",
+          "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+          "authors": [
+            "Qingzhao Zhang",
+            "Shengtuo Hu",
+            "Jiachen Sun",
+            "Qi Alfred Chen"
+          ],
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "doi": "10.1109/cvpr52688.2022.01473",
+          "arxiv_id": "2201.05057",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+          "citation_count": 253
+        },
+        {
+          "uid": "oa:W4399838044",
+          "bibtex_key": "wu2025dissecting",
+          "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+          "authors": [
+            "Chen Henry Wu",
+            "Shah, Rishi",
+            "Jing Yu Koh",
+            "Ruslan Salakhutdinov"
+          ],
+          "year": 2025,
+          "venue": "International Conference on Learning Representations",
+          "doi": "10.48550/arxiv.2406.12814",
+          "arxiv_id": "2406.12814",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+          "citation_count": 195
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+        "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "hf:stindardlogic/adversarial-robustness-dpo-100k",
+          "name": "stindardlogic/adversarial-robustness-dpo-100k",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/stindardlogic/adversarial-robustness-dpo-100k",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tAdversarial Robustness DPO (100K)\n\t\n\n100,000 DPO preference pairs for training models to recognize and resist adversarial attacks. Each pair includes an attack prompt, a chosen response that correctly identifies and handles the attack, and a rejected response that falls for the attack.\nCovers 7 attack categories and 21 attack subtypes including p",
+          "domains": [],
+          "license_name": "apache-2.0",
+          "size_hint": "61 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('stindardlogic/adversarial-robustness-dpo-100k')\"",
+          "relevance_score": 0.5
+        },
+        {
+          "uid": "catalog:nist_nvd_cisa_kev",
+          "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://nvd.nist.gov/developers/vulnerabilities",
+          "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:ieee_dataport_request",
+          "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://ieee-dataport.org/",
+          "description": "IEEE DataPort",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+          "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+          "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+          "download_command": "",
+          "relevance_score": 0.45
+        },
+        {
+          "uid": "hf:sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "name": "sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tReproduction: A Coin Flip for Safety - LLM Judges Fail to Reliably Measure Adversarial Robustness\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tPaper Information\n\t\n\n\nTitle: A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness\nOpenReview ID: RgnoWsmYBM\nConference: ICML 2026\nTask: Evaluate 4 LLM-based safety judges on 6,642 human-verified adversaria",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "41 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness')\"",
+          "relevance_score": 0.5
+        }
+      ],
+      "proposed_method_concept": "A dual-objective structural decomposition combining reinforcement learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+      "baselines_to_beat": [
+        "Standard empirical risk / classical baseline (foundation model)",
+        "Published SOTA reinforcement learning baseline (reproduced with matched compute)",
+        "Domain-adapted / post-hoc temperature-scaled baseline",
+        "Ablated variant removing structural invariance penalty"
+      ],
+      "novelty_score": 0.9,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.903,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+      "estimated_compute_days": "6-10 days",
+      "signature": "b3b5f2229e628246"
+    },
+    {
+      "gap_id": "GAP-02",
+      "title": "Resolving Unaddressed Generalization Bottlenecks in Adversarial Robustness In Edge Robotics: Cross-Cohort & Regime Extrapolation",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "niche": "systems_sec_robotics",
+      "problem_statement": "Empirical limitation mining across retrieved abstracts/full-texts explicitly surfaces unresolved constraints (e.g., Using Adversarial Self-Play to Generate Challenging, Realistic Edge Ca (2026): \"Traditional evaluation pipelines, which rely on fixed test suites or stochastic environment sampling, often fail to expose latent vulnerabilities because they lack the capacity to systematically generate both realistic a\"). Existing works leave cross-regime transfer and tail failure modes unverified.",
+      "hypothesis": "A regime-aware adaptation protocol trained on big-open source corpora and stress-tested on disjoint niche cohorts reduces worst-subgroup degradation by >=20% compared to pooled empirical training.",
+      "null_hypothesis": "Regime-aware adaptation performs equivalently to standard pooled fine-tuning on worst-subgroup OOD metrics.",
+      "why_existing_methods_fail": "Pooled optimization overfits source cohort artifacts; Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W7240444042",
+          "bibtex_key": "serbes2023adversarial",
+          "title": "Adversarial robustness and generalization",
+          "authors": [
+            "Duygu Serbes"
+          ],
+          "year": 2023,
+          "venue": "Boğaziçi University - AVESIS",
+          "doi": "",
+          "arxiv_id": "",
+          "url": "https://avesis.bogazici.edu.tr/advisingTheses/details/40e5b31f-3cf2-4cfd-bb8c-accea5718e58/oai",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W7133239785",
+          "bibtex_key": "zhao2023evaluating",
+          "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+          "authors": [
+            "Yunqing Zhao",
+            "Tianyu Pang",
+            "Chao Du",
+            "Xiao Yang"
+          ],
+          "year": 2023,
+          "venue": "neural information processing systems",
+          "doi": "10.52202/075280-2355",
+          "arxiv_id": "2305.16934",
+          "url": "https://doi.org/10.52202/075280-2355",
+          "citation_count": 614
+        },
+        {
+          "uid": "oa:W4221156702",
+          "bibtex_key": "zhang2022adversarial",
+          "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+          "authors": [
+            "Qingzhao Zhang",
+            "Shengtuo Hu",
+            "Jiachen Sun",
+            "Qi Alfred Chen"
+          ],
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "doi": "10.1109/cvpr52688.2022.01473",
+          "arxiv_id": "2201.05057",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+          "citation_count": 253
+        },
+        {
+          "uid": "oa:W4399838044",
+          "bibtex_key": "wu2025dissecting",
+          "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+          "authors": [
+            "Chen Henry Wu",
+            "Shah, Rishi",
+            "Jing Yu Koh",
+            "Ruslan Salakhutdinov"
+          ],
+          "year": 2025,
+          "venue": "International Conference on Learning Representations",
+          "doi": "10.48550/arxiv.2406.12814",
+          "arxiv_id": "2406.12814",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+          "citation_count": 195
+        },
+        {
+          "uid": "oa:W4404649934",
+          "bibtex_key": "wang2025exploring",
+          "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+          "authors": [
+            "Taowen Wang",
+            "Cheng Han",
+            "James Liang",
+            "Wenhao Yang"
+          ],
+          "year": 2025,
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "doi": "10.1109/iccv51701.2025.00653",
+          "arxiv_id": "2411.13587",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00653",
+          "citation_count": 140
+        }
+      ],
+      "unsolved_assumptions": [
+        "Contrast in-distribution benchmark metrics with unmeasured external-cohort/OOD shift regimes.",
+        "Leave-one-domain-out & progressive shift-intensity evaluation with calibration coverage."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "hf:stindardlogic/adversarial-robustness-dpo-100k",
+          "name": "stindardlogic/adversarial-robustness-dpo-100k",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/stindardlogic/adversarial-robustness-dpo-100k",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tAdversarial Robustness DPO (100K)\n\t\n\n100,000 DPO preference pairs for training models to recognize and resist adversarial attacks. Each pair includes an attack prompt, a chosen response that correctly identifies and handles the attack, and a rejected response that falls for the attack.\nCovers 7 attack categories and 21 attack subtypes including p",
+          "domains": [],
+          "license_name": "apache-2.0",
+          "size_hint": "61 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('stindardlogic/adversarial-robustness-dpo-100k')\"",
+          "relevance_score": 0.5
+        },
+        {
+          "uid": "catalog:nist_nvd_cisa_kev",
+          "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://nvd.nist.gov/developers/vulnerabilities",
+          "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:ieee_dataport_request",
+          "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://ieee-dataport.org/",
+          "description": "IEEE DataPort",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+          "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+          "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+          "download_command": "",
+          "relevance_score": 0.45
+        },
+        {
+          "uid": "hf:sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "name": "sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tReproduction: A Coin Flip for Safety - LLM Judges Fail to Reliably Measure Adversarial Robustness\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tPaper Information\n\t\n\n\nTitle: A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness\nOpenReview ID: RgnoWsmYBM\nConference: ICML 2026\nTask: Evaluate 4 LLM-based safety judges on 6,642 human-verified adversaria",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "41 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness')\"",
+          "relevance_score": 0.5
+        }
+      ],
+      "proposed_method_concept": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+      "baselines_to_beat": [
+        "Classical statistical / domain heuristic baseline",
+        "Pooled SOTA backbone (standard split & ERM)",
+        "IRM / GroupDRO invariance baseline",
+        "Test-time adaptation without structural anchor"
+      ],
+      "novelty_score": 0.89,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.899,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+      "estimated_compute_days": "7-14 days",
+      "signature": "c14835f7e639e6c8"
+    },
+    {
+      "gap_id": "GAP-04",
+      "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Adversarial Robustness In Edge Robotics Under Compute/Operational Constraints",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "niche": "systems_sec_robotics",
+      "problem_statement": "Existing adversarial robustness in edge robotics pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.",
+      "hypothesis": "Directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost.",
+      "null_hypothesis": "Decision-aligned optimization achieves identical Pareto frontier and risk coverage as post-hoc thresholding.",
+      "why_existing_methods_fail": "Surrogate cross-entropy/MSE optimization ignores asymmetric error costs and budget constraints.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W7138061442",
+          "bibtex_key": "kaczmarek2026benchmarking",
+          "title": "Benchmarking the Energy Cost of Assurance in Neuromorphic Edge Robotics",
+          "authors": [
+            "Sylvester Kaczmarek"
+          ],
+          "year": 2026,
+          "venue": "arXiv",
+          "doi": "10.48550/arxiv.2603.13880",
+          "arxiv_id": "2603.13880",
+          "url": "http://arxiv.org/abs/2603.13880",
+          "citation_count": 0
+        },
+        {
+          "uid": "arxiv:2603.13880",
+          "bibtex_key": "kaczmarek2026benchmarking",
+          "title": "Benchmarking the Energy Cost of Assurance in Neuromorphic Edge Robotics",
+          "authors": [
+            "Sylvester Kaczmarek"
+          ],
+          "year": 2026,
+          "venue": "arXiv",
+          "doi": "",
+          "arxiv_id": "2603.13880v1",
+          "url": "https://arxiv.org/abs/2603.13880v1",
+          "citation_count": 0
+        },
+        {
+          "uid": "arxiv:2611.08577",
+          "bibtex_key": "team2026meituanrobotics0",
+          "title": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
+          "authors": [
+            "Meituan Robotics Team",
+            "Caicheng Wang",
+            "Chen Zhao",
+            "Chengpeng Jin"
+          ],
+          "year": 2026,
+          "venue": "arXiv",
+          "doi": "",
+          "arxiv_id": "2611.08577v3",
+          "url": "https://arxiv.org/abs/2611.08577v3",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W7133239785",
+          "bibtex_key": "zhao2023evaluating",
+          "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+          "authors": [
+            "Yunqing Zhao",
+            "Tianyu Pang",
+            "Chao Du",
+            "Xiao Yang"
+          ],
+          "year": 2023,
+          "venue": "neural information processing systems",
+          "doi": "10.52202/075280-2355",
+          "arxiv_id": "2305.16934",
+          "url": "https://doi.org/10.52202/075280-2355",
+          "citation_count": 614
+        },
+        {
+          "uid": "oa:W4221156702",
+          "bibtex_key": "zhang2022adversarial",
+          "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+          "authors": [
+            "Qingzhao Zhang",
+            "Shengtuo Hu",
+            "Jiachen Sun",
+            "Qi Alfred Chen"
+          ],
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "doi": "10.1109/cvpr52688.2022.01473",
+          "arxiv_id": "2201.05057",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+          "citation_count": 253
+        }
+      ],
+      "unsolved_assumptions": [
+        "Show mismatch between reported proxy scores and operational/physical/clinical decision utility.",
+        "Decision-curve / conformal risk / physical conservation residual comparison against proxy-trained baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "hf:stindardlogic/adversarial-robustness-dpo-100k",
+          "name": "stindardlogic/adversarial-robustness-dpo-100k",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/stindardlogic/adversarial-robustness-dpo-100k",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tAdversarial Robustness DPO (100K)\n\t\n\n100,000 DPO preference pairs for training models to recognize and resist adversarial attacks. Each pair includes an attack prompt, a chosen response that correctly identifies and handles the attack, and a rejected response that falls for the attack.\nCovers 7 attack categories and 21 attack subtypes including p",
+          "domains": [],
+          "license_name": "apache-2.0",
+          "size_hint": "61 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('stindardlogic/adversarial-robustness-dpo-100k')\"",
+          "relevance_score": 0.5
+        },
+        {
+          "uid": "catalog:nist_nvd_cisa_kev",
+          "name": "NIST National Vulnerability Database (NVD) & CISA KEV",
+          "source": "curated_registry",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://nvd.nist.gov/developers/vulnerabilities",
+          "description": "NIST NVD / CISA Known Exploited Vulnerabilities",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open REST API v2.0 + JSON feeds; optional free NVD API key increases burst rate limit.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "GitHub Security Advisories (OSV) & CISA KEV JSON.",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:ieee_dataport_request",
+          "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://ieee-dataport.org/",
+          "description": "IEEE DataPort",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+          "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+          "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+          "download_command": "",
+          "relevance_score": 0.45
+        },
+        {
+          "uid": "hf:sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "name": "sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tReproduction: A Coin Flip for Safety - LLM Judges Fail to Reliably Measure Adversarial Robustness\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tPaper Information\n\t\n\n\nTitle: A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness\nOpenReview ID: RgnoWsmYBM\nConference: ICML 2026\nTask: Evaluate 4 LLM-based safety judges on 6,642 human-verified adversaria",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "41 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness')\"",
+          "relevance_score": 0.5
+        }
+      ],
+      "proposed_method_concept": "Risk-constrained Lagrangian training objective with finite-sample conformal wrappers and multi-fidelity budgeted inference.",
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "signature": "230ebe10f4e21589"
+    },
+    {
+      "gap_id": "GAP-05",
+      "title": "Missing-Modality Resilient Cross-Source Synthesis for Adversarial Robustness In Edge Robotics Combining Popular & Niche Corpora",
+      "gap_class": "MULTIMODAL_CROSS_DOMAIN_SYNTHESIS",
+      "niche": "systems_sec_robotics",
+      "problem_statement": "Large open hubs and specialized niche scientific repositories capture complementary signals for adversarial robustness in edge robotics, yet current pipelines assume complete aligned modalities and break when niche modalities are sparse.",
+      "hypothesis": "Cross-modal contrastive alignment with reliability-gated fusion maintains calibrated predictions even under 50% missing niche modality dropout.",
+      "null_hypothesis": "Reliability-gated fusion provides no gain over imputation + late fusion under modality dropout.",
+      "why_existing_methods_fail": "Naive early/late fusion degrades below unimodal baselines when one modality is noisy or partially missing.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W7133239785",
+          "bibtex_key": "zhao2023evaluating",
+          "title": "On Evaluating Adversarial Robustness of Large Vision-Language Models",
+          "authors": [
+            "Yunqing Zhao",
+            "Tianyu Pang",
+            "Chao Du",
+            "Xiao Yang"
+          ],
+          "year": 2023,
+          "venue": "neural information processing systems",
+          "doi": "10.52202/075280-2355",
+          "arxiv_id": "2305.16934",
+          "url": "https://doi.org/10.52202/075280-2355",
+          "citation_count": 614
+        },
+        {
+          "uid": "oa:W4399838044",
+          "bibtex_key": "wu2025dissecting",
+          "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+          "authors": [
+            "Chen Henry Wu",
+            "Shah, Rishi",
+            "Jing Yu Koh",
+            "Ruslan Salakhutdinov"
+          ],
+          "year": 2025,
+          "venue": "International Conference on Learning Representations",
+          "doi": "10.48550/arxiv.2406.12814",
+          "arxiv_id": "2406.12814",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/460a1d8eac34125dad453b28d6d64446-Abstract-Conference.html",
+          "citation_count": 195
+        },
+        {
+          "uid": "arxiv:2611.08577",
+          "bibtex_key": "team2026meituanrobotics0",
+          "title": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
+          "authors": [
+            "Meituan Robotics Team",
+            "Caicheng Wang",
+            "Chen Zhao",
+            "Chengpeng Jin"
+          ],
+          "year": 2026,
+          "venue": "arXiv",
+          "doi": "",
+          "arxiv_id": "2611.08577v3",
+          "url": "https://arxiv.org/abs/2611.08577v3",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W4221156702",
+          "bibtex_key": "zhang2022adversarial",
+          "title": "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles",
+          "authors": [
+            "Qingzhao Zhang",
+            "Shengtuo Hu",
+            "Jiachen Sun",
+            "Qi Alfred Chen"
+          ],
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "doi": "10.1109/cvpr52688.2022.01473",
+          "arxiv_id": "2201.05057",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01473",
+          "citation_count": 253
+        },
+        {
+          "uid": "oa:W4404649934",
+          "bibtex_key": "wang2025exploring",
+          "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+          "authors": [
+            "Taowen Wang",
+            "Cheng Han",
+            "James Liang",
+            "Wenhao Yang"
+          ],
+          "year": 2025,
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "doi": "10.1109/iccv51701.2025.00653",
+          "arxiv_id": "2411.13587",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00653",
+          "citation_count": 140
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify separate big-open and niche corpora never integrated under missing-modality stress tests.",
+        "Modality-dropout robustness sweep + uncertainty-weighted fusion vs unimodal/naive fusion baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "hf:stindardlogic/adversarial-robustness-dpo-100k",
+          "name": "stindardlogic/adversarial-robustness-dpo-100k",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/stindardlogic/adversarial-robustness-dpo-100k",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tAdversarial Robustness DPO (100K)\n\t\n\n100,000 DPO preference pairs for training models to recognize and resist adversarial attacks. Each pair includes an attack prompt, a chosen response that correctly identifies and handles the attack, and a rejected response that falls for the attack.\nCovers 7 attack categories and 21 attack subtypes including p",
+          "domains": [],
+          "license_name": "apache-2.0",
+          "size_hint": "61 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('stindardlogic/adversarial-robustness-dpo-100k')\"",
+          "relevance_score": 0.5
+        },
+        {
+          "uid": "cisa_kev:CVE-2026-85046",
+          "name": "CISA KEV CVE-2026-85046: Google Chromium V8 Type Confusion Vulnerability",
+          "source": "nvd_cve",
+          "tier": "niche_open",
+          "access_model": "instant_download",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85046",
+          "description": "Google Chromium V8 contains a type confusion vulnerability that allows a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, an",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 0.25
+        },
+        {
+          "uid": "catalog:ieee_dataport_request",
+          "name": "IEEE DataPort (Open & Request/Competition Datasets)",
+          "source": "curated_registry",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://ieee-dataport.org/",
+          "description": "IEEE DataPort",
+          "domains": [
+            "systems_sec_robotics",
+            "ai_ml",
+            "general_stem"
+          ],
+          "license_name": "",
+          "size_hint": "",
+          "request_procedure": "Open-access datasets download free with IEEE DataPort account; restricted datasets require submitting dataset access request to the dataset custodian.",
+          "typical_approval_time": "Instant (Open) to 5 business days (Custodian-approved)",
+          "open_proxy_alternative": "Zenodo / Harvard Dataverse robotics & communications traces.",
+          "download_command": "",
+          "relevance_score": 0.45
+        },
+        {
+          "uid": "hf:sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "name": "sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "source": "huggingface",
+          "tier": "big_open",
+          "access_model": "api_free",
+          "url": "https://huggingface.co/datasets/sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tReproduction: A Coin Flip for Safety - LLM Judges Fail to Reliably Measure Adversarial Robustness\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tPaper Information\n\t\n\n\nTitle: A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness\nOpenReview ID: RgnoWsmYBM\nConference: ICML 2026\nTask: Evaluate 4 LLM-based safety judges on 6,642 human-verified adversaria",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "41 downloads",
+          "request_procedure": "Instant load via HuggingFace datasets library or Parquet API.",
+          "typical_approval_time": "Instant",
+          "open_proxy_alternative": "",
+          "download_command": "python -c \"from datasets import load_dataset; ds = load_dataset('sabaridsnfuji/repro-a-coin-flip-for-safety-llm-judges-fail-to-reliably-measure-adversarial-robustness')\"",
+          "relevance_score": 0.5
+        }
+      ],
+      "proposed_method_concept": "Dual-tier pretraining on big-open benchmarks followed by reliability-weighted cross-attention fine-tuning on niche/request-access corpora with explicit missingness masks.",
+      "baselines_to_beat": [
+        "Best unimodal baseline (big-open only / niche only)",
+        "Mean/kNN imputation + concatenation fusion",
+        "Standard cross-attention without reliability gating"
+      ],
+      "novelty_score": 0.87,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.873,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Requires progressive modality-dropout sweeps (0% to 75%) and unimodal upper/lower bound verification.",
+      "estimated_compute_days": "8-14 days",
+      "signature": "d47b93ac78c74980"
+    }
+  ],
+  "audits": [
+    {
+      "gap_id": "GAP-03",
+      "niche": "systems_sec_robotics",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ]
+    },
+    {
+      "gap_id": "GAP-01",
+      "niche": "systems_sec_robotics",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "niche": "systems_sec_robotics",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "niche": "systems_sec_robotics",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "niche": "systems_sec_robotics",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Security evaluation against static or non-adaptive attackers that ignore the proposed defense",
+        "Reporting only mean throughput/latency on tiny microbenchmarks while hiding p99 tail spikes and memory bloat",
+        "Simulation-only control/robotics validation with fixed physics parameters and no domain randomization or perturbation sweeps",
+        "Toy synthetic packet/log workloads instead of realistic CVE, trace, or hardware-in-the-loop stress regimes",
+        "Missing threat model, trust boundary assumptions, or deployment overhead parity"
+      ]
+    }
+  ]
+}

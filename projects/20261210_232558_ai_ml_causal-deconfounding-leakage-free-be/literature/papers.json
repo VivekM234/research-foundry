@@ -1,0 +1,1098 @@
+{
+  "query": "biomolecules and modeling",
+  "niche": "ai_ml",
+  "total_raw": 25,
+  "total_unique": 23,
+  "sources": {
+    "arxiv": {
+      "count": 1,
+      "ok": true,
+      "error": ""
+    },
+    "dblp": {
+      "count": 0,
+      "ok": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "crossref": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "openalex": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    },
+    "semanticscholar": {
+      "count": 8,
+      "ok": true,
+      "error": ""
+    }
+  },
+  "landscape": {
+    "niche": "ai_ml",
+    "paper_count": 23,
+    "year_range": [
+      2013,
+      2026
+    ],
+    "top_venues": [
+      [
+        "Agence Bibliographique de l'Enseignement Supérieur",
+        2
+      ],
+      [
+        "Frontiers in Physics",
+        2
+      ],
+      [
+        "Biophysical Journal",
+        2
+      ],
+      [
+        "Coarse-Grained Modeling of Biomolecules",
+        2
+      ],
+      [
+        "Journal of Chemical Theory and Computation",
+        1
+      ],
+      [
+        "ECS Journal of Solid State Science and Technology",
+        1
+      ],
+      [
+        "Molecules",
+        1
+      ],
+      [
+        "Journal of Molecular Biology",
+        1
+      ],
+      [
+        "CRC Press",
+        1
+      ],
+      [
+        "Separation and Purification Technology",
+        1
+      ]
+    ],
+    "top_concepts": [
+      [
+        "Biomolecule",
+        6
+      ],
+      [
+        "Computer science",
+        5
+      ],
+      [
+        "Medicine",
+        5
+      ],
+      [
+        "Chemistry",
+        3
+      ],
+      [
+        "Biological system",
+        2
+      ],
+      [
+        "Context (archaeology)",
+        2
+      ],
+      [
+        "Physics",
+        2
+      ],
+      [
+        "Biology",
+        2
+      ],
+      [
+        "Materials science",
+        2
+      ],
+      [
+        "In vivo",
+        2
+      ],
+      [
+        "Convolutional neural network",
+        2
+      ],
+      [
+        "Visualization",
+        2
+      ]
+    ],
+    "rising_concepts": [
+      {
+        "concept": "Convolutional neural network",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Visualization",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Raman spectroscopy",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Pattern recognition (psychology)",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Artificial intelligence",
+        "recent": 2,
+        "older": 0,
+        "momentum": 3.0
+      },
+      {
+        "concept": "Biological system",
+        "recent": 1,
+        "older": 1,
+        "momentum": 1.0
+      },
+      {
+        "concept": "Materials science",
+        "recent": 1,
+        "older": 1,
+        "momentum": 1.0
+      },
+      {
+        "concept": "Computer science",
+        "recent": 2,
+        "older": 3,
+        "momentum": 0.75
+      },
+      {
+        "concept": "Biomolecule",
+        "recent": 2,
+        "older": 4,
+        "momentum": 0.6
+      }
+    ],
+    "top_methods": [
+      [
+        "docking",
+        1
+      ],
+      [
+        "molecular dynamics",
+        1
+      ]
+    ],
+    "top_datasets": [],
+    "sparse_method_dataset_pairs": [],
+    "limitations_bank": [
+      {
+        "text": "To address this limitation, modelling studies on the binodal curve behavior of polymer-electrolyte ATPS and the partitioning of biomolecules in these aqueous electrolyte solutions are carried out in this work.",
+        "paper_uid": "s2:7bd219cba579047f35c482dd9032b0ca8e8479a0",
+        "title": "Artificial neural network modeling on the polymer-electrolyte aqueous two-phase systems involving biomolecules",
+        "year": 2022,
+        "doi": "10.1016/j.seppur.2022.122624",
+        "url": "https://www.semanticscholar.org/paper/7bd219cba579047f35c482dd9032b0ca8e8479a0",
+        "citations": 23
+      },
+      {
+        "text": "The findings of the former benchmark suggest that future work in deep learning for 3D biomolecules may benefit from stronger dataset splitting and out-of-distribution evaluation.",
+        "paper_uid": "cr:10.32469/10355/109488",
+        "title": "Geometric deep learning and generative modeling of 3D biomolecules",
+        "year": 2026,
+        "doi": "10.32469/10355/109488",
+        "url": "https://doi.org/10.32469/10355/109488",
+        "citations": 0
+      },
+      {
+        "text": "When only one subband is occupied and the AlGaN layer is assumed to have been fully ionized, the Fermi–Dirac statistic and 2D state density are used to produce a self-consistent calculation of the carrier density in the quantum well at the interface.",
+        "paper_uid": "oa:W4313612144",
+        "title": "Dual gate AlGaN/GaN MOS-HEMT biosensor for electrical detection of biomolecules-analytical model",
+        "year": 2023,
+        "doi": "10.1088/1361-6641/acb0f3",
+        "url": "https://doi.org/10.1088/1361-6641/acb0f3",
+        "citations": 36
+      },
+      {
+        "text": "As a result, the prediction performance of models drops for previously unseen biomolecules, $\\textit{i.e.}$ the prediction models cannot generalize to biomolecules outside of the dataset.",
+        "paper_uid": "arxiv:2107.05556",
+        "title": "DebiasedDTA: A Framework for Improving the Generalizability of Drug-Target Affinity Prediction Models",
+        "year": 2021,
+        "doi": "",
+        "url": "https://arxiv.org/abs/2107.05556v5",
+        "citations": 0
+      }
+    ]
+  },
+  "papers": [
+    {
+      "uid": "oa:W3016104548",
+      "title": "An Information-Theory-Based Approach for Optimal Model Reduction of Biomolecules",
+      "authors": [
+        "Marco Giulini",
+        "Roberto Menichetti",
+        "M. Scott Shell",
+        "Raffaello Potestio"
+      ],
+      "year": 2020,
+      "venue": "Journal of Chemical Theory and Computation",
+      "source": "openalex",
+      "doi": "10.1021/acs.jctc.0c00676",
+      "arxiv_id": "2004.03988",
+      "pmid": "33108737",
+      "pmcid": "7659038",
+      "url": "https://doi.org/10.1021/acs.jctc.0c00676",
+      "pdf_url": "https://pubs.acs.org/doi/pdf/10.1021/acs.jctc.0c00676",
+      "abstract": "In theoretical modeling of a physical system, a crucial step consists of the identification of those degrees of freedom that enable a synthetic yet informative representation of it. While in some cases this selection can be carried out on the basis of intuition and experience, straightforward discrimination of the important features from the negligible ones is difficult for many complex systems, most notably heteropolymers and large biomolecules. We here present a thermodynamics-based theoretical framework to gauge the effectiveness of a given simplified representation by measuring its information content. We employ this method to identify those reduced descriptions of proteins, in terms of a subset of their atoms, that retain the largest amount of information from the original model; we show that these highly informative representations share common features that are intrinsically related to the biological properties of the proteins under examination, thereby establishing a bridge between protein structure, energetics, and function.",
+      "tldr": "",
+      "citation_count": 81,
+      "influential_citation_count": 0,
+      "reference_count": 117,
+      "concepts": [
+        "Intuition",
+        "Computer science",
+        "Representation (politics)",
+        "Biomolecule",
+        "Degrees of freedom (physics and chemistry)",
+        "Information theory",
+        "Theoretical computer science",
+        "Selection (genetic algorithm)"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3016104548",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3016104548"
+      }
+    },
+    {
+      "uid": "s2:45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+      "title": "Dielectrically-Modulated GANFET Biosensor for Label-Free Detection of DNA and Avian Influenza Virus: Proposal and Modeling",
+      "authors": [
+        "Shivani Yadav",
+        "Amit Das",
+        "Sonam Rewari"
+      ],
+      "year": 2024,
+      "venue": "ECS Journal of Solid State Science and Technology",
+      "source": "semanticscholar",
+      "doi": "10.1149/2162-8777/ad3364",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/45c531e9b4c9e597022a5891ae6476a122c0ac6e",
+      "pdf_url": "",
+      "abstract": "This paper introduces a novel device called the gate all around engineered gallium nitride field effect transistor (GAAE-GANFET), designed specifically for label-free biosensing applications. This innovative gate-all-around engineering in GANFET integrates various device engineering techniques, such as channel engineering, gate engineering, and oxide engineering, to enhance biosensing performance. The channel engineering techniques refer to the use of a gallium nitride channel with a step-graded doping profile, divided into three distinct regions. In contrast, the gate engineering technique refers to the cylindrical split-gate-underlap architecture. The oxide engineering technique involves stacking Al2O3 and HfO2. Moreover, this biosensor incorporates two-sided gate underlap cavities that facilitate the immobilization of biomolecules. These open cavities not only provide structural stability but also simplify the fabrication process to a significant extent. The viability of this biosensor as a label-free biosensor has been evaluated using an antigen and an antibody from the Avian Influenza virus and DNA as the target biomolecules. The proposed analytical model and TCAD simulation results are in excellent agreement, demonstrating the reliability of the proposed device. Additionally, the biosensor's sensitivity, which depends on cavity length, doping concentration, gate metal work function, and temperature variation, has been thoroughly explored.",
+      "tldr": "A novel device called the gate all around engineered gallium nitride field effect transistor (GAAE-GANFET), designed specifically for label-free biosensing applications, which incorporates two-sided gate underlap cavities that facilitate the immobilization of biomolecules.",
+      "citation_count": 47,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "45c531e9b4c9e597022a5891ae6476a122c0ac6e"
+      }
+    },
+    {
+      "uid": "oa:W4210396301",
+      "title": "Theoretical Modeling of Redox Potentials of Biomolecules",
+      "authors": [
+        "Cheng Giuseppe Chen",
+        "Alessandro Nicola Nardi",
+        "Andrea Amadei",
+        "Marco D’Abramo"
+      ],
+      "year": 2022,
+      "venue": "Molecules",
+      "source": "openalex+semanticscholar",
+      "doi": "10.3390/molecules27031077",
+      "arxiv_id": "",
+      "pmid": "35164342",
+      "pmcid": "8838479",
+      "url": "https://doi.org/10.3390/molecules27031077",
+      "pdf_url": "https://www.mdpi.com/1420-3049/27/3/1077/pdf?version=1644294878",
+      "abstract": "The estimation of the redox potentials of biologically relevant systems by means of theoretical-computational approaches still represents a challenge. In fact, the size of these systems typically does not allow a full quantum-mechanical treatment needed to describe electron loss/gain in such a complex environment, where the redox process takes place. Therefore, a number of different theoretical strategies have been developed so far to make the calculation of the redox free energy feasible with current computational resources. In this review, we provide a survey of such theoretical-computational approaches used in this context, highlighting their physical principles and discussing their advantages and limitations. Several examples of these approaches applied to the estimation of the redox potentials of both proteins and nucleic acids are described and critically discussed. Finally, general considerations on the most promising strategies are reported.",
+      "tldr": "A survey of such theoretical-computational approaches used in the estimation of the redox potentials of biologically relevant systems, highlighting their physical principles and discussing their advantages and limitations is provided.",
+      "citation_count": 37,
+      "influential_citation_count": 0,
+      "reference_count": 164,
+      "concepts": [
+        "Biochemical engineering",
+        "Biological system",
+        "Biomolecule",
+        "Computer science",
+        "Context (archaeology)",
+        "Medicine",
+        "Process (computing)",
+        "Quantum",
+        "Redox"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4210396301",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4210396301",
+        "s2_id": "dd312fb8c0532d79d18670440e8c2ac9272a18d6"
+      }
+    },
+    {
+      "uid": "oa:W4320000188",
+      "title": "A Practical Guide to Recent Advances in Multiscale Modeling and Simulation of Biomolecules",
+      "authors": [
+        "Yong Wang",
+        "Ruhong Zhou"
+      ],
+      "year": 2023,
+      "venue": "",
+      "source": "openalex",
+      "doi": "10.1063/9780735425279",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1063/9780735425279",
+      "pdf_url": "https://pubs.aip.org/books/monograph/chapter-pdf/12805894/9780735425279_frontmatter.pdf",
+      "abstract": "Biomolecular modeling and simulation are becoming increasingly crucial for understanding the microscopic biological world with high time and spatial recognition. A Practical Guide to Recent Advances in Multiscale Modeling and Simulation of Biomolecules offers guidance for advanced multiscale modeling and machine learning-aided molecular simulations. The book provides reproducible, step-by-step instructions on the scripts and codes needed to complete the simulations. It offers readers tips, tricks, and troubleshooting advice for the reader's real-life challenges. Topics in this book focus on the latest developments and:Provide an overview of current methods and techniquesServe as a tutorial and an in-depth historical record of the topicContain step-by-step instructions for the methods used in molecular modeling and simulation of biomolecules A Practical Guide to Recent Advances in Multiscale Modeling and Simulation of Biomolecules is a key resource for students and researchers in biology, biophysics, biochemistry, and computational chemistry.",
+      "tldr": "",
+      "citation_count": 35,
+      "influential_citation_count": 0,
+      "reference_count": 7,
+      "concepts": [
+        "Computer science",
+        "Troubleshooting",
+        "Scripting language",
+        "Data science",
+        "Resource (disambiguation)",
+        "Key (lock)",
+        "Nanotechnology",
+        "Programming language"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4320000188",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4320000188"
+      }
+    },
+    {
+      "uid": "s2:f7f3c05ea087c93fd891132c618bab7e12d04b11",
+      "title": "Integrative/Hybrid Modeling Approaches for Studying Biomolecules.",
+      "authors": [
+        "Ashutosh Srivastava",
+        "S. Tiwari",
+        "O. Miyashita",
+        "Florence Tama"
+      ],
+      "year": 2020,
+      "venue": "Journal of Molecular Biology",
+      "source": "semanticscholar",
+      "doi": "10.1016/j.jmb.2020.01.039",
+      "arxiv_id": "",
+      "pmid": "32061933",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/f7f3c05ea087c93fd891132c618bab7e12d04b11",
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022283620301054/pdf",
+      "abstract": "The structural and dynamical characterization of biomolecules holds central importance in the endeavor to understand the molecular mechanisms regulating living systems. However, owing to the inherent heterogeneity of biomolecular interactions within cells, it is often difficult to understand the overall structure and dynamics of biomolecules using any experimental method in isolation. In this regard, hybrid methods that combine data from multiple experiments in order to generate a comprehensive model of biomolecular complexes, have gained prominence in the last few years. In this review, we discuss the advancements in hybrid methods, with a particular focus on the role of computation in their development and application. We further outline the future directions that hybrid methods are likely to take, regarding the advancements in techniques like X-ray Free Electron Laser single particle imaging and Electron Cryo-Tomography. Finally, we conclude the review by highlighting the future goals of broader consensus and collaboration within the integrative/hybrid structural biology community, and for disseminating the data generated by hybrid modeling efforts.",
+      "tldr": "This review discusses the advancements in hybrid methods, with a particular focus on the role of computation in their development and application, and outlines the future directions that hybrid methods are likely to take, regarding the developments in techniques like X-ray Free Electron Laser single particle imaging and Electron Cryo-Tomography.",
+      "citation_count": 27,
+      "influential_citation_count": 1,
+      "reference_count": 144,
+      "concepts": [
+        "Medicine",
+        "Computer Science"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "f7f3c05ea087c93fd891132c618bab7e12d04b11"
+      }
+    },
+    {
+      "uid": "cr:10.1201/9781315374284",
+      "title": "Coarse-Grained Modeling of Biomolecules",
+      "authors": [
+        "Garegin A. Papoian"
+      ],
+      "year": 2017,
+      "venue": "CRC Press",
+      "source": "crossref+semanticscholar",
+      "doi": "10.1201/9781315374284",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1201/9781315374284",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 27,
+      "influential_citation_count": 1,
+      "reference_count": 0,
+      "concepts": [
+        "Physics"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "CRC Press",
+        "type": "reference-book",
+        "s2_id": "eeea37383c03fef99ee527b711106f0b2886d1eb"
+      }
+    },
+    {
+      "uid": "s2:7bd219cba579047f35c482dd9032b0ca8e8479a0",
+      "title": "Artificial neural network modeling on the polymer-electrolyte aqueous two-phase systems involving biomolecules",
+      "authors": [
+        "Yu-Qiu Chen",
+        "Xiao-Dong Liang",
+        "G. Kontogeorgis"
+      ],
+      "year": 2022,
+      "venue": "Separation and Purification Technology",
+      "source": "semanticscholar",
+      "doi": "10.1016/j.seppur.2022.122624",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/7bd219cba579047f35c482dd9032b0ca8e8479a0",
+      "pdf_url": "https://doi.org/10.1016/j.seppur.2022.122624",
+      "abstract": "Polymer-electrolyte aqueous two-phase systems (ATPS) have demonstrated their superior performance in the separation and purification of high-value biomolecules. However, these powerful platforms are still a major academic curiosity, without their acceptance and implementation by industry. One of the major obstacles is the absence of models to predict the partition of biomolecules in ATPS in an easy and predictive way. To address this limitation, modelling studies on the binodal curve behavior of polymer-electrolyte ATPS and the partitioning of biomolecules in these aqueous electrolyte solutions are carried out in this work. First, a comprehensive database targeting the studied systems is established. In total, 11,998 experimental binodal data points covering 276 polymer-electrolyte ATPS at different temperatures (273.15 K-399.15 K) and 626 experimental partition data points involving 22 biomolecules in 42 polymer-electrolyte ATPS at different temperatures (283.15 K-333.15 K) are included. Then, a novel modeling strategy that combines a well-known machine learning algorithm, i.e., artificial neural network (ANN) and group contribution (GC) method is proposed. Based on this modeling strategy, an ANN-GC model (ANN-GC model1) is built to describe the binodal curve behavior of polymer-electrolyte ATPS, while another ANN-GC model (ANN-GC model2) is developed to predict the partition of biomolecules in these biphasic systems. ANN-GC model1 gives a mean absolute error (MAE) of 0.0132 and squared correlation coefficient (R 2 ) of 0.9878 for the 9,598 training data points, and for the 1,200 validation data points they are 0.0141 and 0.9858, respectively. Meanwhile, it also gives a MAE of 0.0143 and R2 of 0.9846 for the 1,200 test data points. On the other hand, ANN-GC model2 gives root-mean-square deviation (RMSD) of 0.0577 for 501 training data points, and for the 62 validation data points and 63 test data points their RMSD are 0.0849 and 0.0885, respectively. Furthermore, the obtained results also indicate that the tie-line length of polymer-electrolyte ATPS calculated from ANN-GC model1 can be directly used in ANN-GC model2 for predicting the partition performance coefficient of biomolecules in these ATPS. The developed models offer the possibility to predict the partition of biomolecules in ATPS without any requirement of experimental data. Based on the developed ANN-GC models, some high-performance ATPS are identified to partition four well-known biomolecules.",
+      "tldr": "",
+      "citation_count": 23,
+      "influential_citation_count": 0,
+      "reference_count": 184,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "To address this limitation, modelling studies on the binodal curve behavior of polymer-electrolyte ATPS and the partitioning of biomolecules in these aqueous electrolyte solutions are carried out in this work."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "7bd219cba579047f35c482dd9032b0ca8e8479a0"
+      }
+    },
+    {
+      "uid": "s2:f7761619689d50ce84026cecc0e52f94ba713cf3",
+      "title": "Molecular modeling of biomolecules by paramagnetic NMR and computational hybrid methods.",
+      "authors": [
+        "K. Pilla",
+        "Kari Gaalswyk",
+        "J. Maccallum"
+      ],
+      "year": 2017,
+      "venue": "Biochimica et Biophysica Acta - Proteins and Proteomics",
+      "source": "semanticscholar",
+      "doi": "10.1016/j.bbapap.2017.06.016",
+      "arxiv_id": "",
+      "pmid": "28648524",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/f7761619689d50ce84026cecc0e52f94ba713cf3",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "Various types of paramagnetic NMR/computational hybrid modeling techniques that can be applied to successful modeling of not only the atomic structure of proteins but also their interacting partners are discussed.",
+      "citation_count": 10,
+      "influential_citation_count": 0,
+      "reference_count": 144,
+      "concepts": [
+        "Chemistry",
+        "Biology",
+        "Medicine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "f7761619689d50ce84026cecc0e52f94ba713cf3"
+      }
+    },
+    {
+      "uid": "s2:caee0f2a069d4712b2d65e04b14f956f6dbafb72",
+      "title": "Advances in modeling techniques for the production and purification of biomolecules: A comprehensive review.",
+      "authors": [
+        "Srimathi Umasekar",
+        "Nagajyothi Virivinti"
+      ],
+      "year": 2023,
+      "venue": "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences",
+      "source": "semanticscholar",
+      "doi": "10.1016/j.jchromb.2023.123945",
+      "arxiv_id": "",
+      "pmid": "38113723",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/caee0f2a069d4712b2d65e04b14f956f6dbafb72",
+      "pdf_url": "",
+      "abstract": "In response to the growing demand for therapeutic biomolecules, there is a need for continuous and cost-effective bio-separation techniques to enhance extraction yield and efficiency. Aqueous biphasic extractive fermentation has emerged as an integrated downstream processing technique, offering selective partitioning, high productivity, and preservation of biomolecule integrity. However, the dynamic nature of this technique requires a comprehensive understanding of the underlying separation mechanisms. Unfortunately, the analysis of parameters influencing this dynamic behavior can be challenging due to limited resources and time. To address this, mathematical modeling approaches can be employed to minimize the tedious trial-and-error experimentation process. This review article presents mathematical modeling approaches for both upstream and downstream processing techniques, focusing on the production of biomolecules which can be used in pharmaceutical industries in a cost-effective manner. By leveraging mathematical models, researchers can optimize the production and purification processes, leading to improved efficiency and processing cost reduction in biomolecule production.",
+      "tldr": "This review article presents mathematical modeling approaches for both upstream and downstream processing techniques, focusing on the production of biomolecules which can be used in pharmaceutical industries in a cost-effective manner.",
+      "citation_count": 2,
+      "influential_citation_count": 0,
+      "reference_count": 95,
+      "concepts": [
+        "Medicine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "caee0f2a069d4712b2d65e04b14f956f6dbafb72"
+      }
+    },
+    {
+      "uid": "cr:10.32469/10355/109488",
+      "title": "Geometric deep learning and generative modeling of 3D biomolecules",
+      "authors": [
+        "Alex Morehead"
+      ],
+      "year": 2026,
+      "venue": "University of Missouri Libraries",
+      "source": "crossref",
+      "doi": "10.32469/10355/109488",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.32469/10355/109488",
+      "pdf_url": "",
+      "abstract": "Life's molecules, ranging from small molecule ligands to large polymer proteins, are intricately responsible for the biomolecular functions that maintain life within and beyond a single cell. Nonetheless, such biomolecules and their structural roles in cellular biology remain poorly understood at the genomic scale owing to their complex inter-atomic interactions, necessitating the development of new computational methods for studying biomolecules at the atomic level. To address this issue, in this dissertation, I describe the development of a collection of deep learning methods (Geometric Transformers, GCPNet, GCDM, and FlowDock) for modeling increasingly complex biomolecular structures and interactions. These methods have advanced the state-of-the-art of deep learning in protein and biomolecular representation learning, generative modeling of 3D molecules, and protein-ligand structure and affinity prediction. Additionally, in this dissertation, I detail the design and results of a new deep learning benchmark (PoseBench) and ensembling prediction method (MULTICOM ligand) for standardized and broadly applicable protein-ligand docking and structure prediction. The findings of the former benchmark suggest that future work in deep learning for 3D biomolecules may benefit from stronger dataset splitting and out-of-distribution evaluation. Further, the latter ensembling method ranked as a top-5 method in the ligand prediction category of the 16th Critical Assessment of Techniques for Structure Prediction (CASP16). Taken together, this dissertation represents an advancement in our understanding of life's molecules through the lens of deep learning as well as new insights and directions for future deep learning research in the physical and life sciences. All methods, benchmarks, and datasets described in this dissertation have been open sourced and made freely available to the scientific community.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [
+        "docking"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "The findings of the former benchmark suggest that future work in deep learning for 3D biomolecules may benefit from stronger dataset splitting and out-of-distribution evaluation."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "University of Missouri Libraries",
+        "type": "dissertation"
+      }
+    },
+    {
+      "uid": "cr:10.70675/6c95c0e6z54d7z47f0z8cfaz20aa376b00c6",
+      "title": "Theoretical modeling of gas phase collision induced dissociation of biomolecules",
+      "authors": [
+        "Veronica Macaluso"
+      ],
+      "year": 2026,
+      "venue": "Agence Bibliographique de l'Enseignement Supérieur",
+      "source": "crossref",
+      "doi": "10.70675/6c95c0e6z54d7z47f0z8cfaz20aa376b00c6",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.70675/6c95c0e6z54d7z47f0z8cfaz20aa376b00c6",
+      "pdf_url": "",
+      "abstract": "Modélisation théorique de la dissociation induite par collision en phase gazeuse de biomolécules Dans la présente thèse, nous rapportons l'étude de la dissociation induite par collision (CID) de biomolécules. La CID est une technique de spectrométrie de masse (MS) bien connue, dont le but est la dissociation d’ions par l'impact avec un gaz inerte. L'énergie de translation collisionnelle est convertie en énergie interne de l’ion qui peut ainsi se dissocier. La CID est donc une technique largement utilisée en MS qui permet d'identifier, ou de quantifier, une ou plusieurs espèces par la détection des fragments générés.La réactivité et la cinétique des réactions chimiques sont généralement étudiées théoriquement par la recherche des points stationnaires sur la coordonnée de réaction. Il est ainsi possible d'identifier le chemin d'énergie minimum de réaction ou la surface d'énergie potentielle (PES). Une autre possibilité est d'effectuer des simulations de dynamique chimique, qui permettent d'explorer la réactivité d'une espèce sans connaitre les produits, ce qui est un point crucial pour des molécules plus grosses. En plus, pour interpréter la MS il est important d'avoir une compréhension fondamentale de la dynamique de la fragmentation de l’ion, et des informations importantes peuvent être récupérées avec des simulations. Dans le présent travail, nous avons étudié et développé des modèles physiques pour étudier des biomolécules complexes et flexibles, comme les acides aminés et les peptides.Une fois que l'ion est excité par une seule collision, le transfert d'énergie peut être suivi d'une redistribution statistique interne de l'énergie vibrationnelle (IVR) de l'ion et des produits statistiques sont typiquement obtenus. D'autre part, la collision peut causer une localisation de l'énergie et une excitation rapide, donnant des produits différents de ceux observés après une IVR. En particulier, une situation limite est celle où l'ion se fragmente juste après la collision avec le gaz. Afin de récupérer ces fragmentations moins statistiques, il est important de modéliser la collision, ce qui peut être fait par une dynamique chimique de collision explicite. Cependant, ce type de simulation est limité dans le temps (~ 10-15 ps). La dynamique chimique par activation statistique interne (ou thermique) peut être utilisée pour obtenir une échelle de temps plus longue et une réactivité statistique. De plus, en observent le déclin de la population par rapport au temps, il est possible d'obtenir les constantes de vitesse globales et individuelles. Les deux modes d'activation ont été appliqués pour étudier la réactivité de l'anion di-proline, les deux tripeptides doublement chargés TIK(H+)2 et TLK(H+)2 et l'anion L-cystéine-sulfate. Pour l'étude de ce dernier système en particulier, nous avons utilisé les résultats de nos simulations pour interpréter des expériences faites avec différents montages expérimentaux.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 128,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+        "type": "dissertation"
+      }
+    },
+    {
+      "uid": "cr:10.70675/2edcbd1ez073az410ez9880z8aad80212bd1",
+      "title": "Computer modeling of the application of mechanical forces to biomolecules",
+      "authors": [
+        "Raghvendra Pratap Singh"
+      ],
+      "year": 2026,
+      "venue": "Agence Bibliographique de l'Enseignement Supérieur",
+      "source": "crossref",
+      "doi": "10.70675/2edcbd1ez073az410ez9880z8aad80212bd1",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.70675/2edcbd1ez073az410ez9880z8aad80212bd1",
+      "pdf_url": "",
+      "abstract": "Modélisation numérique de l'application de forces mécaniques aux biomolécules Dans les derniers 20 ans, les expériences de traction sur molécule unique par l’action d’une force mécanique ont donné plein d’informations autour des propriétés mécaniques des biomolécules, des modifications structurelles induites par des contraintes mécaniques, ainsi qu’éclaircir les mécanismes d’adhésion et décohésion des paires ligand-recepteur. Suivant cette analyse microscopique, outre que révéler des propriétés biologiques intéressantes, plusieurs de ces systèmes ont montré une nouvelle face, celle de nouveaux matériaux aux propriétés parfois uniques, et ont notamment induit des spéculations sur leur possibles utilisations dans des dispositif de nanotechnologie. Dans cette thèse, par le biais de simulations de dynamique moléculaire, notamment avec les méthodes dites “steered molecular dynamics” et “umbrella sampling”, nous avons réalisé des études concernant : (a) la caractérisation structurelle et mécanique de fragments d’ADN atypiques, comme le tétramère dénommé i-motif, ainsi que (b) la reconstruction des profils d’énergie libre de la liaison et dissociation entre des paires bromodomaine – queues d’histone acétylés (H3 et H4). Nous avons ainsi étudié la structure moléculaire de ces nanostructures particulières d’ADN, formées par l’intercalation de quatre brins d’ADN en un tétramère, et nous en avons déterminé pour la première fois les propriétés mécaniques de base : module de Young, module de flexion, longueur de persistance, et résistance mécanique. Dans la dernière partie du travail, nous avons étudié la manière d’appliquer ces mêmes méthodes à l’étude de paires ligand-recepteur dans le processus de transcription de l’ADN. Nous avons montré que les expériences simulées de traction, dans lesquelles la paire ligand-recepteur est séparée de manière contrôlée par une force mécanique aux extrémités, peuvent donner des informations sur l’hypersurface d’énergie libre. Nous avons essayé, avec un partiel succès, l’application au cas de l’interaction entre bromodomaines et queues d’histones, dans des conditions comparables aux expériences.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 207,
+      "concepts": [],
+      "methods_detected": [
+        "molecular dynamics"
+      ],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+        "type": "dissertation"
+      }
+    },
+    {
+      "uid": "s2:52b61ae1c91bcb0fb1ed6e2a7597fc3b3a194ca2",
+      "title": "Editorial: Computational data-driven design and modeling of biomolecules and biomimetics.",
+      "authors": [
+        "Jie Zheng",
+        "Nurit Haspel",
+        "Liqun Zhang",
+        "Tao Wei",
+        "Q. Shao"
+      ],
+      "year": 2022,
+      "venue": "Biophysical Chemistry",
+      "source": "semanticscholar",
+      "doi": "10.1016/j.bpc.2022.106877",
+      "arxiv_id": "",
+      "pmid": "36007359",
+      "pmcid": "",
+      "url": "https://www.semanticscholar.org/paper/52b61ae1c91bcb0fb1ed6e2a7597fc3b3a194ca2",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 9,
+      "concepts": [
+        "Medicine"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "s2_id": "52b61ae1c91bcb0fb1ed6e2a7597fc3b3a194ca2"
+      }
+    },
+    {
+      "uid": "cr:10.1036/1097-8542.yb100103",
+      "title": "Molecular modeling of polymers and biomolecules",
+      "authors": [],
+      "year": 2015,
+      "venue": "AccessScience",
+      "source": "crossref",
+      "doi": "10.1036/1097-8542.yb100103",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1036/1097-8542.yb100103",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "publisher": "McGraw-Hill Professional",
+        "type": "dataset"
+      }
+    },
+    {
+      "uid": "cr:10.3390/biom3010168",
+      "title": "Soybean Hydrophobic Protein Response to External Electric Field: A Molecular Modeling Approach",
+      "authors": [
+        "Ashutosh Singh",
+        "Valérie Orsat",
+        "Vijaya Raghavan"
+      ],
+      "year": 2013,
+      "venue": "Biomolecules",
+      "source": "crossref",
+      "doi": "10.3390/biom3010168",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3390/biom3010168",
+      "pdf_url": "",
+      "abstract": "The molecular dynamic (MD) modeling approach was applied to evaluate the effect of an external electric field on soybean hydrophobic protein and surface properties. Nominal electric field strengths of 0.002 V/nm and 0.004 V/nm had no major effect on the structure and surface properties of the protein isolate but the higher electric field strength of 3 V/nm significantly affected the protein conformation and solvent accessible surface area. The response of protein isolate to various external field stresses demonstrated that it is necessary to gain insight into protein dynamics under electromagnetic fields in order to be able to develop the techniques utilizing them for food processing and other biological applications.",
+      "tldr": "",
+      "citation_count": 97,
+      "influential_citation_count": 0,
+      "reference_count": 20,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "3",
+        "issue": "1",
+        "pages": "168-179",
+        "publisher": "MDPI AG",
+        "type": "journal-article"
+      }
+    },
+    {
+      "uid": "oa:W4313612144",
+      "title": "Dual gate AlGaN/GaN MOS-HEMT biosensor for electrical detection of biomolecules-analytical model",
+      "authors": [
+        "Ruby Mann",
+        "Sonam Rewari",
+        "Sharma Shobha",
+        "R.S. Gupta"
+      ],
+      "year": 2023,
+      "venue": "Semiconductor Science and Technology",
+      "source": "openalex",
+      "doi": "10.1088/1361-6641/acb0f3",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1088/1361-6641/acb0f3",
+      "pdf_url": "",
+      "abstract": "This paper proposes an analytical model for a dual gate AlGaN/GaN Metal oxide semiconductor-high-electron-mobility transistor (MOS-HEMT) biosensor for electrical detection of neutral species such as Biotin, Keratin, ChOx, and Zein. When only one subband is occupied and the AlGaN layer is assumed to have been fully ionized, the Fermi–Dirac statistic and 2D state density are used to produce a self-consistent calculation of the carrier density in the quantum well at the interface. It is done by analyzing the impact of biomolecule concentration by inserting a biomolecule of appropriate dielectric permittivity in the cavity area beneath the gate region. The impact of cavity length has been analyzed on the sensor’s performance. The proposed device significantly changes the channel potential, transconductance, drain current, and threshold voltage. Dual gate structures offer superior resistance to short channel effects. Due to enhanced transport characteristics, high carrier mobility, drain current, and a variety of other factors, double gate MOS HEMT outperforms single-gate MOS HEMT. The maximal transconductance, drain on sensitivity, and the maximal drain current that has been attained in this work is 0.017 s, 0.22 and 0.129 mA, respectively, for biomolecule concentration, N b = 3 × 1012. Among all the biomolecules used in this study, Keratin has achieved the maximum shift in threshold voltage and transconductance of 0.4 V and 0.016 s. The increase in current for Keratin, Biotin, Zein, and ChOx is 0.67%, 78%, 17%, and 42%, respectively, from single to dual gate AlGaN/GaN MOS-HEMT. SiO2, Al2O3, and HfO2 oxides have been compared by filling them in the left side of the cavity. Dual gate AlGaN/GaN MOS-HEMT biosensor presents an opportunity to develop robust, low-cost, specific detection and analysis of neutral biomolecule. The analytical model provides good results for drain current according to the comparison of simulation and analytical model findings.",
+      "tldr": "",
+      "citation_count": 36,
+      "influential_citation_count": 0,
+      "reference_count": 37,
+      "concepts": [
+        "Transconductance",
+        "High-electron-mobility transistor",
+        "Optoelectronics",
+        "Materials science",
+        "Threshold voltage",
+        "Transistor",
+        "Biomolecule",
+        "Electron mobility"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "When only one subband is occupied and the AlGaN layer is assumed to have been fully ionized, the Fermi–Dirac statistic and 2D state density are used to produce a self-consistent calculation of the carrier density in the quantum well at the interface."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4313612144",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4313612144"
+      }
+    },
+    {
+      "uid": "oa:W3120691599",
+      "title": "Biomolecules as Model Indicators of In Vitro and In Vivo Cold Plasma Safety",
+      "authors": [
+        "Caitlin Heslin",
+        "Daniela Boehm",
+        "Brendan Gilmore",
+        "Julianne Megaw",
+        "Theresa A. Freeman",
+        "Noreen J. Hickok",
+        "Patrick Joseph Cullen",
+        "Paula Bourke"
+      ],
+      "year": 2021,
+      "venue": "Frontiers in Physics",
+      "source": "openalex",
+      "doi": "10.3389/fphy.2020.613046",
+      "arxiv_id": "",
+      "pmid": "37124146",
+      "pmcid": "10136044",
+      "url": "https://doi.org/10.3389/fphy.2020.613046",
+      "pdf_url": "https://www.frontiersin.org/articles/10.3389/fphy.2020.613046/pdf",
+      "abstract": "The potential applications for cold plasma in medicine are extensive, from microbial inactivation and induction of apoptosis in cancer cells to stimulating wound healing and enhancing the blood coagulation cascade. The safe bio-medical application of cold plasma and subsequent effect on complex biological pathways requires precision and a distinct understanding of how physiological redox chemistry is manipulated. Chemical modification of biomolecules such as carbohydrates, proteins, and lipids treated with cold plasma have been characterized, however, the context of how alterations of these molecules affect cell behavior or in vivo functionality has not been determined. Thus, this study examines the cytotoxic and mutagenic effects of plasma-treated molecules in vitro using CHO-K1 cells and in vivo in Galleria mellonella larvae. Specifically, albumin, glucose, cholesterol, and arachidonic acid were chosen as representative biomolecules, with established involvement in diverse bioprocesses including; cellular respiration, intracellular transport, cell signaling or membrane structure. Long- and short-term effects depended strongly on the molecule type and the treatment milieu indicating the impact of chemical and physical modifications on downstream biological pathways. Importantly, absence of short-term toxicity did not always correlate with absence of longer-term effects, indicating the need to comprehensively assess ongoing effects for diverse biological applications.",
+      "tldr": "",
+      "citation_count": 11,
+      "influential_citation_count": 0,
+      "reference_count": 61,
+      "concepts": [
+        "In vivo",
+        "Biomolecule",
+        "Chemistry",
+        "Biochemistry",
+        "Context (archaeology)",
+        "In vitro",
+        "Cell biology",
+        "In vitro toxicology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3120691599",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3120691599"
+      }
+    },
+    {
+      "uid": "oa:W3152529370",
+      "title": "Corrigendum: Biomolecules as Model Indicators of In Vitro and In Vivo Cold Plasma Safety",
+      "authors": [
+        "Caitlin Heslin",
+        "Daniela Boehm",
+        "Brendan Gilmore",
+        "Julianne Megaw",
+        "Theresa A. Freeman",
+        "Noreen J. Hickok",
+        "Patrick Joseph Cullen",
+        "Paula Bourke"
+      ],
+      "year": 2021,
+      "venue": "Frontiers in Physics",
+      "source": "openalex",
+      "doi": "10.3389/fphy.2021.664663",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.3389/fphy.2021.664663",
+      "pdf_url": "https://www.frontiersin.org/articles/10.3389/fphy.2021.664663/pdf",
+      "abstract": "Corrigendum on: Heslin C, Boehm D, Gilmore BF, Megaw J, Freeman TA, Hickok NJ, Cullen PJ and Bourke P (2021) Biomolecules as Model Indicators of In Vitro and In Vivo Cold Plasma Safety. Front. Phys. 8:613046. doi: 10.3389/fphy.2020.613046.In the original article, the reference for [16] was incorrectly written as Khlyustova A, Jarzina F, Brinckmann S. Important parameters in plasma jets for the production of RONS in liquids for plasma medicine: a brief review. Front Chem Sci Eng (2019) 13:238-52. doi:10.1007/s11705-019-1801-8. It should be Khlyustova A, Labay C, Machala Z, Ginebra MP, Canal C. Important parameters in plasma jets for the production of RONS in liquids for plasma medicine: a brief review. Front Chem Sci Eng (2019) 13:238-52. doi:10.1007/s11705-019-1801-8. In the original article, the reference for [17]",
+      "tldr": "",
+      "citation_count": 1,
+      "influential_citation_count": 0,
+      "reference_count": 2,
+      "concepts": [
+        "Plasma",
+        "In vivo",
+        "Chemistry",
+        "Physics",
+        "Nuclear physics",
+        "Biology",
+        "Biotechnology"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W3152529370",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3152529370"
+      }
+    },
+    {
+      "uid": "oa:W4407498886",
+      "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+      "authors": [
+        "Che-Lun Chin",
+        "Chia-En Chang",
+        "Ling Chao"
+      ],
+      "year": 2025,
+      "venue": "Biophysical Journal",
+      "source": "openalex",
+      "doi": "10.1016/j.bpj.2024.11.1868",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.bpj.2024.11.1868",
+      "pdf_url": "https://doi.org/10.1016/j.bpj.2024.11.1868",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "Convolutional neural network",
+        "Visualization",
+        "Biomolecule",
+        "Raman spectroscopy",
+        "Computer science",
+        "Pattern recognition (psychology)",
+        "Artificial intelligence",
+        "Biological system"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4407498886",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4407498886"
+      }
+    },
+    {
+      "uid": "oa:W4407497920",
+      "title": "BPS2025 - Using multiscale one-dimensional convolutional neural network for the Raman spectral classification of biomolecules and model visualization",
+      "authors": [
+        "Che-Lun Chin",
+        "Chia-En Chang",
+        "Ling Chao"
+      ],
+      "year": 2025,
+      "venue": "Biophysical Journal",
+      "source": "openalex",
+      "doi": "10.1016/j.bpj.2024.11.1798",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1016/j.bpj.2024.11.1798",
+      "pdf_url": "https://doi.org/10.1016/j.bpj.2024.11.1798",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "Convolutional neural network",
+        "Visualization",
+        "Biomolecule",
+        "Raman spectroscopy",
+        "Pattern recognition (psychology)",
+        "Computer science",
+        "Artificial intelligence",
+        "Materials science"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "openalex_id": "W4407497920",
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4407497920"
+      }
+    },
+    {
+      "uid": "arxiv:2107.05556",
+      "title": "DebiasedDTA: A Framework for Improving the Generalizability of Drug-Target Affinity Prediction Models",
+      "authors": [
+        "Rıza Özçelik",
+        "Alperen Bağ",
+        "Berk Atıl",
+        "Melih Barsbey",
+        "Arzucan Özgür",
+        "Elif Özkırımlı"
+      ],
+      "year": 2021,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "doi": "",
+      "arxiv_id": "2107.05556v5",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://arxiv.org/abs/2107.05556v5",
+      "pdf_url": "https://arxiv.org/pdf/2107.05556v5.pdf",
+      "abstract": "Computational models that accurately predict the binding affinity of an input protein-chemical pair can accelerate drug discovery studies. These models are trained on available protein-chemical interaction datasets, which may contain dataset biases that may lead the model to learn dataset-specific patterns, instead of generalizable relationships. As a result, the prediction performance of models drops for previously unseen biomolecules, $\\textit{i.e.}$ the prediction models cannot generalize to biomolecules outside of the dataset. The latest approaches that aim to improve model generalizability either have limited applicability or introduce the risk of degrading prediction performance. Here, we present DebiasedDTA, a novel drug-target affinity (DTA) prediction model training framework that addresses dataset biases to improve the generalizability of affinity prediction models. DebiasedDTA reweights the training samples to mitigate the effect of dataset biases and is applicable to most DTA prediction models. The results suggest that models trained in the DebiasedDTA framework can achieve improved generalizability in predicting the interactions of the previously unseen biomolecules, as well as performance improvements on those previously seen. Extensive experiments with different biomolecule representations, model architectures, and datasets demonstrate that DebiasedDTA can upgrade DTA prediction models irrespective of the biomolecule representation, model architecture, and training dataset. Last but not least, we release DebiasedDTA as an open-source python library to enable other researchers to debias their own predictors and/or develop their own debiasing methods. We believe that this python library will corroborate and foster research to develop more generalizable DTA prediction models.",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 0,
+      "concepts": [
+        "q-bio.QM",
+        "cs.LG"
+      ],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [
+        "As a result, the prediction performance of models drops for previously unseen biomolecules, $\\textit{i.e.}$ the prediction models cannot generalize to biomolecules outside of the dataset."
+      ],
+      "full_text_sections": {},
+      "raw_ids": {
+        "arxiv_id": "2107.05556v5"
+      }
+    },
+    {
+      "uid": "cr:10.1201/9781315374284-5",
+      "title": "Elastic Models of Biomolecules",
+      "authors": [
+        "Qiang Cui"
+      ],
+      "year": 2017,
+      "venue": "Coarse-Grained Modeling of Biomolecules",
+      "source": "crossref",
+      "doi": "10.1201/9781315374284-5",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1201/9781315374284-5",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 1,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "191-220",
+        "publisher": "CRC Press",
+        "type": "book-chapter"
+      }
+    },
+    {
+      "uid": "cr:10.1201/9781315374284-9",
+      "title": "Modeling of Genomes",
+      "authors": [
+        "Naoko Tokuda",
+        "Masaki Sasai"
+      ],
+      "year": 2017,
+      "venue": "Coarse-Grained Modeling of Biomolecules",
+      "source": "crossref",
+      "doi": "10.1201/9781315374284-9",
+      "arxiv_id": "",
+      "pmid": "",
+      "pmcid": "",
+      "url": "https://doi.org/10.1201/9781315374284-9",
+      "pdf_url": "",
+      "abstract": "",
+      "tldr": "",
+      "citation_count": 0,
+      "influential_citation_count": 0,
+      "reference_count": 1,
+      "concepts": [],
+      "methods_detected": [],
+      "datasets_detected": [],
+      "limitations_extracted": [],
+      "full_text_sections": {},
+      "raw_ids": {
+        "volume": "",
+        "issue": "",
+        "pages": "341-366",
+        "publisher": "CRC Press",
+        "type": "book-chapter"
+      }
+    }
+  ]
+}

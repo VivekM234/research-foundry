@@ -1,0 +1,1005 @@
+{
+  "selected_gap_id": "GAP-01",
+  "gaps": [
+    {
+      "gap_id": "GAP-01",
+      "title": "Breaking Stationarity & Independence Assumptions in Biomolecules via Stress-Tested Conformal Uncertainty Quantification",
+      "gap_class": "ASSUMPTION_VIOLATION",
+      "niche": "bio_compbio",
+      "problem_statement": "Across 20 retrieved studies in Bioinformatics, Computational Biology & Healthcare, dominant representation learning formulations implicitly assume stationary, clean, and non-confounded sampling, causing uncalibrated collapse under real niche shift.",
+      "hypothesis": "Enforcing explicit structural invariance + calibrated uncertainty over representation learning reduces out-of-regime error and Expected Calibration Error (ECE) by >=15% relative to standard baselines without hurting in-distribution utility.",
+      "null_hypothesis": "Explicit structural invariance + calibration yields no statistically significant improvement (p >= 0.05) over compute-matched representation learning baselines under grouped OOD splits.",
+      "why_existing_methods_fail": "Existing pipelines optimize average in-distribution proxy objectives and suffer from: random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W3167623480",
+          "bibtex_key": "baptista2021photosensitization",
+          "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+          "authors": [
+            "Maurício S. Baptista",
+            "Jean Cadet",
+            "Alexander Greer",
+            "Andrés H. Thomas"
+          ],
+          "year": 2021,
+          "venue": "Photochemistry and Photobiology",
+          "doi": "10.1111/php.13470",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1111/php.13470",
+          "citation_count": 233
+        },
+        {
+          "uid": "oa:W3119955246",
+          "bibtex_key": "peñajuárez2021transdermal",
+          "title": "Transdermal Delivery Systems for Biomolecules",
+          "authors": [
+            "Ma. Concepción Peña‐Juárez",
+            "Omar Rodrigo Guadarrama-Escobar",
+            "José Juan Escobar‐Chávez"
+          ],
+          "year": 2021,
+          "venue": "Journal of Pharmaceutical Innovation",
+          "doi": "10.1007/s12247-020-09525-2",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12247-020-09525-2",
+          "citation_count": 116
+        },
+        {
+          "uid": "oa:W3045586750",
+          "bibtex_key": "fischer2020harnessing",
+          "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+          "authors": [
+            "Nicholas G. Fischer",
+            "Eliseu Aldrighi Münchow",
+            "Candan Tamerler",
+            "Marco C. Bottino"
+          ],
+          "year": 2020,
+          "venue": "Journal of Materials Chemistry B",
+          "doi": "10.1039/d0tb01456g",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1039/d0tb01456g",
+          "citation_count": 70
+        },
+        {
+          "uid": "oa:W3206866461",
+          "bibtex_key": "fukuzawa2021fragment",
+          "title": "Fragment molecular orbital calculations for biomolecules",
+          "authors": [
+            "Kaori Fukuzawa",
+            "Shigenori Tanaka"
+          ],
+          "year": 2021,
+          "venue": "Current Opinion in Structural Biology",
+          "doi": "10.1016/j.sbi.2021.08.010",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+          "citation_count": 68
+        },
+        {
+          "uid": "pmid:42415666",
+          "bibtex_key": "dack2026membraneassociated",
+          "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+          "authors": [
+            "Chelsea Dack",
+            "Bingkun Li",
+            "Charlie Newell",
+            "Michael J Booth"
+          ],
+          "year": 2026,
+          "venue": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70450",
+          "arxiv_id": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify the exact implicit/explicit assumption across top cited works and regime where it fails.",
+        "Controlled stress sweep varying assumption violation strength alpha in [0, alpha_max]."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "zenodo:19191037",
+          "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+          "source": "zenodo",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://zenodo.org/records/19191037",
+          "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Direct HTTP/API download.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324510",
+          "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "8 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "zenodo:24961258",
+          "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+          "source": "zenodo",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://zenodo.org/records/24961258",
+          "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Request restricted record access via Zenodo custodian form.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324509",
+          "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "17 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        }
+      ],
+      "proposed_method_concept": "A dual-objective structural decomposition combining representation learning with residual confounder/shift regularization and finite-sample conformal calibration across big-open and niche datasets.",
+      "baselines_to_beat": [
+        "Standard empirical risk / classical baseline (conformal uncertainty quantification)",
+        "Published SOTA representation learning baseline (reproduced with matched compute)",
+        "Domain-adapted / post-hoc temperature-scaled baseline",
+        "Ablated variant removing structural invariance penalty"
+      ],
+      "novelty_score": 0.9,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.903,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Strictly prohibits single-split accuracy reporting or naive X+Y concatenation; mandates 5-seed paired testing, grouped split verification, and OOD intensity sweeps.",
+      "estimated_compute_days": "6-10 days",
+      "signature": "8ff3a05303aca9bd"
+    },
+    {
+      "gap_id": "GAP-02",
+      "title": "Cross-Cohort & Distribution-Shift Robustness in Biomolecules Under Realistic Resource Budgets",
+      "gap_class": "CROSS_REGIME_TRANSFER_FAILURE",
+      "niche": "bio_compbio",
+      "problem_statement": "Current biomolecules evaluations concentrate on homogeneous benchmark splits, leaving cross-cohort/external transfer and tail reliability uncharacterized across niche repositories.",
+      "hypothesis": "A regime-aware adaptation protocol trained on big-open source corpora and stress-tested on disjoint niche cohorts reduces worst-subgroup degradation by >=20% compared to pooled empirical training.",
+      "null_hypothesis": "Regime-aware adaptation performs equivalently to standard pooled fine-tuning on worst-subgroup OOD metrics.",
+      "why_existing_methods_fail": "Pooled optimization overfits source cohort artifacts and risks: single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W3167623480",
+          "bibtex_key": "baptista2021photosensitization",
+          "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+          "authors": [
+            "Maurício S. Baptista",
+            "Jean Cadet",
+            "Alexander Greer",
+            "Andrés H. Thomas"
+          ],
+          "year": 2021,
+          "venue": "Photochemistry and Photobiology",
+          "doi": "10.1111/php.13470",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1111/php.13470",
+          "citation_count": 233
+        },
+        {
+          "uid": "oa:W3119955246",
+          "bibtex_key": "peñajuárez2021transdermal",
+          "title": "Transdermal Delivery Systems for Biomolecules",
+          "authors": [
+            "Ma. Concepción Peña‐Juárez",
+            "Omar Rodrigo Guadarrama-Escobar",
+            "José Juan Escobar‐Chávez"
+          ],
+          "year": 2021,
+          "venue": "Journal of Pharmaceutical Innovation",
+          "doi": "10.1007/s12247-020-09525-2",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12247-020-09525-2",
+          "citation_count": 116
+        },
+        {
+          "uid": "oa:W3045586750",
+          "bibtex_key": "fischer2020harnessing",
+          "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+          "authors": [
+            "Nicholas G. Fischer",
+            "Eliseu Aldrighi Münchow",
+            "Candan Tamerler",
+            "Marco C. Bottino"
+          ],
+          "year": 2020,
+          "venue": "Journal of Materials Chemistry B",
+          "doi": "10.1039/d0tb01456g",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1039/d0tb01456g",
+          "citation_count": 70
+        },
+        {
+          "uid": "oa:W3206866461",
+          "bibtex_key": "fukuzawa2021fragment",
+          "title": "Fragment molecular orbital calculations for biomolecules",
+          "authors": [
+            "Kaori Fukuzawa",
+            "Shigenori Tanaka"
+          ],
+          "year": 2021,
+          "venue": "Current Opinion in Structural Biology",
+          "doi": "10.1016/j.sbi.2021.08.010",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+          "citation_count": 68
+        },
+        {
+          "uid": "pmid:42415666",
+          "bibtex_key": "dack2026membraneassociated",
+          "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+          "authors": [
+            "Chelsea Dack",
+            "Bingkun Li",
+            "Charlie Newell",
+            "Michael J Booth"
+          ],
+          "year": 2026,
+          "venue": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70450",
+          "arxiv_id": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Contrast in-distribution benchmark metrics with unmeasured external-cohort/OOD shift regimes.",
+        "Leave-one-domain-out & progressive shift-intensity evaluation with calibration coverage."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "zenodo:19191037",
+          "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+          "source": "zenodo",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://zenodo.org/records/19191037",
+          "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Direct HTTP/API download.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324510",
+          "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "8 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "zenodo:24961258",
+          "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+          "source": "zenodo",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://zenodo.org/records/24961258",
+          "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Request restricted record access via Zenodo custodian form.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324509",
+          "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "17 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        }
+      ],
+      "proposed_method_concept": "Leave-one-cohort-out invariant representation learning paired with subgroup-stratified risk minimization and adaptive test-time calibration.",
+      "baselines_to_beat": [
+        "Classical statistical / domain heuristic baseline",
+        "Pooled SOTA backbone (standard split & ERM)",
+        "IRM / GroupDRO invariance baseline",
+        "Test-time adaptation without structural anchor"
+      ],
+      "novelty_score": 0.89,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.899,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Enforces zero-overlap cohort splitting and worst-group + calibration evaluation rather than mean macro scores.",
+      "estimated_compute_days": "7-14 days",
+      "signature": "0087d6e10c492816"
+    },
+    {
+      "gap_id": "GAP-04",
+      "title": "Decision-Aligned & Uncertainty-Bounded Optimization for Biomolecules Under Compute/Operational Constraints",
+      "gap_class": "METRIC_OBJECTIVE_MISALIGNMENT",
+      "niche": "bio_compbio",
+      "problem_statement": "Existing biomolecules pipelines train with generic surrogate losses disconnected from operational decision cost, tail risk, or physical/budget constraints, yielding poor utility on Pareto frontiers.",
+      "hypothesis": "Directly optimizing a differentiable decision-utility + risk-bounded surrogate improves operational net benefit and uncertainty coverage while matching or reducing inference cost.",
+      "null_hypothesis": "Decision-aligned optimization achieves identical Pareto frontier and risk coverage as post-hoc thresholding.",
+      "why_existing_methods_fail": "Surrogate cross-entropy/MSE optimization ignores asymmetric error costs and budget constraints.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W3167623480",
+          "bibtex_key": "baptista2021photosensitization",
+          "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+          "authors": [
+            "Maurício S. Baptista",
+            "Jean Cadet",
+            "Alexander Greer",
+            "Andrés H. Thomas"
+          ],
+          "year": 2021,
+          "venue": "Photochemistry and Photobiology",
+          "doi": "10.1111/php.13470",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1111/php.13470",
+          "citation_count": 233
+        },
+        {
+          "uid": "oa:W3119955246",
+          "bibtex_key": "peñajuárez2021transdermal",
+          "title": "Transdermal Delivery Systems for Biomolecules",
+          "authors": [
+            "Ma. Concepción Peña‐Juárez",
+            "Omar Rodrigo Guadarrama-Escobar",
+            "José Juan Escobar‐Chávez"
+          ],
+          "year": 2021,
+          "venue": "Journal of Pharmaceutical Innovation",
+          "doi": "10.1007/s12247-020-09525-2",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12247-020-09525-2",
+          "citation_count": 116
+        },
+        {
+          "uid": "oa:W3045586750",
+          "bibtex_key": "fischer2020harnessing",
+          "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+          "authors": [
+            "Nicholas G. Fischer",
+            "Eliseu Aldrighi Münchow",
+            "Candan Tamerler",
+            "Marco C. Bottino"
+          ],
+          "year": 2020,
+          "venue": "Journal of Materials Chemistry B",
+          "doi": "10.1039/d0tb01456g",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1039/d0tb01456g",
+          "citation_count": 70
+        },
+        {
+          "uid": "oa:W3206866461",
+          "bibtex_key": "fukuzawa2021fragment",
+          "title": "Fragment molecular orbital calculations for biomolecules",
+          "authors": [
+            "Kaori Fukuzawa",
+            "Shigenori Tanaka"
+          ],
+          "year": 2021,
+          "venue": "Current Opinion in Structural Biology",
+          "doi": "10.1016/j.sbi.2021.08.010",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+          "citation_count": 68
+        },
+        {
+          "uid": "pmid:42415666",
+          "bibtex_key": "dack2026membraneassociated",
+          "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+          "authors": [
+            "Chelsea Dack",
+            "Bingkun Li",
+            "Charlie Newell",
+            "Michael J Booth"
+          ],
+          "year": 2026,
+          "venue": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70450",
+          "arxiv_id": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Show mismatch between reported proxy scores and operational/physical/clinical decision utility.",
+        "Decision-curve / conformal risk / physical conservation residual comparison against proxy-trained baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "zenodo:19191037",
+          "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+          "source": "zenodo",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://zenodo.org/records/19191037",
+          "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Direct HTTP/API download.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324510",
+          "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "8 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "zenodo:24961258",
+          "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+          "source": "zenodo",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://zenodo.org/records/24961258",
+          "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Request restricted record access via Zenodo custodian form.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324509",
+          "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "17 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        }
+      ],
+      "proposed_method_concept": "Risk-constrained Lagrangian training objective with finite-sample conformal wrappers and multi-fidelity budgeted inference.",
+      "baselines_to_beat": [
+        "Standard surrogate-trained model + post-hoc thresholding",
+        "Conformalized baseline without cost-aware training",
+        "Unconstrained heavyweight SOTA oracle"
+      ],
+      "novelty_score": 0.88,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.877,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Evaluates full Pareto frontier across cost/latency/risk rather than a single fixed threshold.",
+      "estimated_compute_days": "4-8 days",
+      "signature": "82ab8e547754af32"
+    },
+    {
+      "gap_id": "GAP-05",
+      "title": "Missing-Modality Resilient Cross-Source Synthesis for Biomolecules Combining Popular & Niche Corpora",
+      "gap_class": "MULTIMODAL_CROSS_DOMAIN_SYNTHESIS",
+      "niche": "bio_compbio",
+      "problem_statement": "Large open hubs and specialized niche scientific repositories capture complementary signals for biomolecules, yet current pipelines assume complete aligned modalities and break when niche modalities are sparse.",
+      "hypothesis": "Cross-modal contrastive alignment with reliability-gated fusion maintains calibrated predictions even under 50% missing niche modality dropout.",
+      "null_hypothesis": "Reliability-gated fusion provides no gain over imputation + late fusion under modality dropout.",
+      "why_existing_methods_fail": "Naive early/late fusion degrades below unimodal baselines when one modality is noisy or partially missing.",
+      "supporting_papers": [
+        {
+          "uid": "pmid:42415666",
+          "bibtex_key": "dack2026membraneassociated",
+          "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+          "authors": [
+            "Chelsea Dack",
+            "Bingkun Li",
+            "Charlie Newell",
+            "Michael J Booth"
+          ],
+          "year": 2026,
+          "venue": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70450",
+          "arxiv_id": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+          "citation_count": 0
+        },
+        {
+          "uid": "oa:W3167623480",
+          "bibtex_key": "baptista2021photosensitization",
+          "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+          "authors": [
+            "Maurício S. Baptista",
+            "Jean Cadet",
+            "Alexander Greer",
+            "Andrés H. Thomas"
+          ],
+          "year": 2021,
+          "venue": "Photochemistry and Photobiology",
+          "doi": "10.1111/php.13470",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1111/php.13470",
+          "citation_count": 233
+        },
+        {
+          "uid": "oa:W3119955246",
+          "bibtex_key": "peñajuárez2021transdermal",
+          "title": "Transdermal Delivery Systems for Biomolecules",
+          "authors": [
+            "Ma. Concepción Peña‐Juárez",
+            "Omar Rodrigo Guadarrama-Escobar",
+            "José Juan Escobar‐Chávez"
+          ],
+          "year": 2021,
+          "venue": "Journal of Pharmaceutical Innovation",
+          "doi": "10.1007/s12247-020-09525-2",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12247-020-09525-2",
+          "citation_count": 116
+        },
+        {
+          "uid": "oa:W3045586750",
+          "bibtex_key": "fischer2020harnessing",
+          "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+          "authors": [
+            "Nicholas G. Fischer",
+            "Eliseu Aldrighi Münchow",
+            "Candan Tamerler",
+            "Marco C. Bottino"
+          ],
+          "year": 2020,
+          "venue": "Journal of Materials Chemistry B",
+          "doi": "10.1039/d0tb01456g",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1039/d0tb01456g",
+          "citation_count": 70
+        },
+        {
+          "uid": "oa:W3206866461",
+          "bibtex_key": "fukuzawa2021fragment",
+          "title": "Fragment molecular orbital calculations for biomolecules",
+          "authors": [
+            "Kaori Fukuzawa",
+            "Shigenori Tanaka"
+          ],
+          "year": 2021,
+          "venue": "Current Opinion in Structural Biology",
+          "doi": "10.1016/j.sbi.2021.08.010",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+          "citation_count": 68
+        }
+      ],
+      "unsolved_assumptions": [
+        "Identify separate big-open and niche corpora never integrated under missing-modality stress tests.",
+        "Modality-dropout robustness sweep + uncertainty-weighted fusion vs unimodal/naive fusion baselines."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "zenodo:19191037",
+          "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+          "source": "zenodo",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://zenodo.org/records/19191037",
+          "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Direct HTTP/API download.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324510",
+          "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "8 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "zenodo:24961258",
+          "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+          "source": "zenodo",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://zenodo.org/records/24961258",
+          "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Request restricted record access via Zenodo custodian form.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324509",
+          "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "17 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        }
+      ],
+      "proposed_method_concept": "Dual-tier pretraining on big-open benchmarks followed by reliability-weighted cross-attention fine-tuning on niche/request-access corpora with explicit missingness masks.",
+      "baselines_to_beat": [
+        "Best unimodal baseline (big-open only / niche only)",
+        "Mean/kNN imputation + concatenation fusion",
+        "Standard cross-attention without reliability gating"
+      ],
+      "novelty_score": 0.87,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.85,
+      "overall_score": 0.873,
+      "cliche_flags": [
+        "Deduped against prior project registry"
+      ],
+      "anti_replication_mitigation": "Requires progressive modality-dropout sweeps (0% to 75%) and unimodal upper/lower bound verification.",
+      "estimated_compute_days": "8-14 days",
+      "signature": "5b635dfbf3ce467e"
+    },
+    {
+      "gap_id": "GAP-03",
+      "title": "Deconfounding Biological & Cohort Leakage in Biomolecules via Multi-Site & Request-Access Validation",
+      "gap_class": "CONFOUNDER_AND_LEAKAGE_COLLAPSE",
+      "niche": "bio_compbio",
+      "problem_statement": "Random sample splitting and unmodeled batch/site/demographic covariates inflate apparent predictive signal in biomedical/omics pipelines while collapsing on independent hospital or GEO cohorts.",
+      "hypothesis": "Explicitly auditing and removing spurious/confounder pathways preserves >=95% of true task signal under interventional/adaptive stress while exposing >=25% collapse in naive SOTA baselines.",
+      "null_hypothesis": "Confounder-invariant modeling shows no robustness advantage over standard SOTA under interventional stress tests.",
+      "why_existing_methods_fail": "Standard validation treats correlated artifacts as valid predictors and lacks negative-control confound checks.",
+      "supporting_papers": [
+        {
+          "uid": "oa:W3167623480",
+          "bibtex_key": "baptista2021photosensitization",
+          "title": "Photosensitization Reactions of Biomolecules: Definition, Targets and Mechanisms",
+          "authors": [
+            "Maurício S. Baptista",
+            "Jean Cadet",
+            "Alexander Greer",
+            "Andrés H. Thomas"
+          ],
+          "year": 2021,
+          "venue": "Photochemistry and Photobiology",
+          "doi": "10.1111/php.13470",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1111/php.13470",
+          "citation_count": 233
+        },
+        {
+          "uid": "oa:W3119955246",
+          "bibtex_key": "peñajuárez2021transdermal",
+          "title": "Transdermal Delivery Systems for Biomolecules",
+          "authors": [
+            "Ma. Concepción Peña‐Juárez",
+            "Omar Rodrigo Guadarrama-Escobar",
+            "José Juan Escobar‐Chávez"
+          ],
+          "year": 2021,
+          "venue": "Journal of Pharmaceutical Innovation",
+          "doi": "10.1007/s12247-020-09525-2",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1007/s12247-020-09525-2",
+          "citation_count": 116
+        },
+        {
+          "uid": "oa:W3045586750",
+          "bibtex_key": "fischer2020harnessing",
+          "title": "Harnessing biomolecules for bioinspired dental biomaterials",
+          "authors": [
+            "Nicholas G. Fischer",
+            "Eliseu Aldrighi Münchow",
+            "Candan Tamerler",
+            "Marco C. Bottino"
+          ],
+          "year": 2020,
+          "venue": "Journal of Materials Chemistry B",
+          "doi": "10.1039/d0tb01456g",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1039/d0tb01456g",
+          "citation_count": 70
+        },
+        {
+          "uid": "oa:W3206866461",
+          "bibtex_key": "fukuzawa2021fragment",
+          "title": "Fragment molecular orbital calculations for biomolecules",
+          "authors": [
+            "Kaori Fukuzawa",
+            "Shigenori Tanaka"
+          ],
+          "year": 2021,
+          "venue": "Current Opinion in Structural Biology",
+          "doi": "10.1016/j.sbi.2021.08.010",
+          "arxiv_id": "",
+          "url": "https://doi.org/10.1016/j.sbi.2021.08.010",
+          "citation_count": 68
+        },
+        {
+          "uid": "pmid:42415666",
+          "bibtex_key": "dack2026membraneassociated",
+          "title": "Membrane-Associated Biomolecules for Synthetic Cell Signalling.",
+          "authors": [
+            "Chelsea Dack",
+            "Bingkun Li",
+            "Charlie Newell",
+            "Michael J Booth"
+          ],
+          "year": 2026,
+          "venue": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70450",
+          "arxiv_id": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42415666/",
+          "citation_count": 0
+        }
+      ],
+      "unsolved_assumptions": [
+        "Compare naive random-split vs grouped/external-site performance and invariance diagnostics.",
+        "Deconfounded grouped validation, adversarial batch invariance test, and subgroup equity audit."
+      ],
+      "recommended_datasets": [
+        {
+          "uid": "zenodo:19191037",
+          "name": "Raw data for Ion mobility mass spectrometry imaging for in situ characterisation of phytohormone changes within Pseudomonas syringae-infected Arabidopsis thaliana",
+          "source": "zenodo",
+          "tier": "big_open",
+          "access_model": "instant_download",
+          "url": "https://zenodo.org/records/19191037",
+          "description": "Abstract Background Phytohormones are low-abundance biomolecules essential for regulating plant growth and responses to various environmental factors. Direct identification and quantification of these compounds in heterogeneous tissues, especially after wounding or pathogen infection, remain challenging due to the presence of naturally occurring isomers and ",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Direct HTTP/API download.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324510",
+          "name": "GSE324510: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [CUT&Run]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324510",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "8 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324510/matrix/GSE324510_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "zenodo:24961258",
+          "name": "PDAC classical and basal-like subtype inputs: a curated registry",
+          "source": "zenodo",
+          "tier": "request_access",
+          "access_model": "free_registration",
+          "url": "https://zenodo.org/records/24961258",
+          "description": "Companion data to the Review \"Untangling how classical and basal-like subtypes of pancreatic ductal adenocarcinoma are measured and reported\" (submitted to Biomolecules &amp; Therapeutics). For 13 published PDAC subtype methods, the registry records which gene signature, gene weights or classifier each study released, which of them its authors used for scori",
+          "domains": [],
+          "license_name": "cc-by-4.0",
+          "size_hint": "",
+          "request_procedure": "Request restricted record access via Zenodo custodian form.",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "",
+          "relevance_score": 1.0
+        },
+        {
+          "uid": "geo:GSE324509",
+          "name": "GSE324509: Uncovering essential RNA components of fusion oncoprotein condensates using bicon-seq [ATAC-seq]",
+          "source": "ncbi_geo",
+          "tier": "niche_open",
+          "access_model": "api_free",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324509",
+          "description": "Oncogenic fusion proteins drive aggressive leukemias by mediating aberrant gene expression within specialized biomolecular condensates that contain various biomolecules, including proteins and RNA. While RNA is known to influence condensate properties, the RNA constituents of onco-condensates remain largely elusive. He",
+          "domains": [],
+          "license_name": "",
+          "size_hint": "17 samples (Mus musculus)",
+          "request_procedure": "",
+          "typical_approval_time": "",
+          "open_proxy_alternative": "",
+          "download_command": "curl -O https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324509/matrix/GSE324509_series_matrix.txt.gz",
+          "relevance_score": 1.0
+        }
+      ],
+      "proposed_method_concept": "Counterfactual/residualized invariance training combined with automated leakage-audit gates, negative-control permutation baselines, and multi-tier open + request-access confirmatory validation.",
+      "baselines_to_beat": [
+        "Leakage-prone standard random-split reproduction (diagnostic baseline)",
+        "Grouped-split unadjusted SOTA model",
+        "Propensity / linear residual deconfounding baseline",
+        "Domain-adversarial baseline"
+      ],
+      "novelty_score": 0.71,
+      "feasibility_score": 0.9,
+      "rigor_score": 0.91,
+      "overall_score": 0.827,
+      "cliche_flags": [
+        "Overlaps prior project signature"
+      ],
+      "anti_replication_mitigation": "Explicitly embeds a negative-control confounding check and grouped/temporal split invariant.",
+      "estimated_compute_days": "5-10 days",
+      "signature": "fee1229d6c9631ad"
+    }
+  ],
+  "audits": [
+    {
+      "gap_id": "GAP-01",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    },
+    {
+      "gap_id": "GAP-03",
+      "niche": "bio_compbio",
+      "passed": true,
+      "audit_score": 1.0,
+      "findings": [],
+      "required_upgrades": [],
+      "checked_against_cliches": [
+        "Random sample-level splitting on patient, cell-line, or sequence-homologous data causing severe biological leakage",
+        "Single-cohort retrospective training (e.g., one hospital or GEO series) without batch-effect correction or external validation",
+        "Confounder exploitation (predicting site, instrument, hospital coding artifact, or survival time proxy instead of biology)",
+        "Reporting AUROC alone on severely imbalanced clinical phenotypes without AUPRC, calibration, or clinical utility thresholds",
+        "Ignoring sequence identity clustering (MMseqs2/CD-HIT) or scaffold splitting in molecular/protein benchmarks"
+      ]
+    }
+  ]
+}

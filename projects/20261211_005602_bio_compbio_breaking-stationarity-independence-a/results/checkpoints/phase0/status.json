@@ -1,0 +1,21 @@
+{
+  "phase_id": "PHASE-0",
+  "name": "Data Acquisition, DUA Submission & Leakage-Proof Ingestion",
+  "status": "completed",
+  "gate": "Zero entity overlap across splits (assert len(train_groups & test_groups) == 0) + manifest JSON written.",
+  "updated_at": "2026-12-13T00:20:04Z",
+  "split_audit": {
+    "disjoint_assertion": "PASSED",
+    "train_groups": 17,
+    "val_groups": 5,
+    "test_groups": 8,
+    "train_rows": 544,
+    "val_rows": 160,
+    "test_rows": 256
+  },
+  "dataset_tiers": {
+    "big_open": 4,
+    "niche_open": 21,
+    "request_access": 6
+  }
+}
